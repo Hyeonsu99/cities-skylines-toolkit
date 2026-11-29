@@ -116,6 +116,14 @@
 - 단독주택 01~03: 중·근거리에서 모임지붕 능선·처마 끝이 흰 점선처럼 반짝이고, 02 지붕이 평평한 주황으로 보였다. 01(2×3)은 현관·테라스가 도로 옆을 봤다. 03 외부계단은 너무 하얗고 밋밋했고, 04 간판은 낮에도 과발광했으며(11-29 2차: 간판·등 발광 0으로 완전 제거) 옥상이 밋밋했다. → 2026-11-29 반영, 인게임 재확인 필요(재가져오기 전 `ImportedData` 캐시 삭제).
 - 한국형 저밀도 구역(`KR_LowResidential`, 사용자가 인게임 구역 표시 성공): 아이콘을 바닐라 저밀도 주거 문법으로 다시 그리고(`icons/make_icon.py`), `SintanjinMapBuilder` 모드가 모드 폴더 `Icons/`를 `coui://sintanjin/`으로 노출한다. 로컬 프리팹 `ImportedData/KR_LowResidential/KR_LowResidential.Prefab`의 `UIObject.m_Icon`을 `Media/Game/Icons/ZoneNAResidentialLow.svg` → `coui://sintanjin/KR_LowResidential.svg`로 바꿨다(원본 `LocalLow/.../Cities Skylines II/_backup/`). `ThemeObject`는 GUID `6f24f89d…`(NA 테마로 추정) 그대로. 구역 탭 아이콘 인게임 미확인 — 아이콘이 비면 `Player.log`에서 `coui://sintanjin/` 등록 줄 확인.
 
+### 알려진 한계
+
+주인 결정(2026-11-29)으로 로드맵 작업 항목에 넣지 않고 한계로만 기록한다.
+
+- **문 품질**: 공용 문 헬퍼(빌라)·통짝 방화문(단독)으로 개선했으나 CS2 시점·LOD에서 문 디테일은 여전히 아쉽다(11-24 공통 지적).
+- **단독주택 외벽 텍스처 디테일**: 벽돌 3변형·노멀·줄눈 홈으로 보강했으나 근거리 외벽 디테일은 부족하다(11-24 단독 01·02 지적).
+- 화분은 모델링하지 않는다(11-24 요청).
+
 ---
 
 ## 4. 작업 규칙
@@ -183,6 +191,7 @@
 참고: [나무위키 CS2 애셋 목록](https://namu.wiki/w/시티즈:%20스카이라인%20II/모드/애셋) · [Apartment Plan](https://github.com/zacumyou/ApartmentPlan) · [디시 한국형 아파트 에셋 정리](https://m.dcinside.com/board/citiesskyline/105876) · [CS2 Wiki 에셋 임포트](https://cs2.paradoxwikis.com/Assets:_Importing)
 
 ### 참고 보고서
+- `docs/asset_roadmap.md` — 단기·중기·장기 에셋 로드맵(퀄리티 업·추가 제작, P1~P3).
 - `reports/detail_gap_analysis.md` — uzacha 대비 디테일 차이 원인(재질 반응·폴리곤 배분·부지·알베도)과 P0~P2 권고.
 - `reports/korean_lowrise_zone_guide.md` — 한국 주거 구역 등록 방식.
 - `reports/korean_housing_lessons.md` — 한국형 주거 재발 방지 규칙 25항.
