@@ -29,3 +29,6 @@ cs2-import/
 !/cs2-kit/projects/seokbong-welfare-center/work/after_color_*.png
 **/work/*_before_hashes.json
 **/work/*_regression/
+
+# 예상 전경 렌더 중간 파일 (지형·위성 크롭, 배치 JSON, 원본 렌더)
+docs/vision/_work/
