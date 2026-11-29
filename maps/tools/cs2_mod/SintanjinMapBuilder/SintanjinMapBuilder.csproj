@@ -15,11 +15,16 @@
     <Reference Include="Colossal.Core"><HintPath>$(ManagedDir)\Colossal.Core.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Colossal.Logging"><HintPath>$(ManagedDir)\Colossal.Logging.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Colossal.IO.AssetDatabase"><HintPath>$(ManagedDir)\Colossal.IO.AssetDatabase.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.UI"><HintPath>$(ManagedDir)\Colossal.UI.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Colossal.Mathematics"><HintPath>$(ManagedDir)\Colossal.Mathematics.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.Entities"><HintPath>$(ManagedDir)\Unity.Entities.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.Collections"><HintPath>$(ManagedDir)\Unity.Collections.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.Mathematics"><HintPath>$(ManagedDir)\Unity.Mathematics.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.InputSystem"><HintPath>$(ManagedDir)\Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\..\cs2-kit\projects\korean-detached\icons\KR_LowResidential.svg" Link="Icons\KR_LowResidential.svg" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
