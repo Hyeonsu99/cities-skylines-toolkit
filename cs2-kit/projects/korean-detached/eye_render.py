@@ -64,7 +64,8 @@ nt.links.new(t_m.outputs["Alpha"], inv.inputs[1])
 nt.links.new(inv.outputs["Value"], bsdf.inputs["Roughness"])
 t_e = nt.nodes.new("ShaderNodeTexImage"); t_e.image = img("Emissive")
 nt.links.new(t_e.outputs["Color"], bsdf.inputs["Emission Color"])
-bsdf.inputs["Emission Strength"].default_value = 4.0 if night else 0.0
+# 낮에도 발광을 1.0 으로 켠다 (CS2 는 낮에도 Emissive 가 보여 04 간판 과발광이 낮에 드러남, 2026-11-28 피드백)
+bsdf.inputs["Emission Strength"].default_value = 4.0 if night else 1.0
 
 glass = bpy.data.materials.new("eye_glass")
 glass.use_nodes = True

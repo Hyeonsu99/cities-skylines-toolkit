@@ -55,13 +55,17 @@ class DetachedSpec:
     road_no: str = "14"
     seed: int = 1
     rear_yard_d: float = 4.4             # 2x3 뒷마당 담장 깊이 (0 이면 생략)
+    front_rot: int = 0                   # 90: 생성 좌표의 왼쪽(-X) 면을 도로 정면(-Y)으로 돌림 (01 현관·테라스)
 
     def __post_init__(self):
         lot_w = self.lot[0] * K.CELL_M
         lot_d = self.lot[1] * K.CELL_M
-        if self.width > lot_w - 0.6:
-            raise ValueError(f"{self.name}: width {self.width}m exceeds lot {lot_w}m")
-        if self.depth + self.rear_yard_d > lot_d - 1.0:
+        ext_w, ext_d = self.width, self.depth + self.rear_yard_d
+        if self.front_rot == 90:                     # 회전 후 정면 폭 = 깊이+뒷마당, 깊이 = 폭
+            ext_w, ext_d = ext_d, ext_w
+        if ext_w > lot_w - 0.6:
+            raise ValueError(f"{self.name}: width {ext_w}m exceeds lot {lot_w}m")
+        if ext_d > lot_d - 1.0:
             raise ValueError(f"{self.name}: depth+yard exceeds lot {lot_d}m")
 
 
@@ -90,6 +94,7 @@ PRESETS = {
         road_no="14",
         seed=1,
         rear_yard_d=4.4,
+        front_rot=90,      # 2026-11-28 인게임: 현관(왼쪽 벽 유리문)·테라스 차양이 옆을 봄 -> 도로 정면으로
     ),
     "02": DetachedSpec(
         name="SintanjinHouse02",
@@ -182,6 +187,20 @@ PRESETS = {
 # ---------------------------------------------------------------------------
 # 텍스처 페인터 (STYLE_BRIEF 4장 픽셀 실측 sRGB 준수, 오염 띠 금지)
 # ---------------------------------------------------------------------------
+# 발광 배율 (2026-11-28 인게임 피드백: 04 간판 낮 과발광. korean-neighborhood-shop/shop_core.py EMIS_* 기준)
+EMIS_SIGN = 0.20        # 간판 글자 (바탕은 30 %) — 이전 0.12~0.44 범위
+EMIS_LAMP = 0.30        # 현관등·벽등 (이전 1.0)
+EMIS_WIN_SHOP = 0.55    # 04 창 실내등 배율
+
+
+def _dim(painter, k):
+    """페인터 결과 발광만 k 배."""
+    def p(ctx):
+        painter(ctx)
+        ctx.emis[...] *= k
+    return p
+
+
 def _var(ctx, scale_px=6, seed=1):
     return np.tanh(ctx.noise(scale_px=scale_px, amp=1.0, octaves=2, seed=seed) * 0.65)
 
@@ -393,6 +412,89 @@ def _make_clay_tile_painter(seed):
         ctx.grain(amp=2.6, scale_px=2, height=0.05, seed=173 + seed * 3)
         v = _var(ctx, scale_px=10, seed=179 + seed)
         ctx.gloss = np.clip(0.36 + 0.08 * wave - 0.10 * step_shadow + 0.03 * v, 0.16, 0.52)
+    return painter
+
+
+ROOF_UV_MARGIN_PX = 16   # 기와 타일 칸 안쪽 여백 (밉맵에서 이웃 칸 색이 타일 경계에 번지는 격자선 방지)
+
+
+def _make_clay_tile_painter_v2(seed, margin_px=ROOF_UV_MARGIN_PX):
+    """2026-11-28 인게임 피드백 개선판 기와 (빌라용 v1 은 그대로 둠).
+
+    - 칸 안쪽 margin_px 영역이 정확히 1타일(1.76 x 1.68 m = 8골 x 6줄)이고 바깥 여백은 주기 연장
+      -> add_tiled_slope_poly(margin_px=...) 와 짝. 타일 경계가 매끄럽고 밉맵 번짐이 여백에서 멈춤.
+    - 골·겹침턱 높이 대비 상향, 장별 명도·색조 편차(주기 해시), 광택 0.12~0.26 (플라스틱 반짝임 제거).
+    """
+    def painter(ctx):
+        tw, th = ctx.tile
+        px = ctx.u * ctx.w
+        pz = (1.0 - ctx.v) * ctx.h                       # 위(0) -> 아래(h)
+        x = (px - margin_px) / (ctx.w - 2 * margin_px) * tw
+        z = th - (pz - margin_px) / (ctx.h - 2 * margin_px) * th
+        cw, rh = tw / 8.0, th / 6.0                      # 0.22 m 골, 0.28 m 줄
+        col_i = np.floor(x / cw) % 8
+        row_i = np.floor(z / rh) % 6
+        # 줄마다 반 골 엇갈림 없음(S기와 골은 위아래 연속), 대신 장 경계 세로 미세 틈
+        fx = (x % cw) / cw
+        row_f = (z % rh) / rh                            # 0 아래 겹침턱 ~ 1 위
+        wave = np.cos(fx * 2.0 * np.pi)                  # +1 마루(장 가운데) .. -1 골
+        crest = np.clip(wave, 0, 1) ** 1.6
+        lip = np.exp(-row_f * 11.0)                      # 겹침턱 바로 위 진한 그림자
+        nose = np.clip((row_f - 0.90) / 0.10, 0, 1)      # 윗장 코 밑으로 들어가는 부분 (살짝 어둡게)
+        h = np.sin(row_i * 19.1 + col_i * 47.3 + seed * 11.0) * 15731.7
+        r1 = (h - np.floor(h)) - 0.5
+        h2 = np.sin(row_i * 7.7 + col_i * 13.9 + seed * 3.0) * 24634.6
+        r2 = (h2 - np.floor(h2)) - 0.5
+        h3 = np.sin(row_i * 3.1 + col_i * 29.3 + seed * 5.0) * 17371.9
+        r3 = h3 - np.floor(h3)
+        tone = 1.0 + 0.08 * r1
+        tone = np.where(r3 > 0.92, tone * 0.91, tone)    # 짙은 장 ~8%
+        tone = np.where(r3 < 0.05, tone * 1.05, tone)    # 바랜 장 ~5%
+        shade = (0.86 + 0.12 * crest - 0.10 * (1.0 - wave) * 0.5 - 0.30 * lip - 0.08 * nose) * tone
+        rgb = ctx.rgb * shade[..., None]
+        rgb[..., 0] *= 1.0 + 0.05 * r2                   # 소성 색조 편차
+        rgb[..., 2] *= 1.0 - 0.05 * r2
+        ctx.rgb[...] = np.clip(rgb, 20, 205)
+        ctx.height[...] = 0.62 * wave + 0.30 * (1.0 - row_f) - 0.55 * lip
+        ctx.grain(amp=2.2, scale_px=2, height=0.04, seed=173 + seed * 3)
+        ctx.gloss = np.clip(0.18 + 0.05 * crest - 0.06 * lip + 0.03 * r1, 0.12, 0.26)
+    return painter
+
+
+def _make_ridge_tile_painter(seed):
+    """용마루·추녀·처마 막새용 단색 기와 (광택 낮춤, 미세 요철)."""
+    def painter(ctx):
+        ctx.grain(amp=3.0, scale_px=2, height=0.06, seed=181 + seed)
+        v = _var(ctx, scale_px=max(4, ctx.w // 8), seed=183 + seed)
+        ctx.rgb[...] = np.clip(ctx.rgb * (1.0 + 0.05 * v)[..., None], 20, 205)
+        ctx.gloss = np.clip(0.20 + 0.03 * v, 0.14, 0.26)
+    return painter
+
+
+def _make_stucco_painter(seed):
+    """03 외부계단·담장 시멘트 뿜칠 스타코 (회백 콘크리트, 명도 ~170, 거친 노멀, 넓은 톤 얼룩 — 오염 띠 아님)."""
+    def painter(ctx):
+        ctx.grain(amp=5.0, scale_px=2, height=0.14, seed=191 + seed * 7)
+        blot = ctx.noise(scale_px=max(12, ctx.w // 8), amp=1.0, octaves=3, seed=193 + seed)
+        spray = ctx.noise(scale_px=1, amp=1.0, octaves=2, seed=195 + seed)
+        trowel = ctx.noise(scale_px=max(6, ctx.w // 24), amp=1.0, octaves=2, seed=197 + seed)
+        ctx.height += 0.16 * np.tanh(trowel) + 0.08 * spray
+        rgb = ctx.rgb * (1.0 + 0.045 * np.tanh(blot) + 0.02 * spray)[..., None]
+        rgb[..., 2] *= 1.0 - 0.012 * np.tanh(blot)       # 얼룩부 미세 온색
+        ctx.rgb[...] = np.clip(rgb, 40, 196)
+        ctx.gloss = np.clip(0.16 + 0.03 * np.tanh(trowel), 0.10, 0.22)
+    return painter
+
+
+def _make_urethane_painter(seed):
+    """04 옥상 저채도 녹회 우레탄 방수 (구획 줄눈 + 붓 자국, 광택 낮음)."""
+    def painter(ctx):
+        d = ctx.joints(cols=2, rows=2, width_m=0.02, depth=0.30, darken=0.20, tone=3, seed=231 + seed)
+        ctx.grain(amp=2.4, scale_px=3, height=0.05, seed=233 + seed)
+        brush = ctx.noise(scale_px=max(10, ctx.w // 10), amp=1.0, octaves=3, seed=235 + seed)
+        ctx.rgb[...] = np.clip(ctx.rgb * (1.0 + 0.05 * np.tanh(brush))[..., None], 40, 190)
+        ctx.height += 0.05 * np.tanh(brush)
+        ctx.gloss = np.clip((0.30 + 0.04 * np.tanh(brush)) * (1.0 - d) + 0.14 * d, 0.12, 0.38)
     return painter
 
 
@@ -634,7 +736,9 @@ def _make_shop_signs_painter(spec: DetachedSpec):
         ctx.rgb[...] = rgb
         # 야간 간판 은은한 백라이트 발광 (문자 영역만 살짝 더 밝게)
         lum = rgb.mean(axis=-1) / 255.0
-        ctx.emis[...] = np.clip(0.14 + 0.28 * np.clip((lum - 0.45) * 2.2, 0.0, 1.0), 0.12, 0.44)
+        # 2026-11-28 인게임 피드백(낮에도 간판이 하얗게 날아감): 0.12~0.44 -> 글자 EMIS_SIGN, 바탕은 그 30 %
+        letters = np.clip((lum - 0.45) * 2.2, 0.0, 1.0)
+        ctx.emis[...] = EMIS_SIGN * (0.30 + 0.70 * letters)
         ctx.grain(amp=1.0, scale_px=2, height=0.01, seed=347 + spec.seed)
         ctx.gloss = np.clip(0.56 + 0.03 * _var(ctx, 8, 353 + spec.seed), 0.48, 0.64)
     return painter
@@ -682,11 +786,23 @@ def build_atlas(spec: DetachedSpec) -> K.Atlas:
           painter=_make_granite_painter(s + 25), normal_strength=2.4)
 
     # 지붕 기와 (적갈 / 암회)
-    clay_rgb = (134, 84, 74) if spec.roof_type != "hip_tile_dark" else (68, 66, 68)
-    a.add("clay_tile", color=clay_rgb, ctrl=(255, 0, 0), px=384, tile=(1.76, 1.68),
-          gloss=0.36, painter=_make_clay_tile_painter(s + 31))
-    a.add("clay_trim", color=clay_rgb, ctrl=(255, 0, 0), px=128,
-          gloss=0.38, painter=_solid(3.0, 0.30, 0.44, s + 33))
+    # 2026-11-28 인게임 피드백: 광택 0.36~0.52 -> 0.12~0.26, ControlMask R 변주 해제(게임 색 변주가 기와를 평평한
+    # 주황 단색으로 덮지 않게), 칸 안쪽 여백 ROOF_UV_MARGIN_PX 로 타일 경계 밉맵 격자선 제거, 노멀 강도 상향
+    clay_rgb = (128, 82, 72) if spec.roof_type != "hip_tile_dark" else (70, 68, 70)
+    trim_rgb = (112, 72, 64) if spec.roof_type != "hip_tile_dark" else (60, 59, 62)
+    a.add("clay_tile", color=clay_rgb, px=384, tile=(1.76, 1.68),
+          gloss=0.18, painter=_make_clay_tile_painter_v2(s + 31), normal_strength=3.4)
+    a.add("clay_trim", color=trim_rgb, px=128,
+          gloss=0.20, painter=_make_ridge_tile_painter(s + 33), normal_strength=2.4)
+    # LOD2 지붕: 타일 1장을 면 전체에 늘이면 굵은 줄무늬가 생겨 기와 평균 톤 단색 칸을 쓴다
+    a.add("clay_far", color=tuple(int(c * 0.84) for c in clay_rgb), px=32, gloss=0.18,
+          painter=_solid(1.5, 0.15, 0.21, s + 34))
+    if spec.archetype == "ext_stairs":
+        a.add("stucco", color=(156, 155, 151), px=256, tile=(2.4, 2.4), gloss=0.16,
+              painter=_make_stucco_painter(s + 35), variants=2, normal_strength=3.0)
+    if spec.roof_type == "flat_parapet":
+        a.add("urethane", color=(104, 116, 108), px=256, tile=(3.0, 3.0), gloss=0.30,
+              painter=_make_urethane_painter(s + 37), normal_strength=2.0)
 
     # 처마 하부 목재 소핏 (S=0.481 < 0.55)
     a.add("wood_soffit", color=(108, 76, 56), px=256, tile=(1.76, 1.76),
@@ -698,8 +814,11 @@ def build_atlas(spec: DetachedSpec) -> K.Atlas:
 
     # 창 유리 (야간 발광) + LOD2 뒷판
     win_col = (76, 98, 110)
+    win_painter = _make_window_painter(s + 53)
+    if spec.archetype == "shop_1f":                  # 04: 상가 쇼윈도·2층 창 낮 과발광 하향 (shop_core EMIS_WIN 과 같은 배율)
+        win_painter = _dim(win_painter, EMIS_WIN_SHOP)
     a.add("window", color=win_col, px=384, gloss=0.82,
-          emissive=(255, 214, 152), painter=_make_window_painter(s + 53))
+          emissive=(255, 214, 152), painter=win_painter)
     a.add("window_backing", color=win_col, px=32, gloss=0.78)
 
     # 창틀 (흰 PVC / 암회색 샷시)
@@ -735,7 +854,7 @@ def build_atlas(spec: DetachedSpec) -> K.Atlas:
     a.add("pipe_white", color=(196, 198, 198), px=64, gloss=0.48, painter=_solid(1.5, 0.42, 0.54, s + 103))
     a.add("address", px=256, gloss=0.48, painter=_make_address_painter(spec.road_name, spec.road_no))
     a.add("lamp", color=(244, 224, 182), emissive=(255, 224, 168), px=32, gloss=0.62,
-          painter=_solid(1.0, 0.56, 0.66, s + 107))
+          painter=_dim(_solid(1.0, 0.56, 0.66, s + 107), EMIS_LAMP))
     a.add("shadow_recess", color=(34, 34, 38), px=32, gloss=0.10, painter=_solid(1.2, 0.08, 0.14, s + 111))
 
     if spec.roof_addon in ("solar", "both"):
@@ -791,10 +910,12 @@ def _clip_poly_rect(poly, u0, u1, v0, v1):
     return p
 
 
-def add_tiled_slope_poly(mb: K.MeshBuilder, pts3, region: str, stage: int):
+def add_tiled_slope_poly(mb: K.MeshBuilder, pts3, region: str, stage: int, margin_px: float = 0.5):
     """임의 볼록 3D 경사 다각형(사다리꼴/삼각형)을 타일 격자로 정확히 잘라 실스케일 UV 부착.
 
     pts3[0]->pts3[1] 방향이 가로(u, 처마 수평), 경사 올라가는 방향이 세로(v, 용마루 방향).
+    margin_px: 타일 1장을 칸 안쪽 margin_px 만큼 줄인 영역에 맞춘다(기본 0.5 = 기존 동작).
+    여백을 크게 쓰려면 칸 페인터도 그 여백 바깥을 주기 연장해야 한다(_make_clay_tile_painter_v2).
     """
     A = mb.atlas
     p0 = np.asarray(pts3[0], float)
@@ -832,7 +953,7 @@ def add_tiled_slope_poly(mb: K.MeshBuilder, pts3, region: str, stage: int):
     j0, j1 = math.floor(v_min / th), math.ceil(v_max / th)
 
     au0, av0, au1, av1 = A._uvrect(region)
-    e = 0.5 / A.size
+    e = margin_px / A.size
     au0, av0, au1, av1 = au0 + e, av0 + e, au1 - e, av1 - e
     du, dv = au1 - au0, av1 - av0
 
@@ -986,34 +1107,50 @@ def add_hip_roof(mb: K.MeshBuilder, x0, x1, y0, y1, z_wall_top, eave_out, rise, 
         hips = [(BL, R0), (BR, R0), (TL, R1), (TR, R1)]
 
     for poly in slopes:
-        add_tiled_slope_poly(mb, poly, tile_reg, stage)
+        far_reg = "clay_far" if (stage == 2 and tile_reg == "clay_tile" and "clay_far" in mb.atlas.cells) else tile_reg
+        add_tiled_slope_poly(mb, poly, far_reg, stage, margin_px=ROOF_UV_MARGIN_PX)
 
-    # 3) 3D 용마루·추녀 마루 기와 + 처마 끝 막새 기와 (stage 0/1)
+    # 3) 3D 용마루·추녀마루·처마 끝 (2026-11-28 인게임 피드백 개선)
+    #    원인: 이전 처마 막새는 0.13 m 작은 상자 36개/변(광택 0.38)이라 중거리에서 상자마다 해 반사가 찍혀
+    #    흰 점선으로 반짝였다. -> 처마 전체를 잇는 연속 막새 띠(상자 + 둥근 관)로 바꿔 작은 면을 없앴다.
+    #    용마루·추녀는 단면을 키우고 둥근 수키와 관을 얹어 두께와 그림자를 만든다.
     if stage < 2:
-        # 용마루 (R0 -> R1) + 추녀 4개 (약간 띄워 지붕 경사면과 겹침 0)
-        z_off = np.array([0.0, 0.0, 0.045])
-        add_beam(mb, np.asarray(R0) + z_off, np.asarray(R1) + z_off, 0.085, 0.065, trim_reg)
+        er_o, er_i = 0.035, 0.15                      # 막새 띠: 처마 끝 밖 3.5 cm ~ 안 15 cm
+        z_e0, z_e1 = zb - 0.012, zb + 0.075
+        # 앞·뒤 띠는 모서리까지, 좌·우 띠는 앞뒤 띠 안쪽 면에 맞대기 (같은 평면 겹침 0)
+        mb.box(ex0 - er_o, ex1 + er_o, ey0 - er_o, ey0 + er_i, z_e0, z_e1, trim_reg)
+        mb.box(ex0 - er_o, ex1 + er_o, ey1 - er_i, ey1 + er_o, z_e0, z_e1, trim_reg)
+        mb.box(ex0 - er_o, ex0 + er_i, ey0 + er_i, ey1 - er_i, z_e0, z_e1, trim_reg, skip=("front", "back"))
+        mb.box(ex1 - er_i, ex1 + er_o, ey0 + er_i, ey1 - er_i, z_e0, z_e1, trim_reg, skip=("front", "back"))
+        # 용마루 (R0 -> R1): 넓은 착고 + 둥근 수키와 관, 추녀 4개
+        z_off = np.array([0.0, 0.0, 0.05])
+        add_beam(mb, np.asarray(R0) + z_off, np.asarray(R1) + z_off, 0.12, 0.085, trim_reg)
         for c_pt, r_pt in hips:
-            c_v = np.asarray(c_pt) + np.array([0.0, 0.0, 0.035])
-            r_v = np.asarray(r_pt) + np.array([0.0, 0.0, 0.040])
-            add_beam(mb, c_v, r_v, 0.068, 0.052, trim_reg)
-
-    if stage == 0:
-        # 처마 끝 S-기와 막새 줄 (사진 user_ref, h07_front 핵심 실루엣 — 흰 처마 띠 바로 위 붉은 기와 끝)
-        # 각 변에서 코너와 겹치지 않도록 0.14 m 안쪽부터 시작, 간격 0.28 m
-        pitch_m = 0.28
-        # 앞(-Y) & 뒤(+Y)
-        nx = max(4, int(round((ew - 0.28) / pitch_m)))
-        for i in range(nx):
-            cx = ex0 + 0.14 + (i + 0.5) * (ew - 0.28) / nx
-            mb.box(cx - 0.065, cx + 0.065, ey0 - 0.045, ey0 + 0.06, zb - 0.015, zb + 0.075, trim_reg)
-            mb.box(cx - 0.065, cx + 0.065, ey1 - 0.06, ey1 + 0.045, zb - 0.015, zb + 0.075, trim_reg)
-        # 좌(-X) & 우(+X)
-        ny = max(4, int(round((ed - 0.28) / pitch_m)))
-        for j in range(ny):
-            cy = ey0 + 0.14 + (j + 0.5) * (ed - 0.28) / ny
-            mb.box(ex0 - 0.045, ex0 + 0.06, cy - 0.065, cy + 0.065, zb - 0.015, zb + 0.075, trim_reg)
-            mb.box(ex1 - 0.06, ex1 + 0.045, cy - 0.065, cy + 0.065, zb - 0.015, zb + 0.075, trim_reg)
+            c_v = np.asarray(c_pt) + np.array([0.0, 0.0, 0.05])
+            r_v = np.asarray(r_pt) + np.array([0.0, 0.0, 0.05])
+            add_beam(mb, c_v, r_v, 0.095, 0.065, trim_reg)
+        if stage == 0:
+            r0v, r1v = np.asarray(R0, float), np.asarray(R1, float)
+            ru = r1v - r0v
+            rl = float(np.linalg.norm(ru))
+            if rl > 0.05:
+                ru /= rl
+                zt = np.array([0.0, 0.0, 0.05 + 0.085 + 0.02])
+                # 관 끝은 착고 끝면에서 1 cm 안쪽 (끝 캡 같은 평면 겹침 방지)
+                add_oct_tube(mb, r0v + zt + ru * 0.01, r1v + zt - ru * 0.01, 0.07, trim_reg, n=8)
+            for c_pt, r_pt in hips:
+                cv, rv = np.asarray(c_pt, float), np.asarray(r_pt, float)
+                hu = rv - cv
+                hl = float(np.linalg.norm(hu))
+                hu /= hl
+                zt = np.array([0.0, 0.0, 0.05 + 0.065 + 0.015])
+                add_oct_tube(mb, cv + zt + hu * 0.02, rv + zt - hu * 0.12, 0.055, trim_reg, n=6)
+            # 처마 막새 띠 위 둥근 끝선 (연속 관, 모서리는 앞뒤 관만 끝까지)
+            ze = z_e1 - 0.01
+            add_oct_tube(mb, (ex0 - er_o + 0.01, ey0 + 0.02, ze), (ex1 + er_o - 0.01, ey0 + 0.02, ze), 0.04, trim_reg, n=6)
+            add_oct_tube(mb, (ex1 + er_o - 0.01, ey1 - 0.02, ze), (ex0 - er_o + 0.01, ey1 - 0.02, ze), 0.04, trim_reg, n=6)
+            add_oct_tube(mb, (ex0 + 0.02, ey0 + 0.07, ze), (ex0 + 0.02, ey1 - 0.07, ze), 0.04, trim_reg, n=6)
+            add_oct_tube(mb, (ex1 - 0.02, ey1 - 0.07, ze), (ex1 - 0.02, ey0 + 0.07, ze), 0.04, trim_reg, n=6)
 
 
 def _world_tiled_rect(mb: K.MeshBuilder, pts, region: str):
@@ -2266,21 +2403,21 @@ def _build_ext_stairs(mb: K.MeshBuilder, wins: K.WindowSet, spec: DetachedSpec, 
         mb.box(x0, x1, 0.0, d, z_slab1, z_top, "wall_main", skip=("bottom",))
         add_hip_roof(mb, x0, x1, 0.0, d, z_top, spec.eave_out, spec.roof_rise, stage)
         # 계단 매스 (랜딩 블록 + 경사 프리즘 1덩어리)
-        mb.box(xl, x_lr, y_po, -0.002, 0.0, z_slab1 + h_par, "plaster_white", skip=("bottom", "back"))
+        mb.box(xl, x_lr, y_po, -0.002, 0.0, z_slab1 + h_par, "stucco", skip=("bottom", "back"))
         prof = [(x_lr, 0.0), (xr, 0.0), (xr, r + h_par), (x_lr, z_slab1 + h_par)]
-        add_tiled_slope_poly(mb, [(x, y_po, z) for x, z in prof], "plaster_white", stage)
-        uvp = mb.atlas.uv("plaster_white")
+        add_tiled_slope_poly(mb, [(x, y_po, z) for x, z in prof], "stucco", stage)
+        uvp = mb.atlas.uv("stucco")
         mb.quad([(x_lr, y_po, z_slab1 + h_par), (xr, y_po, r + h_par), (xr, -0.002, r + h_par),
-                 (x_lr, -0.002, z_slab1 + h_par)], uvp, "plaster_white")
+                 (x_lr, -0.002, z_slab1 + h_par)], uvp, "stucco")
         mb.quad([(xr, y_po, 0.0), (xr, -0.002, 0.0), (xr, -0.002, r + h_par), (xr, y_po, r + h_par)],
-                uvp, "plaster_white")
+                uvp, "stucco")
         for a_, b_ in ((-sx, g0 - gp), (g1 + gp, sx)):
-            mb.box(a_, b_, fy0, fy1, 0.0, fh, "plaster_white", skip=("bottom",))
-        mb.box(-sx, -sx + 0.18, fy1, ry0, 0.0, fh, "plaster_white", skip=("bottom",))
-        mb.box(sx - 0.18, sx, fy1, ry0, 0.0, fh, "plaster_white", skip=("bottom",))
-        mb.box(-sx, sx, ry0, ry1, 0.0, fh, "plaster_white", skip=("bottom",))
-        mb.box(g0 - gp, g0, fy0 - 0.05, fy1 + 0.05, 0.0, gh, "plaster_white", skip=("bottom",))
-        mb.box(g1, g1 + gp, fy0 - 0.05, fy1 + 0.05, 0.0, gh, "plaster_white", skip=("bottom",))
+            mb.box(a_, b_, fy0, fy1, 0.0, fh, "stucco", skip=("bottom",))
+        mb.box(-sx, -sx + 0.18, fy1, ry0, 0.0, fh, "stucco", skip=("bottom",))
+        mb.box(sx - 0.18, sx, fy1, ry0, 0.0, fh, "stucco", skip=("bottom",))
+        mb.box(-sx, sx, ry0, ry1, 0.0, fh, "stucco", skip=("bottom",))
+        mb.box(g0 - gp, g0, fy0 - 0.05, fy1 + 0.05, 0.0, gh, "stucco", skip=("bottom",))
+        mb.box(g1, g1 + gp, fy0 - 0.05, fy1 + 0.05, 0.0, gh, "stucco", skip=("bottom",))
         return
 
     # 1. 기단 + 내부 코어
@@ -2338,7 +2475,7 @@ def _build_ext_stairs(mb: K.MeshBuilder, wins: K.WindowSet, spec: DetachedSpec, 
         sx1_ = xr - i * t
         sx0_ = sx1_ - t
         mb.box(sx0_, sx1_, y_pi, 0.0, 0.0, (i + 1) * r,
-               {"default": "plaster_white", "top": "concrete_light", "right": "concrete_light"},
+               {"default": "stucco", "top": "concrete_light", "right": "concrete_light"},
                skip=("front", "back", "left", "bottom"))
         if stage == 0:
             # 디딤 코 미끄럼 방지 홈 줄 (2 cm, 디딤면 위 3 mm)
@@ -2346,20 +2483,20 @@ def _build_ext_stairs(mb: K.MeshBuilder, wins: K.WindowSet, spec: DetachedSpec, 
                    skip=("bottom",))
     # 6-2 랜딩 블록 (윗면 z_land, 왼쪽 끝 벽은 6-4 에서)
     mb.box(xl + wall_t, x_lr, y_pi, 0.0, 0.0, z_land,
-           {"default": "plaster_white", "top": "concrete_light"}, skip=("front", "back", "left", "bottom"))
+           {"default": "stucco", "top": "concrete_light"}, skip=("front", "back", "left", "bottom"))
     # 6-3 경사 난간벽 (y_po..y_pi, 앞·뒤 면 타일 UV, 끝면 닫힘)
     top_l, top_r = z_slab1 + h_par, r + h_par
     prof_f = [(x_lr, y_po, 0.0), (xr, y_po, 0.0), (xr, y_po, top_r), (x_lr, y_po, top_l)]
     prof_b = [(xr, y_pi, 0.0), (x_lr, y_pi, 0.0), (x_lr, y_pi, top_l), (xr, y_pi, top_r)]
-    add_tiled_slope_poly(mb, prof_f, "plaster_white", stage)
-    add_tiled_slope_poly(mb, prof_b, "plaster_white", stage)
-    uvp = mb.atlas.uv("plaster_white")
-    mb.quad([(xr, y_po, 0.0), (xr, y_pi, 0.0), (xr, y_pi, top_r), (xr, y_po, top_r)], uvp, "plaster_white")
-    mb.quad([(x_lr, y_po, top_l), (xr, y_po, top_r), (xr, y_pi, top_r), (x_lr, y_pi, top_l)], uvp, "plaster_white")
+    add_tiled_slope_poly(mb, prof_f, "stucco", stage)
+    add_tiled_slope_poly(mb, prof_b, "stucco", stage)
+    uvp = mb.atlas.uv("stucco")
+    mb.quad([(xr, y_po, 0.0), (xr, y_pi, 0.0), (xr, y_pi, top_r), (xr, y_po, top_r)], uvp, "stucco")
+    mb.quad([(x_lr, y_po, top_l), (xr, y_po, top_r), (xr, y_pi, top_r), (x_lr, y_pi, top_l)], uvp, "stucco")
     # 6-4 랜딩 앞 난간벽 (계단 밑 창고문 포함, 벽 두께 0.22) + 왼쪽 끝 벽
-    add_recessed_wall(mb, wins, "y", y_po, -1, xl, x_lr, 0.0, z_slab1 + h_par, "plaster_white",
+    add_recessed_wall(mb, wins, "y", y_po, -1, xl, x_lr, 0.0, z_slab1 + h_par, "stucco",
                       [(xl + 0.32, xl + 1.12, 0.0, 1.95, "door_solid", 0, 3)], stage, spec.seed + 20, wall_t=wall_t)
-    _world_tiled_box(mb, xl, xl + wall_t, y_pi, -0.002, 0.0, z_slab1 + h_par, "plaster_white", skip=("bottom", "back"))
+    _world_tiled_box(mb, xl, xl + wall_t, y_pi, -0.002, 0.0, z_slab1 + h_par, "stucco", skip=("bottom", "back"))
     # 6-5 갓돌 (경사 + 수평, 두께 8 cm, 양쪽 2 cm 내밈)
     yc = 0.5 * (y_po + y_pi)
     zc_l, zc_r = top_l + 0.04, top_r + 0.04
@@ -2401,16 +2538,16 @@ def _build_ext_stairs(mb: K.MeshBuilder, wins: K.WindowSet, spec: DetachedSpec, 
 
     # 8. 담장: 흰 미장 콘크리트 담 + 콘크리트 갓돌 + 흰 기둥 대문 (d03_stair_side 흰 담)
     for a_, b_ in ((-sx + 0.18, g0 - gp), (g1 + gp, sx - 0.18)):
-        _world_tiled_box(mb, a_, b_, fy0, fy1, 0.0, fh, "plaster_white", skip=("bottom",))
+        _world_tiled_box(mb, a_, b_, fy0, fy1, 0.0, fh, "stucco", skip=("bottom",))
         mb.box(a_ + (0.03 if a_ < 0 else 0.0), b_ - (0.03 if b_ > 0 else 0.0), fy0 - 0.03, fy1 + 0.03,
                fh, fh + 0.07, "concrete_light")       # 옆담 갓돌과 맞대기 (같은 평면 겹침 0)
     for s0_, s1_ in ((-sx, -sx + 0.18), (sx - 0.18, sx)):
-        _world_tiled_box(mb, s0_, s1_, fy0, ry0, 0.0, fh, "plaster_white", skip=("bottom",))
+        _world_tiled_box(mb, s0_, s1_, fy0, ry0, 0.0, fh, "stucco", skip=("bottom",))
         mb.box(s0_ - 0.03, s1_ + 0.03, fy0 - 0.03, ry0 - 0.03, fh, fh + 0.07, "concrete_light")
-    _world_tiled_box(mb, -sx, sx, ry0, ry1, 0.0, fh, "plaster_white", skip=("bottom",))
+    _world_tiled_box(mb, -sx, sx, ry0, ry1, 0.0, fh, "stucco", skip=("bottom",))
     mb.box(-sx - 0.03, sx + 0.03, ry0 - 0.03, ry1 + 0.03, fh, fh + 0.07, "concrete_light")
     for pa, pb in ((g0 - gp, g0), (g1, g1 + gp)):
-        _world_tiled_box(mb, pa, pb, fy0 - 0.06, fy1 + 0.06, 0.0, gh, "plaster_white", skip=("bottom",))
+        _world_tiled_box(mb, pa, pb, fy0 - 0.06, fy1 + 0.06, 0.0, gh, "stucco", skip=("bottom",))
         mb.box(pa - 0.04, pb + 0.04, fy0 - 0.10, fy1 + 0.10, gh, gh + 0.08, "concrete_light")
     _build_iron_gate(mb, g0, g1, fy0, fy1, stage)
 
@@ -2465,17 +2602,18 @@ def _build_shop_1f(mb: K.MeshBuilder, wins: K.WindowSet, spec: DetachedSpec, sta
     if stage == 2:
         mb.box(x0, x1, 0.0, d, 0.0, z_slab0, "wall_main", skip=("bottom",))
         mb.box(x0 - c_ov, x1 + c_ov, -c_ov, d + c_ov, z_slab0, z_slab1, "plaster_white")
-        mb.box(x0, x1, 0.0, d, z_slab1, z_par, {"default": "wall_main", "top": "terrace_floor"})
+        mb.box(x0, x1, 0.0, d, z_slab1, z_par, {"default": "wall_main", "top": "urethane"})
         mb.box(x0 - 0.04, x1 + 0.04, -0.04, d + 0.04, z_par, z_par + 0.10, "plaster_white")
         mb.box(-5.60, 3.70, -0.14, -0.035, 2.40, 3.24, "shop_signs")
         mb.box(2.60, 4.40, 6.50, 8.30, z_par + 0.10, z_top + 2.10, "pvc_white")
+        mb.box(-5.20, -2.80, 6.20, 9.50, z_par + 0.10, z_top + 2.43, "wall_main")
         return
 
     # 1. 내부 코어 (윗면 = 옥상 바닥 마감)
     ci = wall_t + 0.02
     mb.box(x0 + ci, x1 - ci, ci, d - ci, 0.0, z_slab0 - 0.01, "wall_main", skip=("bottom",))
     mb.box(x0 + ci, x1 - ci, ci, d - ci, z_slab1 + 0.01, z_top,
-           {"default": "wall_main", "top": "terrace_floor"})
+           {"default": "wall_main", "top": "urethane"})
 
     # 2. 1층 상가 전면 (암회색 알루미늄 샷시 쇼윈도·유리문 2곳 + 주택 현관)
     add_recessed_wall(mb, wins, "y", 0.0, -1, x0, x1, 0.0, z_slab0, "wall_main",
@@ -2539,6 +2677,56 @@ def _build_shop_1f(mb: K.MeshBuilder, wins: K.WindowSet, spec: DetachedSpec, sta
             mb.box(kx - 0.012, kx + 0.012, 6.488, 6.50, z_top + 0.05, z_top + 2.05, "equip_gray", skip=("back",))
         mb.box(2.58, 4.42, 6.48, 8.32, z_top + 2.10, z_top + 2.14, "equip_gray")
 
+    # 5-1. 한국형 상가주택 옥상 디테일 (2026-11-28 인게임 피드백: 회색 평면 + 물탱크뿐이라 밋밋)
+    #      우레탄 방수 구획(재질 줄눈) + 파라펫 안쪽 방수 턱, 옥탑 계단실·철문, 루프 드레인, 실외기, 통기관·배관
+    xi0, xi1, yi0, yi1 = x0 + pr, x1 - pr, pr, d - pr          # 파라펫 안쪽
+    if stage == 0:
+        ct, ch = 0.06, 0.16                                      # 방수 턱 (바깥 면은 파라펫 안쪽 면과 맞대기 -> 생략)
+        mb.box(xi0, xi1, yi0, yi0 + ct, z_top, z_top + ch, "urethane", skip=("bottom", "front"))
+        mb.box(xi0, xi1, yi1 - ct, yi1, z_top, z_top + ch, "urethane", skip=("bottom", "back"))
+        mb.box(xi0, xi0 + ct, yi0 + ct, yi1 - ct, z_top, z_top + ch, "urethane", skip=("bottom", "left", "front", "back"))
+        mb.box(xi1 - ct, xi1, yi0 + ct, yi1 - ct, z_top, z_top + ch, "urethane", skip=("bottom", "right", "front", "back"))
+        # 루프 드레인 (뒤 모서리 2곳, 우수관 위치와 맞춤) + 주철 덮개
+        for dx in (xi0 + 0.30, xi1 - 0.30):
+            mb.box(dx - 0.13, dx + 0.13, yi1 - 0.36, yi1 - 0.10, z_top, z_top + 0.012, "shadow_recess", skip=("bottom",))
+            mb.box(dx - 0.10, dx + 0.10, yi1 - 0.33, yi1 - 0.13, z_top + 0.012, z_top + 0.05, "iron_dark", skip=("bottom",))
+    # 옥탑 계단실 (뒤 왼쪽, 벽돌 + 흰 두겁 + 철문 + 차양 + 벽등)
+    ox0, ox1, oy0, oy1 = -5.20, -2.80, 6.20, 9.50
+    oz0, oz1 = z_top, z_top + 2.35
+    if stage < 2:
+        mb.box(ox0, ox1, oy0 + wall_t + 0.02, oy1, oz0, oz1, "wall_main", skip=("bottom", "front"))
+        add_recessed_wall(mb, wins, "y", oy0, -1, ox0, ox1, oz0, oz1, "wall_main",
+                          [(-4.45, -3.55, oz0 + 0.12, oz0 + 2.08, "door_solid", 2, 3)],
+                          stage, spec.seed + 30, wall_t=wall_t + 0.02)
+        mb.box(ox0 - 0.05, ox1 + 0.05, oy0 - 0.05, oy1 + 0.05, oz1, oz1 + 0.08, "plaster_white")
+        if stage == 0:
+            mb.box(-4.60, -3.40, oy0 - 0.70, oy0 - 0.02, oz0 + 2.22, oz0 + 2.26, spec.poly_tint)   # 철문 차양
+            for ax in (-4.56, -3.44):
+                add_beam(mb, (ax, oy0 - 0.02, oz0 + 2.10), (ax, oy0 - 0.66, oz0 + 2.215), 0.012, 0.012, "iron_dark")
+            K.axbox(mb, "y", oy0, -1, -3.30, -3.10, 0.0, 0.09, oz0 + 1.90, oz0 + 2.04, "iron_dark")
+            K.axbox(mb, "y", oy0, -1, -3.27, -3.13, 0.02, 0.105, oz0 + 1.92, oz0 + 2.02, "lamp")
+            # 통기관 2개 (흰 PVC, 갓 포함) + 실외기 냉매관 (바닥 받침 위)
+            for vx, vy in ((0.60, 8.80), (1.30, 8.95)):
+                add_oct_tube(mb, (vx, vy, z_top), (vx, vy, z_top + 0.85), 0.05, "pipe_white", n=8)
+                mb.box(vx - 0.08, vx + 0.08, vy - 0.08, vy + 0.08, z_top + 0.85, z_top + 0.92, "pipe_white")
+        # 옥상 실외기 2대 (철제 받침대 위, 앞면 루버) — 파라펫 뒤쪽 앞열
+        for ax in (-1.60, -0.50):
+            ay0, ay1 = 1.10, 1.42
+            mb.box(ax - 0.42, ax + 0.42, ay0, ay1, z_top + 0.14, z_top + 0.74, "equip_gray")
+            K.paint(mb, "y", ay0, -1, ax - 0.37, ax + 0.37, z_top + 0.19, z_top + 0.69, "louver")
+            if stage == 0:
+                for lx in (ax - 0.36, ax + 0.32):
+                    mb.box(lx, lx + 0.04, ay0 - 0.04, ay1 + 0.04, z_top, z_top + 0.14, "iron_dark", skip=("bottom",))
+                add_oct_tube(mb, (ax - 0.10, ay0 + 0.001, z_top + 0.44), (ax - 0.10, ay0 - 0.02, z_top + 0.44),
+                             0.19, "iron_dark", n=8)
+                mb.box(ax + 0.42, ax + 0.50, ay0 + 0.10, ay0 + 0.18, z_top + 0.30, z_top + 0.40, "pipe_white")
+                # 냉매관 덕트: 실외기 옆 -> 바닥 받침(블록) 위로 계단실 쪽
+                mb.box(ax + 0.50, ax + 0.58, ay0 + 0.10, ay0 + 0.18, z_top + 0.06, z_top + 0.40, "pipe_white", skip=("bottom",))
+        if stage == 0:
+            mb.box(-0.50 + 0.58, 2.40, 1.20, 1.30, z_top + 0.06, z_top + 0.14, "pipe_white")
+            for bx in (0.40, 1.20, 2.00):
+                mb.box(bx - 0.06, bx + 0.06, 1.16, 1.34, z_top, z_top + 0.06, "concrete_light", skip=("bottom",))
+
     # 6. 간판 (판류 2개 + 세로 돌출 1개, 칸 전체 UV — 규칙 12·19, 가상 상호)
     def sign_board(xa, xb, za, zb, fu0, fv0, fu1, fv1):
         K.axbox(mb, "y", 0.0, -1, xa, xb, 0.035, 0.14, za, zb, "iron_dark", skip=("front",))
@@ -2596,11 +2784,44 @@ def build_stage(spec: DetachedSpec, a: K.Atlas, stage: int):
     return mb, wins
 
 
+class _RotatedWindows:
+    """WindowSet 결과 메시에 같은 회전을 적용 (export_asset 은 .build(atlas=) 만 부른다)."""
+
+    def __init__(self, wins, fn):
+        self.wins, self.fn, self.items = wins, fn, wins.items
+
+    def build(self, **kw):
+        out = self.wins.build(**kw)
+        for m in out:
+            self.fn(m)
+        return out
+
+
+def _front_rot_fn(spec: DetachedSpec):
+    """front_rot=90: (x, y) -> (-y + D/2, x + W/2). 행렬식 +1 회전(규칙 10)이라 면 방향 유지.
+    생성 좌표 왼쪽 벽(x = -W/2)이 새 정면 y = 0, 뒷마당(+Y)은 새 왼쪽(-X)으로 간다."""
+    if spec.front_rot == 0:
+        return None
+    if spec.front_rot != 90:
+        raise ValueError(f"{spec.name}: front_rot {spec.front_rot} unsupported")
+    cx = 0.5 * (spec.depth + spec.rear_yard_d)
+    cy = 0.5 * spec.width
+
+    def fn(m):
+        m.verts = [(-y + cx, x + cy, z) for x, y, z in m.verts]
+    return fn
+
+
 def build_and_export(spec: DetachedSpec, out_root=None):
     a = build_atlas(spec)
     main, wins = build_stage(spec, a, 0)
     l1, _ = build_stage(spec, a, 1)
     l2, _ = build_stage(spec, a, 2)
+    rot = _front_rot_fn(spec)
+    if rot:
+        for m in (main, l1, l2):
+            rot(m)
+        wins = _RotatedWindows(wins, rot)
     folder, result = K.export_asset(
         spec.name, 1,
         dict(main=main, lod1=l1, lod2=l2, windows=wins),
