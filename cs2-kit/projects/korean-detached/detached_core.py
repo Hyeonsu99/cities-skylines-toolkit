@@ -188,7 +188,6 @@ PRESETS = {
 # 텍스처 페인터 (STYLE_BRIEF 4장 픽셀 실측 sRGB 준수, 오염 띠 금지)
 # ---------------------------------------------------------------------------
 # 발광 배율 (2026-11-28 인게임 피드백: 04 간판 낮 과발광. korean-neighborhood-shop/shop_core.py EMIS_* 기준)
-EMIS_SIGN = 0.20        # 간판 글자 (바탕은 30 %) — 이전 0.12~0.44 범위
 EMIS_LAMP = 0.30        # 현관등·벽등 (이전 1.0)
 EMIS_WIN_SHOP = 0.55    # 04 창 실내등 배율
 
@@ -734,11 +733,7 @@ def _make_shop_signs_painter(spec: DetachedSpec):
             else:
                 rgb = np.full((ctx.h, ctx.w, 3), navy, dtype=np.uint8)
         ctx.rgb[...] = rgb
-        # 야간 간판 은은한 백라이트 발광 (문자 영역만 살짝 더 밝게)
-        lum = rgb.mean(axis=-1) / 255.0
-        # 2026-11-28 인게임 피드백(낮에도 간판이 하얗게 날아감): 0.12~0.44 -> 글자 EMIS_SIGN, 바탕은 그 30 %
-        letters = np.clip((lum - 0.45) * 2.2, 0.0, 1.0)
-        ctx.emis[...] = EMIS_SIGN * (0.30 + 0.70 * letters)
+        # 2026-11-29 인게임 2차 피드백: CS2 는 Emissive 를 야간 전용으로 분리하지 않아 낮에도 하얗게 탐 -> 발광 0 (셀 emissive=None)
         ctx.grain(amp=1.0, scale_px=2, height=0.01, seed=347 + spec.seed)
         ctx.gloss = np.clip(0.56 + 0.03 * _var(ctx, 8, 353 + spec.seed), 0.48, 0.64)
     return painter
@@ -845,7 +840,9 @@ def build_atlas(spec: DetachedSpec) -> K.Atlas:
     a.add("door_wood", color=(96, 70, 54), px=256, gloss=0.44, painter=_make_door_wood_painter(s + 83))
     a.add("door_metal", color=(74, 66, 60), px=128, metal=0.30, gloss=0.52,
           painter=_make_door_metal_painter(s + 85))
-    a.add("doorlock", px=64, gloss=0.6, emissive=(150, 200, 255), painter=_make_doorlock_painter(s + 87))
+    # 04(shop_1f): 간판·벽등·도어록 발광 0 (2026-11-29 인게임: 낮에도 점등·블룸). 01~03 은 그대로
+    no_glow = spec.archetype == "shop_1f"
+    a.add("doorlock", px=64, gloss=0.6, emissive=None if no_glow else (150, 200, 255), painter=_make_doorlock_painter(s + 87))
     a.add("gate_plate", color=(58, 60, 62), px=128, metal=0.40, gloss=0.42,
           painter=_make_gate_plate_painter(s + 91))
     a.add("equip_gray", color=(184, 186, 184), px=128, gloss=0.36, painter=_solid(2.2, 0.30, 0.42, s + 89))
@@ -853,7 +850,7 @@ def build_atlas(spec: DetachedSpec) -> K.Atlas:
     a.add("meter_face", color=(188, 190, 188), px=128, gloss=0.36, painter=_make_meter_painter(s + 101))
     a.add("pipe_white", color=(196, 198, 198), px=64, gloss=0.48, painter=_solid(1.5, 0.42, 0.54, s + 103))
     a.add("address", px=256, gloss=0.48, painter=_make_address_painter(spec.road_name, spec.road_no))
-    a.add("lamp", color=(244, 224, 182), emissive=(255, 224, 168), px=32, gloss=0.62,
+    a.add("lamp", color=(244, 224, 182), emissive=None if no_glow else (255, 224, 168), px=32, gloss=0.62,
           painter=_dim(_solid(1.0, 0.56, 0.66, s + 107), EMIS_LAMP))
     a.add("shadow_recess", color=(34, 34, 38), px=32, gloss=0.10, painter=_solid(1.2, 0.08, 0.14, s + 111))
 
@@ -863,7 +860,7 @@ def build_atlas(spec: DetachedSpec) -> K.Atlas:
 
     if spec.archetype == "shop_1f":
         a.add("shop_signs", color=(68, 72, 78), px=512, gloss=0.56,
-              emissive=(255, 240, 210), painter=_make_shop_signs_painter(spec))
+              painter=_make_shop_signs_painter(spec))
         a.add("awning_green", color=(66, 94, 82), px=128, gloss=0.18,
               painter=_make_awning_painter(s + 121))
         a.add("awning_wine", color=(116, 68, 76), px=128, gloss=0.18,
