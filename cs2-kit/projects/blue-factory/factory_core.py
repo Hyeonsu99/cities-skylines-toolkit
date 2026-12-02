@@ -632,7 +632,7 @@ def _paint_window_atlas(ctx):
     work_level = np.array([0.92, 0.62, 0.31, 0.0])[np.minimum(cell_id, 3)]
     work_glow = work_level * (0.74 + 0.26 * fv) * np.where(wire, 0.85, 1.0)
     office_glow = (0.52 + 0.26 * ((h * 19.0) % 1.0)) * (0.76 + 0.24 * fv) * np.where(blind, 0.56, 1.0)
-    ctx.emis[...] = guard * np.where(workshop, work_glow, np.where(cell_id < 9, office_glow, 0.0))
+    ctx.emis[...] = 0.55 * guard * np.where(workshop, work_glow, np.where(cell_id < 9, office_glow, 0.0))
     ctx.gloss[...] = np.where(workshop, 0.56, np.where(blind, 0.35, 0.86))
 
 
@@ -841,9 +841,9 @@ def make_atlas(spec: FactorySpec, size=4096):
     A.add("shutter", color=(158, 164, 170), ctrl=(0, 0, 255), metal=0.58, gloss=0.45,
           px=1024, tile=(4.0, 4.0), painter=_paint_shutter, normal_strength=2.3)
     A.add("window", color=(64, 102, 114), ctrl=(0, 0, 0), metal=0.0, gloss=0.88,
-          emissive=(236, 244, 255), px=1024, painter=_paint_window_atlas)
+          emissive=(255, 224, 176), px=1024, painter=_paint_window_atlas)
     A.add("sign_plate", color=(22, 50, 94), ctrl=(0, 0, 0), metal=0.22, gloss=0.42,
-          emissive=(225, 240, 255), px=1024, painter=_paint_factory_sign, normal_strength=2.5)
+          emissive=None, px=1024, painter=_paint_factory_sign, normal_strength=2.5)
     A.add("plinth", color=(108, 112, 116), ctrl=(0, 0, 0), metal=0.0, gloss=0.20,
           px=512, tile=(4.0, 2.0), variants=2, painter=_paint_plinth, normal_strength=2.5)
     A.add("skylight_frp", color=(198, 224, 234), ctrl=(0, 0, 0), metal=0.0, gloss=0.74,
@@ -869,9 +869,9 @@ def make_atlas(spec: FactorySpec, size=4096):
     A.add("safety_yellow", color=(196, 162, 68), ctrl=(0, 0, 0), metal=0.10, gloss=0.40,
           px=64, painter=_paint_safety_yellow, normal_strength=1.8)
     A.add("light_warm", color=(255, 246, 224), ctrl=(0, 0, 0), metal=0.0, gloss=0.85,
-          emissive=(255, 232, 185), px=64, painter=_paint_warm_light)
+          emissive=None, px=64, painter=_paint_warm_light)
     A.add("signal_red", color=(228, 64, 48), ctrl=(0, 0, 0), metal=0.20, gloss=0.78,
-          emissive=(255, 76, 54), px=64, painter=_paint_signal_lamp)
+          emissive=None, px=64, painter=_paint_signal_lamp)
     return A
 
 

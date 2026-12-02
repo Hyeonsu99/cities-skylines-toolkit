@@ -96,10 +96,10 @@
    "fbx": null
   },
   "final": {
-   "at": "2026-11-28T21:43:15",
+   "at": "2026-12-02T12:28:20",
    "mode": "final",
    "status": "INCOMPLETE",
-   "label": "final",
+   "label": "",
    "gate": "output/SintanjinCornerShop01_L1_2x2/_check/gate.json",
    "checks": {
     "build": "PASS",
@@ -115,7 +115,7 @@
    "preview": {
     "path": "previews/SintanjinCornerShop01_L1_2x2.png",
     "exists": true,
-    "sha256": "89b92426afc808c3bf54b421b7e3de3086f18fcd0a3941578e390c28a4b819f0",
+    "sha256": "7c95a58cedf08a29c954a19e8ff6554f8c70c79b19654be6a3f7fdc6cecefc47",
     "key": null
    },
    "fbx": null
@@ -259,12 +259,12 @@
    "fbx": null
   }
  },
- "updated_at": "2026-11-28T21:43:15",
+ "updated_at": "2026-12-02T12:28:20",
  "current_stage": "final:INCOMPLETE",
  "generator": "sintanjin_corner_shop_01_cs2.py",
  "generator_hash": "1e565236c9ea5ee5c9f8820d2e155bd5bfe1872cefd987ccf2577ed8745acad8",
  "visual_review": "NOT_CHECKED",
- "reviewed_preview_hash": "93b677b7ee950a178ed7464da985568d55d29ad8fa9387019e4586b49afee8e0",
+ "reviewed_preview_hash": "bf71ea5cd49561ae498f43f1b2789e4fbe2a1c1713304a6a1ae9a05885892ce8",
  "last_gate": {
   "mode": "final",
   "status": "INCOMPLETE",

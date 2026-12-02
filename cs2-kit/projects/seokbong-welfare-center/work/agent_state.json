@@ -2,8 +2,8 @@
  "visual_review": "PASS",
  "current_stage": "review:PASS",
  "generator": "seokbong_welfare_center_cs2.py",
- "generator_hash": "e588f2bac1e4d810fa1d520a3b1cf77bb440b990a85f5f256a5854e4fd9ae1cc",
- "current_preview_hash": "44c9de3eee07c2d926947f7823105dbc37466e2826c12cda94e51c5dffdcb078",
+ "generator_hash": "e6d42bc266514aaa9fd777a068d80a24d123dca189d382cac764c78140a8db02",
+ "current_preview_hash": "9944b73f3acc77e6dcb512a27faa3d634243387cd842fdf1aa740acc9498d70b",
  "last_gate": {
   "status": "PASS",
   "project": "seokbong-welfare-center",
@@ -29,8 +29,8 @@
    "report": "output\\SeokbongWelfareCenter_L1_7x9\\_check\\report.json"
   },
   "asset": "SeokbongWelfareCenter_L1_7x9",
-  "label": "xreview",
-  "time": "2026-11-19 15:30:51",
+  "label": "",
+  "time": "2026-12-02 12:34:22",
   "build": {
    "asset": "SeokbongWelfareCenter_L1_7x9",
    "fbx": true,
@@ -162,13 +162,9 @@
   "reason": "all requested checks passed"
  },
  "project": "seokbong-welfare-center",
- "updated_at": "2026-11-19T15:30:58",
- "visual_review_note": "교차검토(총괄): 창대·인방 ax_bevel, 옥탑 코핑 bevel_box. main 39.9k->44.3k(+11%), diff 소규모·LF 유지·범위 밖 0, final 재실행 PASS(사진·타일 PASS 유지), 근접 렌더 확인",
+ "updated_at": "2026-12-02T12:35:38",
+ "visual_review_note": "daytime emissive batch 2: external lamp_strip and 4 signs off, interior glazing kept",
  "visual_review_artifacts": [
-  {
-   "file": "previews/SeokbongWelfareCenter_L1_7x9.png",
-   "sha256": "44c9de3eee07c2d926947f7823105dbc37466e2826c12cda94e51c5dffdcb078"
-  },
   {
    "file": "previews/photo_check/satellite.png",
    "sha256": "f080e7d9ad3e2dbe11f6cdb5d5b6bc52319a25f14dc381901313cb59594b8afa"
@@ -176,7 +172,11 @@
   {
    "file": "previews/tiles/satellite_map.png",
    "sha256": "b24f95e3a0529128a48324dc699a14536b4f86ad9dc827ec0eba1873572de3c2"
+  },
+  {
+   "file": "previews/SeokbongWelfareCenter_L1_7x9.png",
+   "sha256": "9944b73f3acc77e6dcb512a27faa3d634243387cd842fdf1aa740acc9498d70b"
   }
  ],
- "reviewed_preview_hash": "44c9de3eee07c2d926947f7823105dbc37466e2826c12cda94e51c5dffdcb078"
+ "reviewed_preview_hash": "9944b73f3acc77e6dcb512a27faa3d634243387cd842fdf1aa740acc9498d70b"
 }

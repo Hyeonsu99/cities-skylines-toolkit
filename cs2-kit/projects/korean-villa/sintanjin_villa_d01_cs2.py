@@ -107,7 +107,7 @@ def _signs_painter(ctx):
 
 def build_atlas(spec):
     a = V.build_atlas(spec, wall="brick_brown")
-    a.add("shop_signs", color=(96, 100, 104), px=512, gloss=0.54, emissive=(255, 236, 200), painter=_signs_painter)
+    a.add("shop_signs", color=(96, 100, 104), px=512, gloss=0.54, emissive=None, painter=_signs_painter)
     return a
 
 

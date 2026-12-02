@@ -23,7 +23,7 @@
 | 에셋 | 신탄진IC 톨게이트 | 완료 | `cs2-kit/projects/sintanjin-tollgate/` |
 | 에셋 | 석봉동 행정복지센터 | 완료 (남은 확인 있음) | `cs2-kit/projects/seokbong-welfare-center/` |
 | 에셋 | 고속도로 소품 7종 | 완료 (인게임 미확인) | `cs2-kit/projects/highway-props/` |
-| 에셋 | 신탄진형 단독주택 (저밀도) | 01~04 — 11-28 인게임 2차 피드백(지붕 반짝임·01 정면·03 계단·04 발광/옥상) 수정, 4종 final/review PASS (2026-11-29), 한국형 저밀도 구역 아이콘 SVG, 인게임 미확인 | `cs2-kit/projects/korean-detached/` |
+| 에셋 | 신탄진형 단독주택 (저밀도) | 01~04 + 변형 4종(01B·01C 2×3, 02B·03B 2×2) 총 8종 final/review PASS, 로컬 cs2-import·뷰어·구역 아이콘 SVG 동기화 완료 (2026-12-02), 인게임 미확인 | `cs2-kit/projects/korean-detached/` |
 | 에셋 | 신탄진형 다세대 빌라 (중밀도) | A01·B01·C01·D01 final/review PASS (2026-11-28, B01 출입구 이동·공용 문 개선·C·D 신규), 전 4종 인게임 미확인 | `cs2-kit/projects/korean-villa/` |
 | 에셋 | 한국형 근린상가 01 (저밀도 상업 후보) | 제작·총괄 final/review PASS (2026-11-22), 인게임 외관·발광 피드백은 3절 참고 | `cs2-kit/projects/korean-neighborhood-shop/` |
 | 에셋 | 1970~90년대풍 한국형 주택 4종 | **폐기** (2026-11-19) | git 기록 `748f6a5` |
@@ -37,20 +37,24 @@
 ### 엑슬루타워 12개 동 — 완료
 - 2026-11-19: 창호 3D 창틀·야간 발광 조정, 유리 광택 0.38→0.875, P1 저층부 예산 재배분·P2 창 실내 깊이, 출입구 석재 받침 베벨.
 - 107·108동은 생성기만 바뀌고 결과물이 옛 버전(92,660 tris)으로 남아 있던 것을 재빌드(71,438, 105·106과 동일). **게임에 이미 넣었다면 다시 가져와야 한다.**
+- 2026-12-02: 낮 발광 일괄 수정(105~108동 최상층 대형 간판 `crown_sign`·지상 안내판 `wayfind_sign` `emissive=None`, 12동 소형 항공장애등 등은 권장대로 유지). final/review PASS, `cs2-import`·뷰어 동기화 완료, 인게임 미확인.
 - 삼각형: 101·104·109·112 55k / 102·103·110·111 76.7k / 105~108 71.5k.
 
 ### 파란 지붕 공장 4종 — 완료
 - Small 3x4 · Mid 4x6 · Large 6x6 · RailDepot 4x8(시그니처). 가상 상호 간판(들빛산기·세별정밀·맑은터테크·새솔철도검수).
 - 2026-11-19: 3D 창틀·작업장 점등, 채도 하향·광택 변주, P1 폴리곤 증액(골강판·물받이·하역장 캐노피), 창대·인방·하역 에이프런 베벨. main 10.6k/13.2k/17.2k/16.6k.
+- 2026-12-02: 낮 발광 일괄 수정(`sign_plate`·`light_warm`·`signal_red` `emissive=None`, `window` 차가운 주광색→난백색 `(255,224,176)` × 0.55). final/review PASS, `cs2-import`·뷰어 동기화 완료, 인게임 미확인.
 - 사진 정량 비교는 근접 실사진이 없어 미실시.
 
 ### 신탄진IC 톨게이트 — 완료
 - `SintanjinTollgate_L1_6x4`, 7차선 비대칭 아치·3갠트리. X/V 차로 신호는 서측 아치 전면 테두리 상단에 밀착(가림 해소).
 - 2026-11-19: `trim_white` 6 m 타일로 삼각형 절감 후 캐노피 하부 강재·부스 디테일 재투자, 드레인 부재 겹침면 수정, 기둥 받침·부스 지붕 캡 베벨. main 20.3k.
+- 2026-12-02: 낮 발광 일괄 수정(캐노피 `lamp_strip`·`led_banners` `emissive=None`, 차로 신호등 `sig_green_down`·`sig_red_x`와 부스 창만 유지). final/review PASS, `cs2-import`·뷰어 동기화 완료, 인게임 미확인.
 
 ### 석봉동 행정복지센터 — 완료, 남은 확인 있음
 - `SeokbongWelfareCenter_L1_7x9`(시그니처). 경사로–동측 데크 연결(2안), 로컬푸드 통창·간판, 현관 LED, 서측 2층 테라스 등은 2026-11-18 완료(근거 `work/ramp_link_report.md`, 비교 이미지 `work/*_compare.png`).
 - 2026-11-19: 백색 패널 명도 하향·줄눈 노멀, 태양광 거치대 하부 비가시 부재 제거(48.7k→39.9k) 후 옥상 설비·코핑·물끊기 재투자, 창대·인방 베벨(→44.3k). 위성 외곽 일치 64% 유지.
+- 2026-12-02: 낮 발광 일괄 수정(`lamp_strip`·`sign_monolith`·`sign_localfood`·`sign_center_roof`·`sign_welfare_led` 모두 `emissive=None`, 실내 창만 유지). final/review PASS, `cs2-import`·뷰어 동기화 완료, 인게임 미확인.
 - **남은 확인**: 북측동 3층 띠 색(`brown_panel` vs 준공 사진의 짙은 회색) 사용자 판단, 남동 표지석 구성, 계단·국기게양대·전실 치수(추정값).
 
 ### 고속도로 소품 7종 — 완료 (인게임 미확인)
@@ -65,6 +69,9 @@
 - 2026-11-28 03호 `SintanjinHouse03_L1_2x2`(흑회 벽돌 + 전면 흰 미장 외부계단 18단·막힌 난간벽·갓돌·레일·계단 밑 창고문, 흰 담장) 10,146/2,788/144(+창76), 04호 `SintanjinHouse04_L1_2x2`(1층 근린상가 2곳·가상 상호 간판·천막 어닝·세로 간판 + 2층 적갈 벽돌·평지붕 파라펫·물탱크) 7,572/2,582/70(+창82) 신규. 근거 사진은 석봉동 파노라마 d03_*·d04_*(SOURCES.md). 4종 final·review PASS, 겹침 면·알베도 경고 0, 눈높이 1.6 m 원근 낮/밤 렌더(`eye_render.py`, `previews/eye_1128/`). 인게임 미확인.
 - 2026-11-29 11-28 인게임 2차 피드백 수정(Orca 워커): 지붕 흰 점선의 원인은 처마 끝 0.13 m 막새 상자 수백 개의 해 반사와 기와 타일 UV 여백 부족(밉맵 격자선)이었다. 처마 연속 막새 띠·두꺼운 용마루/추녀(둥근 수키와 관)·기와 칸 여백 16 px·광택 0.12~0.26·ControlMask 변주 해제·LOD2 단색 기와로 해소. 01은 현관·테라스가 도로를 보도록 90° 회전(`front_rot`, 2×3 부지 안 13.9×14.5 m). 03 계단·담장은 회백 스타코, 04는 간판 발광 0.20(바탕 0.06)·창 ×0.55·등 0.30과 옥상 우레탄 방수·옥탑 계단실·실외기·드레인·통기관. 01 12,640/4,096/152, 02 9,358/3,584/154, 03 8,670/2,828/144, 04 8,494/2,738/82, final·review PASS, 겹침 면·알베도 경고 0. 비교 `previews/compare_1129_fix/`(Desktop, 커밋 안 함). 한국형 저밀도 주거 구역 아이콘 `icons/KR_LowResidential.svg`(배포 `cs2-import/ZoneIcons/`). 인게임 미확인.
 - 2026-11-29 04호 간판 낮 과발광 완전 제거(Orca 워커): 0.20으로 낮춰도 CS2가 Emissive를 야간 전용으로 분리하지 않아 낮에 하얗게 탐 → 04(`shop_1f`)만 간판 시트·벽등/현관등·도어록 셀 `emissive=None`(Emissive.png 해당 칸 최대 0, 창 실내등만 남김). 01~03 영향 없음. 8,494/2,738/82, final·review PASS, 낮 눈높이 렌더 `previews/house04_sign_fix.png`. 인게임 미확인.
+- 2026-12-02 로컬 9종 재빌드·동기화 및 단독주택 변형 4종 신규 제작(Orca 순차 워커, 커밋 미실시): `detached_core.py`의 `granite` 아틀라스 키 폴백(`_pick_reg`)을 보완해 근린상가 01·빌라 A01~D01·단독 01~04 총 9종과 `KR_LowResidential.svg`를 이 PC에서 재빌드·동기화했다. 이어서 변형 4종 `SintanjinHouse01B_L1_2x3`(적갈 벽돌·암회청 모임지붕·암회 샷시), `SintanjinHouse01C_L1_2x3`(흑회 벽돌·평지붕 옥상·흰 PVC), `SintanjinHouse02B_L1_2x2`(회백 스타코·암회청 모임지붕·미장 담장), `SintanjinHouse03B_L1_2x2`(적갈 벽돌·외부계단·평지붕·벽돌 담장)을 제작했다(`no_ext_glow=True`, main 8,662~13,264 tris, COPLANAR 0, 알베도 경고 0, 눈높이 1.6 m·지붕 근접 렌더 총괄 교차 검토 PASS, `cs2-import`·뷰어 동기화). 전 에셋 38종 낮 발광 일괄 점검 보고서 `reports/daytime_emissive_audit.md` 작성(안전 12, 주의 11, 조치 권장 15). 전부 인게임 미확인.
+
+- 2026-12-02 낮 발광 일괄 수정(Orca 순차 워커): 단독 01~03호에 `no_ext_glow=True` 통일 적용(벽등·도어록 외부 발광 0), 빌라 A01~D01의 `lamp`·D01 `shop_signs` 및 근린상가 01의 `signs`·`vsign`·`lamp` 모두 `emissive=None` 처리. 10개 프로젝트 18종 재빌드·final/review PASS·`cs2-import`/뷰어 동기화 완료, 인게임 미확인.
 
 ### 신탄진형 다세대 빌라
 
@@ -93,7 +100,6 @@
 **사용자 결정 대기**
 - 맵 범위를 북쪽으로 1.5~2 km 옮길지(현재 높이맵 북단 금강교 36.4585°N, 남단 둔산 36.3295°N). 높이맵은 다른 PC에서 작업했다고 함 — 저장소 반영 여부 미확인.
 - 석봉센터 북측동 3층 띠 색.
-- 공장 사무동의 차가운 흰색 창 조명 유지 여부.
 
 **게임 안에서 확인할 것**
 - 이번에 바뀐 전 에셋 재가져오기: 게임을 끄고 `ImportedData` 캐시에서 해당 에셋 항목을 지운 뒤 `cs2-import/<에셋>`에서 가져온다(아래 규칙).
@@ -195,4 +201,5 @@
 - `reports/detail_gap_analysis.md` — uzacha 대비 디테일 차이 원인(재질 반응·폴리곤 배분·부지·알베도)과 P0~P2 권고.
 - `reports/korean_lowrise_zone_guide.md` — 한국 주거 구역 등록 방식.
 - `reports/korean_housing_lessons.md` — 한국형 주거 재발 방지 규칙 25항.
+- `reports/daytime_emissive_audit.md` — 전 에셋 38종(114 Emissive PNG) 낮 발광 정량 점검 및 사용자 결정 항목 7건(2026-12-02, 인게임 미확인).
 - `maps/sintanjin_jeonmin/ROAD_LANE_GUIDE.md`, `SATELLITE_UPGRADE.md` — 차선 가이드·위성 오버레이(인게임 미확인).

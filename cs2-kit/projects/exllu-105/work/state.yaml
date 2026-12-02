@@ -3,7 +3,7 @@
  "project": "exllu-105",
  "stages": {
   "final": {
-   "at": "2026-11-13T17:15:17",
+   "at": "2026-12-02T12:34:30",
    "mode": "final",
    "status": "INCOMPLETE",
    "label": "",
@@ -18,11 +18,11 @@
     "fbx": "PASS",
     "visual_review": "NOT_CHECKED"
    },
-   "generator_hash": "881100fa9526547b105f37f6ae91a2d0352872ece65c5eb89a5c30521284305c",
+   "generator_hash": "4c5479a39422d173176076cba09ffbaa0629e00a68b4322ae99324d757dd7e5b",
    "preview": {
     "path": "previews/HighriseTower105_L1_5x6.png",
     "exists": true,
-    "sha256": "e907eb92b5bef423561df5fe1bd9ff936b487e1d49e9b7bab50b96f86960f345",
+    "sha256": "ff542cbdec6e58a82004a5041932c6545abec530ff099dafe1ebb88f3b817be0",
     "key": null
    },
    "fbx": null
@@ -328,12 +328,12 @@
    "fbx": null
   }
  },
- "updated_at": "2026-11-19T15:40:39",
+ "updated_at": "2026-12-02T12:34:30",
  "current_stage": "final:INCOMPLETE",
  "generator": "exllu_105_cs2.py",
- "generator_hash": "adcaa289e50308385473768a284afc2f43040778862af9a6aa4aaeca8331ee71",
+ "generator_hash": "4c5479a39422d173176076cba09ffbaa0629e00a68b4322ae99324d757dd7e5b",
  "visual_review": "NOT_CHECKED",
- "reviewed_preview_hash": "f3767a2bdffc9ea2470fcc7c6b1a2ae9643b5fcdf0ce364b5c37bb1ad50559bf",
+ "reviewed_preview_hash": "48c7bc27c12292385ae936da0aa70f42b50d46818c5cbb169ffed20605d73085",
  "last_gate": {
   "mode": "final",
   "status": "INCOMPLETE",

@@ -22,10 +22,10 @@
    "fbx": null
   },
   "final": {
-   "at": "2026-11-16T09:06:54",
+   "at": "2026-12-02T12:34:59",
    "mode": "final",
    "status": "INCOMPLETE",
-   "label": "final",
+   "label": "",
    "gate": "output/BlueRailDepot_L1_4x8/_check/gate.json",
    "checks": {
     "build": "PASS",
@@ -41,7 +41,7 @@
    "preview": {
     "path": "previews/BlueRailDepot_L1_4x8.png",
     "exists": true,
-    "sha256": "b53a351c581179f513a5b42475d9cc161288741c2bf7ffd2c08e825fda3995d4",
+    "sha256": "5b8cb6aaf2ae004e04b397c79526a4a15a25883d4b212244669cc87033a6a748",
     "key": null
    },
    "fbx": null
@@ -416,12 +416,12 @@
    "fbx": null
   }
  },
- "updated_at": "2026-11-19T15:31:49",
+ "updated_at": "2026-12-02T12:34:59",
  "current_stage": "final:INCOMPLETE",
  "generator": "blue_rail_depot_cs2.py",
  "generator_hash": "31cba983e9bcce6f6fd186c7180eaa07e70b7539e53b3b7dac7d07e48aa6489b",
  "visual_review": "NOT_CHECKED",
- "reviewed_preview_hash": "10580b1bf7997e819acc6ed63c92346d83d3507853aa3bd88f534f58eed2aeda",
+ "reviewed_preview_hash": "1ae6eb38a792a7d961f1545ce65ab9eca257d272a8af2412abc292bc11041aab",
  "last_gate": {
   "mode": "final",
   "status": "INCOMPLETE",

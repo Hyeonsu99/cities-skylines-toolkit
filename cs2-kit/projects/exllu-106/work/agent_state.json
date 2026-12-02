@@ -2,8 +2,8 @@
  "visual_review": "PASS",
  "current_stage": "review:PASS",
  "generator": "exllu_106_cs2.py",
- "generator_hash": "bffcb4131261d4cbcb29c42fc45936f88b0823b468dc766e6e7bd27dc05cfa12",
- "current_preview_hash": "62995d7d22d7558e9ddff4a929f57c21ce7f3baa6b287f74302e7c597a2f14be",
+ "generator_hash": "d6da1456db82438450831ecf1c0eda85039f42cdca3646498ddc442eb2f30acc",
+ "current_preview_hash": "3958dde1f1c78b95913df496df237ed0e48ef64cc0863eb1754c90976274e067",
  "last_gate": {
   "status": "PASS",
   "project": "exllu-106",
@@ -29,8 +29,8 @@
    "report": "output\\HighriseTower106_L1_5x6\\_check\\report.json"
   },
   "asset": "HighriseTower106_L1_5x6",
-  "label": "xreview",
-  "time": "2026-11-19 15:40:54",
+  "label": "",
+  "time": "2026-12-02 12:34:48",
   "build": {
    "asset": "HighriseTower106_L1_5x6",
    "fbx": true,
@@ -97,7 +97,7 @@
      "lod1_win": 0,
      "lod2_win": 0
     },
-    "time_s": 2.4
+    "time_s": 2.7
    },
    "report": "output\\HighriseTower106_L1_5x6\\_check\\report.json"
   },
@@ -153,13 +153,9 @@
   "reason": "all requested checks passed"
  },
  "project": "exllu-106",
- "updated_at": "2026-11-19T15:42:07",
- "visual_review_note": "교차검토(총괄): 출입구 베벨, final 재실행 PASS, 사진·타일 지표 전후 동일, 근접 렌더 확인",
+ "updated_at": "2026-12-02T12:35:38",
+ "visual_review_note": "daytime emissive batch 2: crown_sign and wayfind_sign off, small lights and windows kept",
  "visual_review_artifacts": [
-  {
-   "file": "previews/HighriseTower106_L1_5x6.png",
-   "sha256": "62995d7d22d7558e9ddff4a929f57c21ce7f3baa6b287f74302e7c597a2f14be"
-  },
   {
    "file": "previews/photo_check/facade_front.png",
    "sha256": "2ce14e7ed61dc79ef2fb82d79d19f58b33a3e50661f8959a16b29565c05ab21f"
@@ -167,7 +163,11 @@
   {
    "file": "previews/tiles/front_map.png",
    "sha256": "ffdbce5603414cf3a59dbfbd6572ddc3b5e30be2e5b1a8213fef0caf5033e2f2"
+  },
+  {
+   "file": "previews/HighriseTower106_L1_5x6.png",
+   "sha256": "3958dde1f1c78b95913df496df237ed0e48ef64cc0863eb1754c90976274e067"
   }
  ],
- "reviewed_preview_hash": "62995d7d22d7558e9ddff4a929f57c21ce7f3baa6b287f74302e7c597a2f14be"
+ "reviewed_preview_hash": "3958dde1f1c78b95913df496df237ed0e48ef64cc0863eb1754c90976274e067"
 }

@@ -217,7 +217,7 @@ def build_atlas(spec: VillaSpec, *, charcoal=False, wall=None) -> K.Atlas:
     # 도시가스 배관 (a01·a02 벽면 적색 도장 배관) — 채도 0.50 로 억제
     a.add("pipe_gas", color=(150, 88, 75), px=64, gloss=0.44, painter=DC._solid(1.5, 0.38, 0.50, s + 105))
     a.add("stopper", color=(150, 136, 92), px=64, gloss=0.30, painter=DC._solid(2.0, 0.24, 0.36, s + 109))
-    a.add("lamp", color=(244, 224, 182), emissive=(255, 224, 162), px=32, gloss=0.62,
+    a.add("lamp", color=(244, 224, 182), emissive=None, px=32, gloss=0.62,
           painter=DC._solid(1.0, 0.56, 0.66, s + 107))
     a.add("address", px=256, gloss=0.48,
           painter=_plate_painter(f"addr_{spec.road_name}_{spec.road_no}", _draw_address(spec.road_name, spec.road_no)))

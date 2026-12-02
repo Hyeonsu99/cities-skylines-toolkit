@@ -873,18 +873,18 @@ def make_atlas(size=4096):
     A.add("monolith_stone", color=(118, 120, 122), ctrl=(0, 0, 0), metal=0.0, gloss=0.20,
           px=256, tile=(2.0, 2.0), painter=_paint_monolith_stone, normal_strength=2.8)
     A.add("lamp_strip",    color=(252, 248, 232), ctrl=(0, 0, 0), metal=0.10, gloss=0.65,
-          emissive=(255, 244, 212), px=128, painter=_paint_lamp_strip)
+          emissive=None, px=128, painter=_paint_lamp_strip)
     A.add("window",        color=(74, 118, 150), ctrl=(0, 0, 0), metal=0.14, gloss=0.93,
           emissive=(255, 224, 166), px=768, painter=_paint_window_atlas)
-    # 간판 4종 개별 고해상도 칸 (실사 가로세로 비율 정렬; 글자 획 발광만 남기고 밝기를 기존 대비 약 1/3로 축소)
+    # 간판 4종 개별 고해상도 칸 (낮 과발광 방지를 위해 외부 간판·전광판 발광 비활성화)
     A.add("sign_center_roof", color=(210, 213, 212), ctrl=(0, 0, 0), metal=0.14, gloss=0.42,
-          emissive=(68, 73, 78), px=256, variants=11, painter=_paint_sign_center_roof, normal_strength=2.6)
+          emissive=None, px=256, variants=11, painter=_paint_sign_center_roof, normal_strength=2.6)
     A.add("sign_welfare_led", color=(18, 22, 28), ctrl=(0, 0, 0), metal=0.18, gloss=0.48,
-          emissive=(78, 136, 148), px=160, variants=11, painter=_paint_sign_welfare_led, normal_strength=2.4)
+          emissive=None, px=160, variants=11, painter=_paint_sign_welfare_led, normal_strength=2.4)
     A.add("sign_localfood",   color=(210, 213, 212), ctrl=(0, 0, 0), metal=0.14, gloss=0.42,
-          emissive=(124, 95, 64), px=144, variants=12, painter=_paint_sign_localfood, normal_strength=2.5)
+          emissive=None, px=144, variants=12, painter=_paint_sign_localfood, normal_strength=2.5)
     A.add("sign_monolith",    color=(84, 54, 42), ctrl=(0, 0, 0), metal=0.34, gloss=0.40,
-          emissive=(255, 242, 216), px=288, variants=2, painter=_paint_sign_monolith, normal_strength=2.4)
+          emissive=None, px=288, variants=2, painter=_paint_sign_monolith, normal_strength=2.4)
     # UV는 빌드마다 layout() 결과로 다시 계산되므로 일반 add 로 넣는다 (키트 내부 _laid 조작 금지).
     A.add("storefront_glass", color=(24, 43, 47), gloss=0.84, px=288, variants=3,
           painter=_paint_storefront_glass)

@@ -3,7 +3,7 @@
  "current_stage": "review:PASS",
  "generator": "blue_rail_depot_cs2.py",
  "generator_hash": "31cba983e9bcce6f6fd186c7180eaa07e70b7539e53b3b7dac7d07e48aa6489b",
- "current_preview_hash": "1ae6eb38a792a7d961f1545ce65ab9eca257d272a8af2412abc292bc11041aab",
+ "current_preview_hash": "5b8cb6aaf2ae004e04b397c79526a4a15a25883d4b212244669cc87033a6a748",
  "last_gate": {
   "status": "PASS",
   "project": "blue-factory",
@@ -29,8 +29,8 @@
    "report": "output\\BlueRailDepot_L1_4x8\\_check\\report.json"
   },
   "asset": "BlueRailDepot_L1_4x8",
-  "label": "xreview",
-  "time": "2026-11-19 15:31:49",
+  "label": "",
+  "time": "2026-12-02 12:34:59",
   "build": {
    "asset": "BlueRailDepot_L1_4x8",
    "fbx": true,
@@ -101,7 +101,7 @@
      "lod1_win": 0,
      "lod2_win": 0
     },
-    "time_s": 0.6
+    "time_s": 0.4
    },
    "report": "output\\BlueRailDepot_L1_4x8\\_check\\report.json"
   },
@@ -149,13 +149,25 @@
   "reason": "all requested checks passed"
  },
  "project": "blue-factory",
- "updated_at": "2026-11-19T15:31:59",
- "visual_review_note": "교차검토(총괄): 창대·인방 ax_bevel 10 mm(뒤 1.2 cm 벽 물림), 하역 에이프런 bevel_box 8 mm(높이 6 cm 유지). 4종 final 재실행 PASS, main +7~10%, LOD 동일, diff 소규모·LF 유지·범위 밖 0, 전후 비교 확인",
+ "updated_at": "2026-12-02T12:35:38",
+ "visual_review_note": "daytime emissive batch 2: external signs/lights off, window warm-white 0.55x verified",
  "visual_review_artifacts": [
   {
+   "file": "previews/BlueFactorySmall_L1_3x4.png",
+   "sha256": "3b0fcfd9ed5bc095b8ccd4093ba68b8b32b769d00c3bef3954026536ff8d2e95"
+  },
+  {
+   "file": "previews/BlueFactoryMid_L1_4x6.png",
+   "sha256": "7f0155a5c3a751f1be6ff23cf522d91c6e52c8b98b11f12d4d60a081e684665c"
+  },
+  {
+   "file": "previews/BlueFactoryLarge_L2_6x6.png",
+   "sha256": "20394eade8832ab885b6ff8d00be1416a136efc4ae5783e914cd1b350efe73de"
+  },
+  {
    "file": "previews/BlueRailDepot_L1_4x8.png",
-   "sha256": "1ae6eb38a792a7d961f1545ce65ab9eca257d272a8af2412abc292bc11041aab"
+   "sha256": "5b8cb6aaf2ae004e04b397c79526a4a15a25883d4b212244669cc87033a6a748"
   }
  ],
- "reviewed_preview_hash": "1ae6eb38a792a7d961f1545ce65ab9eca257d272a8af2412abc292bc11041aab"
+ "reviewed_preview_hash": "5b8cb6aaf2ae004e04b397c79526a4a15a25883d4b212244669cc87033a6a748"
 }

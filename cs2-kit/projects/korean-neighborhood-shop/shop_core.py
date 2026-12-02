@@ -312,11 +312,11 @@ def build_atlas(spec: ShopSpec) -> K.Atlas:
     a.add("pipe_white", color=(196, 198, 198), px=64, gloss=0.48, painter=DC._solid(1.5, 0.42, 0.54, s + 27))
     a.add("awning", color=(92, 122, 168), px=256, tile=(1.2, 1.2), gloss=0.20, painter=_awning_painter(s))
     a.add("sign_frame", color=(70, 72, 76), px=64, gloss=0.40, painter=DC._solid(1.6, 0.34, 0.46, s + 29))
-    a.add("signs", px=1024, gloss=0.52, emissive=(255, 244, 222), painter=_signs_painter())
-    a.add("vsign", px=256, gloss=0.50, emissive=(255, 244, 222), painter=_vsign_painter())
+    a.add("signs", px=1024, gloss=0.52, emissive=None, painter=_signs_painter())
+    a.add("vsign", px=256, gloss=0.50, emissive=None, painter=_vsign_painter())
     a.add("address", px=256, gloss=0.48,
           painter=_plate_painter(f"addr_{spec.road_name}_{spec.road_no}", _draw_address(spec.road_name, spec.road_no)))
-    a.add("lamp", color=(232, 220, 196), emissive=(255, 218, 156), px=32, gloss=0.62,
+    a.add("lamp", color=(232, 220, 196), emissive=None, px=32, gloss=0.62,
           painter=_dim(DC._solid(1.0, 0.56, 0.66, s + 31), EMIS_LAMP))
     return a
 

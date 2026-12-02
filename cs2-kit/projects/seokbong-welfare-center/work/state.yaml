@@ -96,10 +96,10 @@
    "fbx": null
   },
   "final": {
-   "at": "2026-11-18T21:37:17",
+   "at": "2026-12-02T12:34:22",
    "mode": "final",
    "status": "INCOMPLETE",
-   "label": "final",
+   "label": "",
    "gate": "output/SeokbongWelfareCenter_L1_7x9/_check/gate.json",
    "checks": {
     "build": "PASS",
@@ -111,11 +111,11 @@
     "fbx": "PASS",
     "visual_review": "NOT_CHECKED"
    },
-   "generator_hash": "9214098cf5a95500ed7cf9a9ad1e201f84d3ade34d2a1b7c860efd4413f0ef58",
+   "generator_hash": "e6d42bc266514aaa9fd777a068d80a24d123dca189d382cac764c78140a8db02",
    "preview": {
     "path": "previews/SeokbongWelfareCenter_L1_7x9.png",
     "exists": true,
-    "sha256": "2edd594897af935b1641a2a166c8888122dce993572d30715ca7613a9a05ad02",
+    "sha256": "9944b73f3acc77e6dcb512a27faa3d634243387cd842fdf1aa740acc9498d70b",
     "key": null
    },
    "fbx": null
@@ -821,12 +821,12 @@
    "fbx": null
   }
  },
- "updated_at": "2026-11-19T15:30:51",
+ "updated_at": "2026-12-02T12:34:22",
  "current_stage": "final:INCOMPLETE",
  "generator": "seokbong_welfare_center_cs2.py",
- "generator_hash": "e588f2bac1e4d810fa1d520a3b1cf77bb440b990a85f5f256a5854e4fd9ae1cc",
+ "generator_hash": "e6d42bc266514aaa9fd777a068d80a24d123dca189d382cac764c78140a8db02",
  "visual_review": "NOT_CHECKED",
- "reviewed_preview_hash": "f1511f941c295b494d26cc09ec069717e579b5eb7bb1ed913819b75dea888fc8",
+ "reviewed_preview_hash": "44c9de3eee07c2d926947f7823105dbc37466e2826c12cda94e51c5dffdcb078",
  "last_gate": {
   "mode": "final",
   "status": "INCOMPLETE",

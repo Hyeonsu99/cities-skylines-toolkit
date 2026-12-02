@@ -2,8 +2,8 @@
  "visual_review": "PASS",
  "current_stage": "review:PASS",
  "generator": "exllu_107_cs2.py",
- "generator_hash": "c7227412c3df56d19c8ef7794de11aad1d04c71ef8cede4152fc7536af849225",
- "current_preview_hash": "7b628b4d5c6984b85e71dfe64e9c52852ea6d7111df0cf75bdef0116d96662d4",
+ "generator_hash": "ce83ec82ecaae65146f04f5c3b35ddf5ca5be293718bc4f45377baaec2bf1b0d",
+ "current_preview_hash": "d1709ae5188d92da5f3112841023addf13667ee65f9bdd8531b25ed04a269817",
  "last_gate": {
   "status": "PASS",
   "project": "exllu-107",
@@ -29,8 +29,8 @@
    "report": "output\\HighriseTower107_L1_5x6\\_check\\report.json"
   },
   "asset": "HighriseTower107_L1_5x6",
-  "label": "kitext",
-  "time": "2026-11-19 15:44:58",
+  "label": "",
+  "time": "2026-12-02 12:34:35",
   "build": {
    "asset": "HighriseTower107_L1_5x6",
    "fbx": true,
@@ -97,7 +97,7 @@
      "lod1_win": 0,
      "lod2_win": 0
     },
-    "time_s": 2.9
+    "time_s": 2.8
    },
    "report": "output\\HighriseTower107_L1_5x6\\_check\\report.json"
   },
@@ -153,13 +153,9 @@
   "reason": "all requested checks passed"
  },
  "project": "exllu-107",
- "updated_at": "2026-11-19T15:45:00",
- "visual_review_note": "총괄: 재빌드+출입구 베벨, final PASS",
+ "updated_at": "2026-12-02T12:35:38",
+ "visual_review_note": "daytime emissive batch 2: crown_sign and wayfind_sign off, small lights and windows kept",
  "visual_review_artifacts": [
-  {
-   "file": "previews/HighriseTower107_L1_5x6.png",
-   "sha256": "7b628b4d5c6984b85e71dfe64e9c52852ea6d7111df0cf75bdef0116d96662d4"
-  },
   {
    "file": "previews/photo_check/facade_front.png",
    "sha256": "c5a9e83c3b2a96a994b60eaf53fb3e6b3850e86217d22430940ae3d12050932d"
@@ -167,7 +163,11 @@
   {
    "file": "previews/tiles/front_map.png",
    "sha256": "2c09113f803cba4060267e5b0b4416a4035928aa4e56752d6de32ac272c72e1b"
+  },
+  {
+   "file": "previews/HighriseTower107_L1_5x6.png",
+   "sha256": "d1709ae5188d92da5f3112841023addf13667ee65f9bdd8531b25ed04a269817"
   }
  ],
- "reviewed_preview_hash": "7b628b4d5c6984b85e71dfe64e9c52852ea6d7111df0cf75bdef0116d96662d4"
+ "reviewed_preview_hash": "d1709ae5188d92da5f3112841023addf13667ee65f9bdd8531b25ed04a269817"
 }

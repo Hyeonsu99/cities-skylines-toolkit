@@ -122,7 +122,7 @@
    "fbx": null
   },
   "final": {
-   "at": "2026-11-13T17:23:24",
+   "at": "2026-12-02T12:34:48",
    "mode": "final",
    "status": "INCOMPLETE",
    "label": "",
@@ -137,11 +137,11 @@
     "fbx": "PASS",
     "visual_review": "NOT_CHECKED"
    },
-   "generator_hash": "f1be98cd22ec6f75a799d1a5c3a3ac2033834b52aeab4a1be8525a914db7bfd1",
+   "generator_hash": "d6da1456db82438450831ecf1c0eda85039f42cdca3646498ddc442eb2f30acc",
    "preview": {
     "path": "previews/HighriseTower106_L1_5x6.png",
     "exists": true,
-    "sha256": "757f4cd29066ee4f27cecce142f0daca8c06e03784b0cf9852b3e1ec182ff5d1",
+    "sha256": "3958dde1f1c78b95913df496df237ed0e48ef64cc0863eb1754c90976274e067",
     "key": null
    },
    "fbx": null
@@ -322,12 +322,12 @@
    "fbx": null
   }
  },
- "updated_at": "2026-11-19T15:40:54",
+ "updated_at": "2026-12-02T12:34:48",
  "current_stage": "final:INCOMPLETE",
  "generator": "exllu_106_cs2.py",
- "generator_hash": "bffcb4131261d4cbcb29c42fc45936f88b0823b468dc766e6e7bd27dc05cfa12",
+ "generator_hash": "d6da1456db82438450831ecf1c0eda85039f42cdca3646498ddc442eb2f30acc",
  "visual_review": "NOT_CHECKED",
- "reviewed_preview_hash": "b9cb3ca62207b5609d4feae6ebeac2f05e1c80dd107838ad6120231ef6ab884c",
+ "reviewed_preview_hash": "62995d7d22d7558e9ddff4a929f57c21ce7f3baa6b287f74302e7c597a2f14be",
  "last_gate": {
   "mode": "final",
   "status": "INCOMPLETE",

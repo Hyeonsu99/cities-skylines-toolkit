@@ -2,8 +2,8 @@
  "visual_review": "PASS",
  "current_stage": "review:PASS",
  "generator": "sintanjin_tollgate_cs2.py",
- "generator_hash": "df828926067e80fec1ae383941f0a7fdebaf61d3d7557310fc220b2554778467",
- "current_preview_hash": "660f4da1a09cf45a20a65efc91fb4a5c0bee612b0936b429c2ee7bda6f10c77f",
+ "generator_hash": "12e9965fc7e1ce1173be211873a6f8e8e67d9c01592755b1a120ab067d333ffe",
+ "current_preview_hash": "1ae9ac49168673ee5b0add32deecb5f0539e1a922324922426a2089976e21941",
  "last_gate": {
   "status": "PASS",
   "project": "sintanjin-tollgate",
@@ -29,8 +29,8 @@
    "report": "output\\SintanjinTollgate_L1_6x4\\_check\\report.json"
   },
   "asset": "SintanjinTollgate_L1_6x4",
-  "label": "sync-toll",
-  "time": "2026-11-23 09:11:12",
+  "label": "",
+  "time": "2026-12-02 12:34:32",
   "build": {
    "asset": "SintanjinTollgate_L1_6x4",
    "fbx": true,
@@ -97,7 +97,7 @@
      "lod1_win": 0,
      "lod2_win": 0
     },
-    "time_s": 0.8
+    "time_s": 0.5
    },
    "report": "output\\SintanjinTollgate_L1_6x4\\_check\\report.json"
   },
@@ -145,13 +145,13 @@
   "reason": "all requested checks passed"
  },
  "project": "sintanjin-tollgate",
- "updated_at": "2026-11-23T09:15:12",
- "visual_review_note": "총괄 근접 렌더 검토: 11/21 간판 발광 제거 반영 확인(야간 근접 렌더에서 타이틀 간판 비발광, 차로 신호만 발광), 눈높이 양방향 이상 없음",
+ "updated_at": "2026-12-02T12:35:38",
+ "visual_review_note": "daytime emissive batch 2: lamp_strip and led_banners off, lane signals and booth window kept",
  "visual_review_artifacts": [
   {
    "file": "previews/SintanjinTollgate_L1_6x4.png",
-   "sha256": "660f4da1a09cf45a20a65efc91fb4a5c0bee612b0936b429c2ee7bda6f10c77f"
+   "sha256": "1ae9ac49168673ee5b0add32deecb5f0539e1a922324922426a2089976e21941"
   }
  ],
- "reviewed_preview_hash": "660f4da1a09cf45a20a65efc91fb4a5c0bee612b0936b429c2ee7bda6f10c77f"
+ "reviewed_preview_hash": "1ae9ac49168673ee5b0add32deecb5f0539e1a922324922426a2089976e21941"
 }
