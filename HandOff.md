@@ -9,7 +9,7 @@
 
 ---
 
-## 1. 한눈에 보기 (2026-11-19 기준)
+## 1. 한눈에 보기 (2026-12-02 기준)
 
 **목표**: 대전 신탄진~대덕테크노밸리~전민·문지 권역(약 9×10 km)을 Cities: Skylines II에서 위성 사진 수준으로 재현한다(맵 14.336 km, 1:1).
 **원칙**: 에셋을 더 만들기 전에 엑슬루 주변 1 km²를 게임 안에서 끝까지 완성해 스케일·성능·부족한 에셋을 확인한다.
@@ -18,14 +18,15 @@
 |---|---|---|---|
 | 맵 | 범위 확정·높이맵 재생성 | 대기 (사용자 결정) | `maps/sintanjin/`, `maps/tools/` |
 | 맵 | 위성 오버레이·차선 가이드·맵 구축 모드 | 완료 (인게임 미확인) | `maps/sintanjin_jeonmin/` |
-| 에셋 | 엑슬루타워 12개 동 | 완료 | `cs2-kit/projects/exllu-101`~`112` |
-| 에셋 | 파란 지붕 공장 4종 | 완료 | `cs2-kit/projects/blue-factory/` |
-| 에셋 | 신탄진IC 톨게이트 | 완료 | `cs2-kit/projects/sintanjin-tollgate/` |
-| 에셋 | 석봉동 행정복지센터 | 완료 (남은 확인 있음) | `cs2-kit/projects/seokbong-welfare-center/` |
+| 에셋 | 엑슬루타워 12개 동 | 완료 (105~108 낮 발광 수정 `57d2cee`, 인게임 미확인) | `cs2-kit/projects/exllu-101`~`112` |
+| 에셋 | 파란 지붕 공장 4종 | 완료 (낮 발광 수정 `57d2cee`, 인게임 미확인) | `cs2-kit/projects/blue-factory/` |
+| 에셋 | 신탄진IC 톨게이트 | 완료 (낮 발광 수정 `57d2cee`, 인게임 미확인) | `cs2-kit/projects/sintanjin-tollgate/` |
+| 에셋 | 석봉동 행정복지센터 | 완료 (낮 발광 수정 `57d2cee`, 남은 확인 있음, 인게임 미확인) | `cs2-kit/projects/seokbong-welfare-center/` |
 | 에셋 | 고속도로 소품 7종 | 완료 (인게임 미확인) | `cs2-kit/projects/highway-props/` |
-| 에셋 | 신탄진형 단독주택 (저밀도) | 01~04 + 변형 4종(01B·01C 2×3, 02B·03B 2×2) 총 8종 final/review PASS, 로컬 cs2-import·뷰어·구역 아이콘 SVG 동기화 완료 (2026-12-02), 인게임 미확인 | `cs2-kit/projects/korean-detached/` |
-| 에셋 | 신탄진형 다세대 빌라 (중밀도) | A01·B01·C01·D01 final/review PASS (2026-11-28, B01 출입구 이동·공용 문 개선·C·D 신규), 전 4종 인게임 미확인 | `cs2-kit/projects/korean-villa/` |
-| 에셋 | 한국형 근린상가 01 (저밀도 상업 후보) | 제작·총괄 final/review PASS (2026-11-22), 인게임 외관·발광 피드백은 3절 참고 | `cs2-kit/projects/korean-neighborhood-shop/` |
+| 에셋 | 신탄진형 단독주택 (저밀도) | 01~04 + 변형 4종(01B·01C 2×3, 02B·03B 2×2) 총 8종 final/review PASS, 낮 발광 수정(`5481768`·`57d2cee`), 인게임 미확인 | `cs2-kit/projects/korean-detached/` |
+| 에셋 | 신탄진형 다세대 빌라 (중밀도) | A01·B01·C01·D01 final/review PASS, 낮 발광 수정(`57d2cee`), 전 4종 인게임 미확인 | `cs2-kit/projects/korean-villa/` |
+| 에셋 | 한국형 근린상가 01 (저밀도 상업 후보) | final/review PASS, 낮 발광 수정(`57d2cee`), 인게임 미확인 | `cs2-kit/projects/korean-neighborhood-shop/` |
+| 에셋 | 새여울 후속 에셋 (상가 02~04 · 빌라 E~H · 단독 05~07 + 기존 경량 보강) | **방향 확정 · 미착수** (사용자 착수 지시 대기) | `reports/saeyeoul_streetview_improvement_plan.md` |
 | 에셋 | 1970~90년대풍 한국형 주택 4종 | **폐기** (2026-11-19) | git 기록 `748f6a5` |
 | 도구 | 로컬 키트 확장 `kitext`, 알베도 검사 | 완료 | `cs2-kit/local/kitext.py`, `tools/albedo_check.py` |
 | 도구 | 에셋 뷰어 | 사용 중 | `asset-viewer/` (`run.bat`) |
@@ -93,18 +94,38 @@
 - 2026-11-28: 11-24 인게임 피드백 수정. 간판·조명·창 발광을 크게 낮췄고(노브 `EMIS_*`, 노란 간판은 바탕만 발광) 석재 줄눈·판 편차를 강화했다. 1층 셔터 박스·가이드 레일·걸레받이·간판 테·차양 팔, 창대·인방·코핑 띠, 실외기·냉매관을 보강했다. 유리문 손잡이·가로대, 후면 계단실 철문·차양, 옥탑 철문·차양을 개선했다. main 12,860/LOD1 3,910/LOD2 154(+창102), final·review PASS, 겹침 면·알베도 경고 0. 발광 세기는 인게임 미확인.
 - 사진 실측 복제가 아닌 대표형(치수 추정), 상업 Growable 등록·입주·야간 조명 동작·LOD 전환은 인게임 미확인. 레벨 1~5 세트 미제작.
 
+### 새여울 커뮤니티센터 일대 로드뷰 분석 및 후속 제작 방향 (2026-12-02 확정 · 미착수)
+
+- **로드뷰 분석 요약**: 신탄진동 새여울 커뮤니티센터 일대(위도 `36.447130~36.452071`, 경도 `127.431133~127.435242`, 약 450×550 m)에서 **23개 지점, 2026-10-06 촬영 로드뷰 46장**(단독 20장/10지점, 상가 12장/6지점, 빌라 14장/7지점)을 확보·분석해 `reports/saeyeoul_streetview_improvement_plan.md`에 정리했다.
+- **원본 사진 위치 및 다른 PC 재수집 방법**: 원본 사진 46장은 저작권 보호와 `.gitignore` 규칙에 따라 커밋 제외 경로인 `cs2-kit/projects/korean-detached/work/roadview_extra/saeyeoul_20261202/`에만 저장되어 있어 **다른 PC에는 없다**. 다른 PC에서 사진이 필요하면 `reports/saeyeoul_streetview_improvement_plan.md` 1.1절 표의 23개 지점 좌표(위도·경도)로 네이버 지도(`map.naver.com`) 거리뷰에서 파노라마 ID(`p=<id>`)를 확인하거나 브라우저 컨텍스트의 인근 파노라마 API(`/p/api/panorama/nearby/{lon}/{lat}/3`)로 ID를 조회한 뒤, `cs2-kit/`에서 `python tools/naver_pano_view.py projects/korean-detached/work/roadview_extra/saeyeoul_20261202 <PANO_ID> <이름>:<yaw>:<pitch>:<fov>` 명령으로 내려받는다(커밋·에셋 복사 금지).
+- **사용자 확정 방향 (2026-12-02)**:
+  - **빌라**: 기존 A~D 변형 대신 새 디자인 4종을 전부 제작한다.
+    - `SaeyeoulVillaE01`: 80~90년대 4층 비필로티 장방형 연립(`3×2` 또는 `4×2`, 노후 크림/백색 미장·전면 통샷시 베란다·계단실 옥탑).
+    - `SaeyeoulVillaF01`: 90~2000년대 초 백고벽돌 비필로티 개방 포치 다세대(`2×3` 또는 `3×2`, 옥상 기둥+장식 난간·노출 가스관/계량기 다발).
+    - `SaeyeoulVillaG01`: 2000년대 분홍화강석 클래식 몰딩 반필로티 빌라(`2×3` 또는 `3×3`, 흑화강석 기단·삼각 페디먼트+아치 렉산 캐노피·배불뚝이 난간·3D 가상 건물명).
+    - `SaeyeoulVillaH01`: 2010년대 후반 사선 포인트 현대형 빌라(`2×3` 또는 `3×3`, 흰 미장+저채도 남청/테라코타 사선 프레임·발코니 미니태양광).
+  - **단독주택**: 새여울 골목형 신규 `SaeyeoulHouse05~07`(`2×2` 주력 — 05: 1층 지붕개량+선룸형, 06: 장식블록+2층 판넬증축형, 07: 통샷시 확장+차고 일체형) 추가와 기존 `01~04`·변형(`01B·01C·02B·03B`)의 경량 보강(경사 태양광 패널 가대, 격자 방범창, 노출 가스관·보일러 연통, 스텐 대문·평슬래브 문주 등)을 병행한다.
+  - **근린상가**: 생활밀착형 신규 `SaeyeoulShop02~04`(02: 2층 혼합 외장+좌측 계단실 반원 아치창, 03: 3층 세로 타일+2층 통샷시 복도+1층 3점포, 04: 3~4층 코너 먹자/PC방형)를 제작한다. 혼합 외장·밀도 높은 가상 상호 간판·시트지 래핑(`WIN_BLOCKED=0` 유지)·현수막·외부 간판/투광기 `emissive=None`을 적용한다.
+- **추천 착수 순서 및 현재 상태**:
+  1. **1단계**: 생활밀착형 근린상가(`SaeyeoulShop02·03` 우선, 이후 `04`).
+  2. **2단계**: 신규 빌라 4종(`SaeyeoulVillaE01~H01`).
+  3. **3단계**: 단독주택(신규 `SaeyeoulHouse05~07` + 기존 `01~04`·변형 경량 보강).
+  - **현재 아무것도 착수하지 않았다.** 제작·생성기 수정·재빌드는 **사용자가 직접 착수를 지시할 때만** 시작한다.
+
 ---
 
 ## 3. 열린 결정과 인게임 확인 목록
 
 **사용자 결정 대기**
 - 맵 범위를 북쪽으로 1.5~2 km 옮길지(현재 높이맵 북단 금강교 36.4585°N, 남단 둔산 36.3295°N). 높이맵은 다른 PC에서 작업했다고 함 — 저장소 반영 여부 미확인.
-- 석봉센터 북측동 3층 띠 색.
+- 석봉센터 북측동 3층 띠 색(`brown_panel` vs 준공 사진의 짙은 회색).
 
 **게임 안에서 확인할 것**
-- 이번에 바뀐 전 에셋 재가져오기: 게임을 끄고 `ImportedData` 캐시에서 해당 에셋 항목을 지운 뒤 `cs2-import/<에셋>`에서 가져온다(아래 규칙).
+- `5481768`·`57d2cee` 반영분 전 에셋 재가져오기(전부 `인게임 미확인`): 단독주택 변형 4종(`01B·01C·02B·03B`), 낮 발광 일괄 수정 10개 프로젝트 18종(근린상가 01, 빌라 A01~D01, 단독 01~03, 파란 지붕 공장 4종, 석봉센터, 신탄진IC 톨게이트, 엑슬루 105~108). 게임을 끄고 `ImportedData` 캐시에서 해당 에셋 항목을 지운 뒤 `cs2-import/<에셋>`에서 가져온다(아래 4절 규칙).
+- 한국형 저밀도 구역 탭 아이콘(`coui://sintanjin/KR_LowResidential.svg`) 표시 여부.
+- 빌라 C01·D01 유리 깜빡임·야간·LOD 전환 및 B01 필로티 안쪽 검은 벽·공동현관 이동 확인.
 - 알파 컷아웃(빗물 자국 등 투명 칠 면)이 게임 셰이더에서 뚫리는지.
-- 야간 조명: 석봉 LED·유리 그래픽, 공장 고측창·사무동, 톨게이트 부스·신호, 엑슬루 창.
+- 야간 조명: 석봉 실내 창, 공장 난백색 창(`×0.55`), 톨게이트 부스·차로 신호, 엑슬루 창, 단독·빌라·상가 실내 창.
 - 톨게이트 도로 연결과 배치 방법(`Building` 프리셋 + Anarchy)은 인게임 미확인.
 - uzacha 에셋과 같은 시간대·카메라로 나란히 비교(`reports/detail_gap_analysis.md`의 남은 P1·P2 판단 근거).
 - 한국 주거 구역 등록 방식: `reports/korean_lowrise_zone_guide.md`(저밀도 주거로 재구성, 독립 ZonePrefab, 레벨 1~5 × lot 세트).
@@ -144,6 +165,13 @@
 - 단색 칸·`K.paint()`는 텍스처 칸 가운데 절반만 늘여 쓴다. 글자·그림 칸은 `uv_full`/`uv_cell`로.
 - 한국형 주거는 `reports/korean_housing_lessons.md` 25항(겹침 면 0, 계단 틈 0, 모서리 끊김 0, 쨍한 색 금지, 한글 간판 글꼴 등)을 지킨다.
 
+### 낮 발광 기준 (2026-12-02 확정 · 신규·기존 에셋 공통)
+CS2는 Emissive를 야간 전용으로 분리하지 않아 낮에도 하얗게 탄다(`reports/daytime_emissive_audit.md`·커밋 `5481768`, `57d2cee`). 앞으로 만드는 모든 새 에셋(새여울 상가·빌라·단독 포함)에도 아래 기준을 동일하게 적용한다.
+- **외부 간판·등기구**: 가로/세로 간판, 투광기, 벽등, 현관등, 캐노피 등, LED 배너, 도어록 등은 모두 `emissive=None` (Emissive 값 0).
+- **기능성 신호**: 톨게이트 차로 신호등(`sig_green_down`, `sig_red_x`)처럼 낮에도 켜져 있어야 하는 신호만 발광을 유지한다.
+- **공장 창**: 차가운 주광색 대신 난백색 `(255, 224, 176)` × 0.55로 통일한다.
+- **단독주택**: `no_ext_glow=True`를 기본으로 두고 실내 창 발광만 유지한다.
+
 ### 빌드·검증
 - 완료 조건: `agent.py cycle --mode final` PASS(geometry·LOD·FBX) + 근접(눈높이) 렌더 확인 + `agent.py review`.
 - 워커 결과는 총괄이 diff 크기·줄끝·범위 밖 변경을 보고 final을 직접 다시 돌린 뒤 커밋한다.
@@ -159,6 +187,22 @@
 - 총괄이 Orca CLI(`orchestration worker-start`)로 워커를 띄우고 `worker_done`을 받아 교차 검토한다. 구현한 워커가 자기 결과를 검토하지 않는다.
 - 2026-11-19 사용: Antigravity `gemini-4-neon` high(단독·빌라), Codex `gpt-6.2-astra` low(kitext 적용 4워커).
 
+### 다른 PC에서 작업 시작 절차
+1. **최신 코드 받기**: 저장소 루트에서 `git pull origin main`.
+2. **문서 읽기 순서**:
+   1. `HandOff.md` (전체 현황·확정 방향·낮 발광 규칙·열린 결정)
+   2. `reports/korean_housing_lessons.md` (한국형 주거 재발 방지 규칙 25항)
+   3. 작업 대상에 따라 `reports/saeyeoul_streetview_improvement_plan.md`(새여울 후속 에셋), `reports/daytime_emissive_audit.md`(낮 발광 기준), `docs/asset_roadmap.md`(중장기 로드맵)
+   4. 해당 프로젝트 폴더의 `STYLE_BRIEF.md`·`shape_notes.md`
+3. **로컬 생성물 동기화 (`output/`·`cs2-import/`·뷰어는 커밋 제외)**:
+   - `cs2-kit/tools/blender_path.txt`가 없거나 Blender 경로가 다르면 해당 PC의 `blender.exe` 경로로 맞춘다.
+   - 게임에 넣거나 뷰어로 볼 에셋은 `cs2-kit/`에서 `python tools/agent.py cycle --project <프로젝트> --mode final`로 빌드한다(한글 간판 에셋은 한글 글꼴 `HMKMRHD`·`H2GTRE`·`H2HDRM`·`HMKMMAG` 필요).
+   - 저장소 루트에서 `python tools/sync_cs2_import.py` (또는 `python tools/sync_cs2_import.py <이름 일부>`)를 실행해 `cs2-import/<에셋>/` 생성 및 알베도 검사를 마친다.
+   - 뷰어 확인은 `asset-viewer\sync_preview.bat` (또는 특정 프로젝트 패턴 지정) 실행 후 `asset-viewer\run.bat`.
+   - 한국형 저밀도 구역 아이콘이 필요하면 `cs2-kit/projects/korean-detached/icons/KR_LowResidential.svg`를 `cs2-import/ZoneIcons/`에 복사한다.
+4. **인게임 재가져오기**: 게임을 종료한 상태에서 `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\ImportedData\`의 기존 에셋 캐시를 삭제한 뒤, Asset Importer에서 `cs2-import/<에셋>` 폴더 하나만 선택해 가져온다.
+5. **새여울 로드뷰 사진이 필요할 때**: 원본 46장은 커밋 제외 경로(`cs2-kit/projects/korean-detached/work/roadview_extra/saeyeoul_20261202/`)에만 있어 다른 PC에는 없다. 2절 "새여울 커뮤니티센터 일대 로드뷰 분석"의 재수집 절차(`reports/saeyeoul_streetview_improvement_plan.md` 1.1절 좌표 + `cs2-kit/tools/naver_pano_view.py`)로 필요한 지점만 내려받아 사용한다.
+
 ---
 
 ## 5. 계획
@@ -173,10 +217,11 @@
 
 | 구분 | 대상 | 상태 |
 |---|---|---|
-| 자체 제작 완료 | 엑슬루 12동, 공장 4종, 톨게이트, 석봉센터, 고속도로 소품 7종 | 완료 |
-| 주거 에셋 | 신탄진형 단독주택과 다세대 빌라 | 모두 1단계 완료. 모델링 현황은 2절 참고 |
+| 자체 제작 완료 | 엑슬루 12동, 공장 4종, 톨게이트, 석봉센터, 고속도로 소품 7종 | 완료 (`57d2cee` 낮 발광 수정분 인게임 미확인) |
+| 주거·상가 1차 완료 | 신탄진형 단독 01~04 + 변형 4종(`01B·01C·02B·03B`), 다세대 빌라 A01~D01, 근린상가 01 | final/review PASS (`5481768`·`57d2cee` 인게임 미확인) |
+| 새여울 후속 대기 | 생활밀착형 상가 `SaeyeoulShop02~04`, 신규 빌라 `SaeyeoulVillaE01~H01`, 신규 단독 `SaeyeoulHouse05~07` + 기존 단독 경량 보강 | 방향 확정 · **미착수** (1단계 상가 → 2단계 빌라 → 3단계 단독, 사용자 착수 지시 대기) |
 | 랜드마크 대기 | 신탄진역, 한국타이어·KT&G 공장, 엑스포아파트 대표 동, 관평동 단지, 대학 본관, 신탄진휴게소(하이패스) | 구역 순서에 맞춰 하나씩 |
-| 범용 대기 | 대학·R&D 커튼월(`--template cw`), 지식산업센터, 근생 상가 | 대기 |
+| 범용 대기 | 대학·R&D 커튼월(유리 깜빡임 회피: 패널+창 구성), 지식산업센터, 한국학교, 골목 소품(전봇대·전선) | 대기 |
 | 구독 | 판상형 아파트, 필로티 빌라, 상가, 이마트, 주차장 | 호환 미확인 |
 
 **4단계 구역 순서**: 신탄진 → 대덕산업단지(목상·문평) → 대덕테크노밸리(관평·송강, 캠퍼스) → 전민·문지 → 평촌·철도차량정비단·회덕·읍내동·경부고속도로 축 → 계족산·골프장.
@@ -197,9 +242,10 @@
 참고: [나무위키 CS2 애셋 목록](https://namu.wiki/w/시티즈:%20스카이라인%20II/모드/애셋) · [Apartment Plan](https://github.com/zacumyou/ApartmentPlan) · [디시 한국형 아파트 에셋 정리](https://m.dcinside.com/board/citiesskyline/105876) · [CS2 Wiki 에셋 임포트](https://cs2.paradoxwikis.com/Assets:_Importing)
 
 ### 참고 보고서
-- `docs/asset_roadmap.md` — 단기·중기·장기 에셋 로드맵(퀄리티 업·추가 제작, P1~P3).
+- `docs/asset_roadmap.md` — 단기·중기·장기 에셋 로드맵(퀄리티 업·추가 제작, P1~P3; 2026-12-02 기준 단기 단독 변형 4종·전 에셋 낮 발광 일괄 수정은 `5481768`·`57d2cee`로 완료·인게임 미확인, 새여울 후속 방향은 아래 개선안 보고서 반영).
+- `reports/saeyeoul_streetview_improvement_plan.md` — 새여울 커뮤니티센터 일대 23개 지점 로드뷰 46장 분석 및 상가 02~04·빌라 E~H·단독 05~07·기존 단독 경량 보강 계획(2026-12-02 방향 확정, 미착수).
 - `reports/detail_gap_analysis.md` — uzacha 대비 디테일 차이 원인(재질 반응·폴리곤 배분·부지·알베도)과 P0~P2 권고.
 - `reports/korean_lowrise_zone_guide.md` — 한국 주거 구역 등록 방식.
 - `reports/korean_housing_lessons.md` — 한국형 주거 재발 방지 규칙 25항.
-- `reports/daytime_emissive_audit.md` — 전 에셋 38종(114 Emissive PNG) 낮 발광 정량 점검 및 사용자 결정 항목 7건(2026-12-02, 인게임 미확인).
+- `reports/daytime_emissive_audit.md` — 전 에셋 38종(114 Emissive PNG) 낮 발광 정량 점검 및 사용자 결정 항목 7건(2026-12-02 권장안 전부 반영 완료 `57d2cee`, 인게임 미확인).
 - `maps/sintanjin_jeonmin/ROAD_LANE_GUIDE.md`, `SATELLITE_UPGRADE.md` — 차선 가이드·위성 오버레이(인게임 미확인).
