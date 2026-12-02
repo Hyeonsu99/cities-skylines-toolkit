@@ -1,0 +1,29 @@
+name: SintanjinHouse01B
+lot: {width: 2, depth: 3}  # estimated; 저밀도 주거 구역 2x3 변형
+dimensions:
+  width_m: 13.87  # front_rot=90 회전 후 정면 폭 (본체 9.2 + 뒷마당 4.4 + 기단/처마) # estimated
+  depth_m: 14.48  # front_rot=90 회전 후 깊이 (13.0 + 현관 계단/처마) # estimated
+  height_m: 7.66  # 기단 0.62 + 1층 2.94 + 2층 2.70 + 처마 0.24 + 모임지붕 1.12 + 용마루
+floors: 2
+style: sintanjin_2000s_detached_red_brown_brick_slate_roof
+zone: ResidentialLow  # candidate
+signature: false
+archetype: front_terrace
+seed: 11
+evidence:
+  brief: STYLE_BRIEF.md
+  sources: work/roadview_extra/SOURCES.md
+  notes: shape_notes.md
+  primary_photos:
+    - work/roadview_extra/user_ref_detached_brown_brick.png
+    - work/roadview_extra/h04_det_window.png
+    - work/roadview_extra/h10_det_window.png
+    - work/roadview_extra/h11_det_entrance.png
+    - work/roadview_extra/h19_det_window.png
+estimated:
+  - 01 매스·front_rot=90 동일 유지 (현관·테라스 도로 정면) # estimated
+  - 적갈 벽돌 (124, 82, 72), 암회청 기와 (72, 82, 92), 암회색 샷시 (58, 62, 66) (STYLE_BRIEF 4장 권장)
+  - 도로명 건물번호판 '한밭길 16' (규칙 20 가상 도로명) # estimated
+photo_mismatch_notes:
+  - 01 매스를 유지한 색·지붕·창틀 변형 에셋으로 단일 번지 복제가 아니므로 photo_refs 자동 픽셀 매칭은 NOT_APPLICABLE.
+  - 외벽등·도어록 발광 0 (창 실내등 위주, 낮 과발광 방지).

@@ -1,0 +1,30 @@
+name: SintanjinHouse01C
+lot: {width: 2, depth: 3}  # estimated; 저밀도 주거 구역 2x3 변형
+dimensions:
+  width_m: 13.87  # front_rot=90 회전 후 정면 폭 # estimated
+  depth_m: 14.08  # front_rot=90 회전 후 깊이 (평지붕 처마 없음) # estimated
+  height_m: 8.64  # 기단 0.62 + 1층 2.94 + 2층 2.70 + 옥탑 계단실 2.38 # estimated
+floors: 2
+style: sintanjin_2000s_detached_charcoal_brick_flat_parapet
+zone: ResidentialLow  # candidate
+signature: false
+archetype: front_terrace
+seed: 12
+evidence:
+  brief: STYLE_BRIEF.md
+  sources: work/roadview_extra/SOURCES.md
+  notes: shape_notes.md
+  primary_photos:
+    - work/roadview_extra/user_ref_detached_brown_brick.png
+    - work/roadview_extra/h02_det_roof.png
+    - work/roadview_extra/h11_det_terrace.png
+    - work/roadview_extra/h16_det_stairs.png
+    - work/roadview_extra/h21_det_window.png
+estimated:
+  - 01 매스·front_rot=90 동일 유지, 2층 평지붕 흰 파라펫 0.72 + 두겁 0.10 m # estimated
+  - 우레탄 방수 옥상 + 방수 턱 + 루프 드레인 2 + 옥탑 계단실 + 물탱크 함체 + 실외기 2 + 통기관 2 # estimated
+  - 흑회 벽돌 (74, 77, 83), 흰 PVC 창틀 (212, 212, 214) (STYLE_BRIEF 4장 권장)
+  - 도로명 건물번호판 '대청길 12' (규칙 20 가상 도로명) # estimated
+photo_mismatch_notes:
+  - 01 매스를 유지한 평지붕·흑회 벽돌 변형 에셋으로 단일 번지 복제가 아니므로 photo_refs 자동 픽셀 매칭은 NOT_APPLICABLE.
+  - 외벽등·도어록 발광 0 (창 실내등 위주, 낮 과발광 방지).

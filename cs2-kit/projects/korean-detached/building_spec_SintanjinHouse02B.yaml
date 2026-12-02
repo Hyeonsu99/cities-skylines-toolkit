@@ -1,0 +1,30 @@
+name: SintanjinHouse02B
+lot: {width: 2, depth: 2}  # estimated; 저밀도 주거 구역 2x2 변형
+dimensions:
+  width_m: 15.28  # 담장 갓돌 바깥 포함 (본채 10.2 m) # estimated
+  depth_m: 15.6   # 앞 담장 기둥 캡 ~ 뒷담 갓돌 (본채 9.0 m) # estimated
+  height_m: 7.48  # 기단 0.40 + 1층 2.90 + 2층 2.70 + 처마 0.24 + 모임지붕 1.24
+floors: 2
+style: sintanjin_2000s_detached_offwhite_stucco_slate_roof
+zone: ResidentialLow  # candidate
+signature: false
+archetype: standard_2f
+seed: 21
+evidence:
+  brief: STYLE_BRIEF.md
+  sources: work/roadview_extra/SOURCES.md
+  notes: shape_notes.md
+  primary_photos:
+    - work/roadview_extra/d02_front_balcony.png
+    - work/roadview_extra/d02_mass_hip_roof.png
+    - work/roadview_extra/h04_det_window.png
+    - work/roadview_extra/h05_front.png
+    - work/roadview_extra/h08_det_fence.png
+    - work/roadview_extra/h19_det_window.png
+estimated:
+  - 02 마당형 매스 동일 유지 # estimated
+  - 회백 미장 스타코 외벽 (204, 203, 200, V<=218), 암회청 모임지붕 (72, 82, 92), 콘크리트 미장 담장 (166, 167, 170) + 철제 대문
+  - 도로명 건물번호판 '덕암길 29' (규칙 20 가상 도로명) # estimated
+photo_mismatch_notes:
+  - 02 매스를 유지한 회백 스타코·암회청 지붕·콘크리트 담장 변형 에셋으로 단일 번지 복제가 아니므로 photo_refs 자동 픽셀 매칭은 NOT_APPLICABLE.
+  - 외벽등·도어록 발광 0 (창 실내등 위주, 낮 과발광 방지).

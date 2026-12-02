@@ -66,11 +66,11 @@
    "fbx": null
   },
   "final": {
-   "at": "2026-11-19T16:15:56",
+   "at": "2026-12-02T12:29:00",
    "mode": "final",
    "status": "INCOMPLETE",
    "label": "",
-   "gate": "output/SintanjinHouse01_L1_2x3/_check/gate.json",
+   "gate": "output/SintanjinHouse03_L1_2x2/_check/gate.json",
    "checks": {
     "build": "PASS",
     "geometry": "PASS",
@@ -81,11 +81,11 @@
     "fbx": "PASS",
     "visual_review": "NOT_CHECKED"
    },
-   "generator_hash": "519ff8b881b278b0a0c252b6295b5c74322d902a51ad3cfdd55e5638b899c3a6",
+   "generator_hash": "a1449ead7e8a5f1d8dff8a0e91f238c1eaf4e329818162bc223465c6007ff3db",
    "preview": {
-    "path": "previews/SintanjinHouse01_L1_2x3.png",
+    "path": "previews/SintanjinHouse03_L1_2x2.png",
     "exists": true,
-    "sha256": "991ecb79a547442024db2116aae442313a7e3d4112f2820c7fb27e936b906cd8",
+    "sha256": "eac7282444e2abc5e7590b39ac10f305f8c32981fed5eedf320eefbd8b9f7b7f",
     "key": null
    },
    "fbx": null
@@ -254,15 +254,15 @@
    "fbx": null
   }
  },
- "updated_at": "2026-11-24T16:02:24",
+ "updated_at": "2026-12-02T12:29:00",
  "current_stage": "final:INCOMPLETE",
- "generator": "sintanjin_house_02_cs2.py",
- "generator_hash": "774b1982a81b296cb3c08aeb4e06762b17a8e17f68da9acb921161f893aa705d",
+ "generator": "sintanjin_house_03_cs2.py",
+ "generator_hash": "a1449ead7e8a5f1d8dff8a0e91f238c1eaf4e329818162bc223465c6007ff3db",
  "visual_review": "NOT_CHECKED",
- "reviewed_preview_hash": "3231f785295da86832ae95e62398b749bc44e828d811f220e09a838300a06c96",
+ "reviewed_preview_hash": "747d3e36b4bd17652f71d5bffb1baa35f04893b82d005a18aa3a82f3cae81e29",
  "last_gate": {
   "mode": "final",
   "status": "INCOMPLETE",
-  "path": "output/SintanjinHouse02_L1_2x2/_check/gate.json"
+  "path": "output/SintanjinHouse03_L1_2x2/_check/gate.json"
  }
 }

@@ -141,3 +141,39 @@ COPLANAR 0(전 LOD), WIN_BLOCKED 0, BOTTOM_FACE 0. 눈높이 낮/밤 렌더는 `
 
 COPLANAR 0, WIN_BLOCKED 0. 전/후 비교·눈높이 낮/밤·지붕 중거리/근접·LOD1/LOD2 렌더는 Desktop `previews/compare_1129_fix/`(커밋 안 함). 인게임 미확인.
 `eye_render.py` 낮 렌더도 발광 1.0 을 켠다(CS2 는 낮에도 Emissive 가 보임).
+
+---
+
+## 8. 2026-12-02 저밀도 다양성 확충 — 신탄진형 단독주택 변형 4종 (`01B`, `01C`, `02B`, `03B`)
+
+기존 `SintanjinHouse01~04` 매스·동작을 유지한 채 `STYLE_BRIEF.md` 4장 실측 팔레트와 11-29 지붕·스타코·옥상·발광 기준을 적용해 4종을 추가했다. (총 2×3 3안: `01·01B·01C`, 2×2 5안: `02·02B·03·03B·04`)
+공통 적용: `no_ext_glow=True`로 외벽등·도어록 발광을 0으로 두고 창 실내등 위주 야간 발광만 유지(낮 과발광·블룸 방지), 화분·오염 띠·지면 바닥면 없음.
+
+### 8.1 변형별 팔레트·지붕·담장 근거 (`STYLE_BRIEF.md`)
+- **`SintanjinHouse01B_L1_2x3`** (`sintanjin_house_01b_cs2.py`, 01 매스·`front_rot=90` 유지):
+  - 외벽: 적갈색 벽돌 `(124, 82, 72)` (`h10_det_window.png`, `h11_det_entrance.png`, `h22_det_window.png`, 권장 `(114~136, 76~86, 68~76)`).
+  - 지붕: 암회청 기와 모임지붕 `(72, 82, 92)` (`h04_det_window.png`, 11-29 연속 막새 띠 + 16 px UV 여백 + 광택 0.12~0.26 + ControlMask 변주 해제 + LOD2 단색 `clay_far`).
+  - 창틀·띠: 암회색 알루미늄 샷시 `(58, 62, 66)` (`h19_det_window.png`) + 흰 슬래브/처마 띠 `(214, 213, 210)` + 뒷마당 벽돌 담장. 도로명판 `한밭길 16` (`# estimated`).
+- **`SintanjinHouse01C_L1_2x3`** (`sintanjin_house_01c_cs2.py`, 01 매스·`front_rot=90` 유지):
+  - 외벽: 흑회색 벽돌 `(74, 77, 83)` (`h16_det_stairs.png`, `h21_det_window.png`, 권장 `(58~92, 60~95, 65~102)`).
+  - 지붕: 2층 평지붕 흰 파라펫(0.72 m)·흰 두겁(0.10 m) + 우레탄 방수 옥상 `(104, 116, 108)` + House04 수준 옥상 디테일(방수 턱·루프 드레인 2·옥탑 계단실·물탱크 함체·실외기 2·냉매관 덕트·통기관 2, `# estimated`, `h02_det_roof.png`, `h11_det_terrace.png`, `h17_front.png`).
+  - 창틀·테라스: 흰 PVC 창틀 `(212, 212, 214)` (`h10_det_window.png`, `h23_det_window.png`) + 2층 옥상 테라스·폴리카보네이트 차양 유지. 도로명판 `대청길 12` (`# estimated`).
+- **`SintanjinHouse02B_L1_2x2`** (`sintanjin_house_02b_cs2.py`, 02 마당형 매스 유지):
+  - 외벽: 회백색 미장 스타코 `(204, 203, 200)` (`V ≤ 218`, `h04_det_window.png`, `h05_front.png`, `h19_det_window.png`). 근접 렌더에서 비주기 노이즈 2.4 m 경계선이 보여 주기 무이음 스타코 페인터(`_make_offwhite_stucco_painter`, `variants=1`)로 교체 후 재검증.
+  - 지붕: 암회청 모임지붕 `(72, 82, 92)` (`h04_det_window.png`, 11-29 기준).
+  - 담장·대문: 콘크리트 미장 담장 `(166, 167, 170)` (`h08_det_fence.png`, `h14_obl2.png`, `h16_obl1.png`) + 철제 대문(`_build_iron_gate`) + 암회색 샷시. 도로명판 `덕암길 29` (`# estimated`).
+- **`SintanjinHouse03B_L1_2x2`** (`sintanjin_house_03b_cs2.py`, 03 외부계단형 매스 유지):
+  - 외벽·외부계단: 적갈색 벽돌 `(124, 82, 72)` (`h15_det_roof.png`, `h22_det_window.png`) + 회백 스타코 외부계단 `(156, 155, 151)` (11-29 03호 기준, `d03_stair_side.png`, `h13_det_stairs.png`, 순백 금지).
+  - 지붕: 평지붕 벽돌 파라펫(0.72 m)·흰 두겁(0.10 m) + 우레탄 방수 옥상 + 방수 턱·드레인·옥탑 계단실·물탱크 함체·실외기 2·통기관 2 (`h16_det_roof.png`, `h17_front.png`, `# estimated`).
+  - 담장·대문: 적갈 벽돌 담장 + 콘크리트 갓돌 + 철제 대문 (`h15_obl1.png`, `h18_det_entrance.png`). 도로명판 `석봉길 34` (`# estimated`).
+
+### 8.2 변형 4종 검증 (2026-12-02)
+
+| 에셋 | Lot | main | LOD1 (비율) | LOD2 + 창×2 | COPLANAR | 알베도 | final / review |
+|---|---|---:|---:|---:|:---:|:---:|:---:|
+| `SintanjinHouse01B_L1_2x3` | 2×3 | 12,640 | 4,096 (32.4%) | 152 + 39×2 = 230 | 0 | 경고 0 | PASS / PASS |
+| `SintanjinHouse01C_L1_2x3` | 2×3 | 13,264 | 4,116 (31.0%) | 176 + 39×2 = 254 | 0 | 경고 0 | PASS / PASS |
+| `SintanjinHouse02B_L1_2x2` | 2×2 | 8,662 | 3,584 (41.4%) | 154 + 44×2 = 242 | 0 | 경고 0 | PASS / PASS |
+| `SintanjinHouse03B_L1_2x2` | 2×2 | 9,152 | 2,820 (30.8%) | 168 + 38×2 = 244 | 0 | 경고 0 | PASS / PASS |
+
+WIN_BLOCKED 0, zmin 0. 눈높이(1.6 m) 낮/밤 및 지붕·계단 근접 렌더는 `previews/eye_variants/`에 저장·검토 완료. `cs2-import/` 및 `asset-viewer` 동기화 완료. **인게임 미확인.**

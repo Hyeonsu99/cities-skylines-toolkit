@@ -1,13 +1,13 @@
 {
  "visual_review": "PASS",
  "current_stage": "review:PASS",
- "generator": "sintanjin_house_02_cs2.py",
- "generator_hash": "774b1982a81b296cb3c08aeb4e06762b17a8e17f68da9acb921161f893aa705d",
- "current_preview_hash": "91c66bf704e3b2de0e63ef6c22839a5af8b817d8ba89cd797d53f63269eebff1",
+ "generator": "sintanjin_house_03_cs2.py",
+ "generator_hash": "a1449ead7e8a5f1d8dff8a0e91f238c1eaf4e329818162bc223465c6007ff3db",
+ "current_preview_hash": "eac7282444e2abc5e7590b39ac10f305f8c32981fed5eedf320eefbd8b9f7b7f",
  "last_gate": {
   "status": "PASS",
   "project": "korean-detached",
-  "generator": "sintanjin_house_02_cs2.py",
+  "generator": "sintanjin_house_03_cs2.py",
   "mode": "final",
   "checks": {
    "build": "PASS",
@@ -25,14 +25,14 @@
    "reason": "no fix needed"
   },
   "artifacts": {
-   "preview": "previews\\SintanjinHouse02_L1_2x2.png",
-   "report": "output\\SintanjinHouse02_L1_2x2\\_check\\report.json"
+   "preview": "previews\\SintanjinHouse03_L1_2x2.png",
+   "report": "output\\SintanjinHouse03_L1_2x2\\_check\\report.json"
   },
-  "asset": "SintanjinHouse02_L1_2x2",
-  "label": "quality-up",
-  "time": "2026-11-24 16:02:24",
+  "asset": "SintanjinHouse03_L1_2x2",
+  "label": "",
+  "time": "2026-12-02 12:29:00",
   "build": {
-   "asset": "SintanjinHouse02_L1_2x2",
+   "asset": "SintanjinHouse03_L1_2x2",
    "fbx": true,
    "warnings": []
   },
@@ -41,9 +41,9 @@
    "warnings": [],
    "info": {
     "size": [
-     15.28,
-     15.58,
-     7.59
+     15.26,
+     14.69,
+     7.66
     ],
     "pivot_offset": [
      0.0,
@@ -52,20 +52,20 @@
     "zmin": 0.0,
     "coords": "generator coordinates (before pivot move)",
     "tris": {
-     "main": 9628,
-     "win": 90,
-     "lod1": 3556,
-     "lod1_win": 90,
-     "lod2": 154,
-     "lod2_win": 90
+     "main": 8670,
+     "win": 76,
+     "lod1": 2828,
+     "lod1_win": 76,
+     "lod2": 144,
+     "lod2_win": 76
     },
     "verts": {
-     "main": 19514,
-     "win": 180,
-     "lod1": 7178,
-     "lod1_win": 180,
-     "lod2": 310,
-     "lod2_win": 180
+     "main": 17714,
+     "win": 152,
+     "lod1": 5738,
+     "lod1_win": 152,
+     "lod2": 290,
+     "lod2_win": 152
     },
     "coplanar": {
      "main": 0,
@@ -86,11 +86,11 @@
      "LOD2_Emissive": "512x512 RGB"
     },
     "texel_px_per_m": {
-     "p10": 144.9,
-     "median": 217.5,
+     "p10": 106.2,
+     "median": 144.9,
      "p90": 217.5
     },
-    "windows": 45,
+    "windows": 38,
     "win_dropped": 0,
     "win_blocked": {
      "win": 0,
@@ -99,7 +99,7 @@
     },
     "time_s": 0.2
    },
-   "report": "output\\SintanjinHouse02_L1_2x2\\_check\\report.json"
+   "report": "output\\SintanjinHouse03_L1_2x2\\_check\\report.json"
   },
   "photo": {
    "checked": false,
@@ -120,15 +120,15 @@
   "lod": {
    "checked": true,
    "status": "PASS",
-   "line": "LODCHECK PASS main max 0.008% (az 270, el +50) bad_views 0/64 | lod1 max 0.011% (az 270, el +5) bad_views 0/64 | lod2 max 0.000% (az 0, el -10) bad_views 0/64  -> previews\\lod_check\\SintanjinHouse02_L1_2x2",
+   "line": "LODCHECK PASS main max 0.004% (az 68, el +50) bad_views 0/64 | lod1 max 0.009% (az 68, el +5) bad_views 0/64 | lod2 max 0.000% (az 0, el -10) bad_views 0/64  -> previews\\lod_check\\SintanjinHouse03_L1_2x2",
    "notes": []
   },
   "agent": {
    "status": "PASS",
    "verts": {
-    "LOD0": 19514,
-    "LOD1": 7178,
-    "LOD2": 310
+    "LOD0": 17714,
+    "LOD1": 5738,
+    "LOD2": 290
    },
    "action_tags": [],
    "exact_fix_instruction": "no fix needed"
@@ -145,25 +145,21 @@
   "reason": "all requested checks passed"
  },
  "project": "korean-detached",
- "updated_at": "2026-11-24T16:03:07",
- "visual_review_note": "외벽·발코니 벽돌 UV 월드 정렬, 현관문 차별화(다크프레임·하부패널·트랜섬), 녹색 차양 삼각 브래킷, 철제 대문 손잡이·자물쇠함·경첩, 우편함 투입구, 대문등 보강, 발코니 장식블록 그림자 깊이, 야간 4방향 발광 시각 검증 완료",
+ "updated_at": "2026-12-02T12:29:24",
+ "visual_review_note": "daytime emissive fix batch 1: House01-03 no_ext_glow=True, window kept",
  "visual_review_artifacts": [
   {
+   "file": "previews/SintanjinHouse01_L1_2x3.png",
+   "sha256": "b05d5a8d23eeb518761c37a8c7ab083285a9b5c1fd6547a7d61f03094af445a4"
+  },
+  {
    "file": "previews/SintanjinHouse02_L1_2x2.png",
-   "sha256": "91c66bf704e3b2de0e63ef6c22839a5af8b817d8ba89cd797d53f63269eebff1"
+   "sha256": "95d30dc335984cfcedb6dd8f0f1d88ce32564b5c5bfad4268e08c5098e84610a"
   },
   {
-   "file": "previews/h02_close_gate_entrance.png",
-   "sha256": "abd77f6c3b3a4188fe327ae312af6b078040271f8755c258c30c0dc6edbe1d2e"
-  },
-  {
-   "file": "previews/h02_close_balcony.png",
-   "sha256": "a1af6370778877c7e236b2d35c655670d18703a919f2ecb1d0861433f83595f6"
-  },
-  {
-   "file": "previews/h02_night_4dir.png",
-   "sha256": "1003e19d581c2b44351a1c41fb17e4423b4fefc91322a16ab1d033a59381d4ac"
+   "file": "previews/SintanjinHouse03_L1_2x2.png",
+   "sha256": "eac7282444e2abc5e7590b39ac10f305f8c32981fed5eedf320eefbd8b9f7b7f"
   }
  ],
- "reviewed_preview_hash": "91c66bf704e3b2de0e63ef6c22839a5af8b817d8ba89cd797d53f63269eebff1"
+ "reviewed_preview_hash": "eac7282444e2abc5e7590b39ac10f305f8c32981fed5eedf320eefbd8b9f7b7f"
 }

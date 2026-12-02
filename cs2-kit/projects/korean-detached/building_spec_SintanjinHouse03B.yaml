@@ -1,0 +1,30 @@
+name: SintanjinHouse03B
+lot: {width: 2, depth: 2}  # estimated; 저밀도 주거 구역 2x2 변형
+dimensions:
+  width_m: 15.26  # 담장 갓돌 바깥 포함 (본채 9.8 m) # estimated
+  depth_m: 14.692 # 앞 대문 기둥 ~ 뒷담 갓돌 (본채 9.0 m) # estimated
+  height_m: 8.35  # 기단 0.40 + 1층 2.90 + 2층 2.72 + 옥탑 계단실 2.33 # estimated
+floors: 2
+style: sintanjin_2000s_detached_red_brick_ext_stairs_flat
+zone: ResidentialLow  # candidate
+signature: false
+archetype: ext_stairs
+seed: 31
+evidence:
+  brief: STYLE_BRIEF.md
+  sources: work/roadview_extra/SOURCES.md
+  notes: shape_notes.md
+  primary_photos:
+    - work/roadview_extra/d03_stair_side.png
+    - work/roadview_extra/d03_street_stair.png
+    - work/roadview_extra/h15_det_stairs.png
+    - work/roadview_extra/h16_det_roof.png
+    - work/roadview_extra/h22_det_window.png
+estimated:
+  - 03 외부계단형 매스 동일 유지, 2층 평지붕 벽돌 파라펫 0.72 + 흰 두겁 0.10 m # estimated
+  - 적갈 벽돌 (124, 82, 72) + 회백 스타코 외부계단 (156, 155, 151) + 벽돌 담장·철제 대문
+  - 우레탄 방수 옥상 + 방수 턱 + 루프 드레인 2 + 옥탑 계단실 + 물탱크 함체 + 실외기 2 + 통기관 2 # estimated
+  - 도로명 건물번호판 '석봉길 34' (규칙 20 가상 도로명) # estimated
+photo_mismatch_notes:
+  - 03 매스를 유지한 적갈 벽돌·평지붕·벽돌 담장 변형 에셋으로 단일 번지 복제가 아니므로 photo_refs 자동 픽셀 매칭은 NOT_APPLICABLE.
+  - 외벽등·도어록 발광 0 (창 실내등 위주, 낮 과발광 방지).
