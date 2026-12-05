@@ -1,0 +1,28 @@
+name: SaeyeoulShop03
+lot: {width: 2, depth: 2} # estimated
+dimensions:
+  width_m: 13.64 # estimated; 벽선
+  depth_m: 11.65 # estimated; 본체 벽선 깊이
+  height_m: 10.0 # estimated
+floors: 3
+style: korean_neighborhood_tile_corridor_shop
+zone: Commercial
+signature: false
+single_address_copy: false
+evidence:
+  sources: ../../../reports/saeyeoul_streetview_improvement_plan.md
+  roadmap: ../../../docs/asset_roadmap.md
+  observations:
+    - 'shop05_bukro_nh_E: 3층 세로 자기질 타일, 2층 샷시 복도, 1층 업종별 간판·어닝'
+    - 'det10_790gil_west_S: 세로 타일과 낮은 불투명 점포 전면'
+    - 'Paradox Mods 162912·162304·162309: 가로·세로 배치, 심볼·한글 상호·보조 문구 위계'
+  roadview_date: '2026-10-06'
+  independently_viewed: [shop05_bukro_nh_E, det10_790gil_west_S]
+estimated:
+  - 층고 3.30 / 2.85 / 2.85 m, 좌측 독립 계단실 출입구, 우측 실외기 두 대 # estimated
+  - 외장색·유리 비율·후면 및 측면 설비 위치, 쇼윈도 폭 # estimated
+  - 2×2 레벨 1 저밀도 상업 Growable 설정 후보 # estimated
+photo_mismatch_notes:
+  - 2층 연속 샷시는 불투명 하부 띠와 분절된 후퇴 창틀 및 내부 방범살로 구현했다.
+  - 오른쪽 점포는 줄무늬 셔터 옵션 대신 불투명 하부 녹색 시트지 사양을 채택했다.
+  - 가상 상호 3종과 각 점포의 심볼은 자체 도안이다.

@@ -1,0 +1,28 @@
+name: SaeyeoulShop02
+lot: {width: 2, depth: 2} # estimated
+dimensions:
+  width_m: 13.30 # estimated; 본체와 계단실을 합한 벽선
+  depth_m: 11.15 # estimated; 본체 벽선 깊이
+  height_m: 9.20 # estimated; 본체 7.80 m, 계단실 9.20 m
+floors: 2
+style: korean_neighborhood_mixed_finish_shop
+zone: Commercial
+signature: false
+single_address_copy: false
+evidence:
+  sources: ../../../reports/saeyeoul_streetview_improvement_plan.md
+  roadmap: ../../../docs/asset_roadmap.md
+  observations:
+    - 'Image #1: 상부 주 간판, 하부 업종 간판과 복싱 홍보물, 다단 돌출 간판'
+    - 'villa06_796gil_west_N: 방부목 사이딩과 덧댄 외장'
+    - 'shop05_bukro_nh_E: 세로 자기질 타일과 생활 상가 입면'
+    - 'Paradox Mods 167229: 생활 업종의 심볼·상호·보조 문구 위계'
+  roadview_date: '2026-10-06'
+  independently_viewed: [shop05_bukro_nh_E, villa06_796gil_west_N]
+estimated:
+  - 1층 3.40 m, 2층 3.10 m와 두 층 사이의 짙은 목재 띠 # estimated
+  - 계단실 형태·돌출량, 후면·측면 배치, 옥상 차양·설비, 색·재질의 수치 # estimated
+  - 2×2 레벨 1 저밀도 상업 Growable 설정 후보 # estimated
+photo_mismatch_notes:
+  - 2층 창은 폭을 나눈 후퇴 창호이며, 아치 상부는 별도 후퇴 청회 채광창이다.
+  - 가상 상호와 체육 홍보는 자체 도안이며, 시트지와 현수막은 불투명 벽면만 사용했다.
