@@ -13,6 +13,7 @@ evidence:
   sources: ../../../reports/saeyeoul_streetview_improvement_plan.md
   roadmap: ../../../docs/asset_roadmap.md
   paradox_mod: https://mods.paradoxplaza.com/mods/165574/Windows
+  antenna_reference: https://mods.paradoxplaza.com/mods/160955/Windows
   roadview_date: '2026-10-06'
   independently_viewed: [shop03_dongro23_okpc_E, shop04_daecheongro_S]
   observations:
@@ -23,6 +24,10 @@ estimated:
   - 3×2 레벨 1 저밀도 상업 Growable 후보 # estimated
   - 1층 3.60 m, 2~4층 각 3.10 m, 정면 공용계단과 코너 양면 식당 출입 # estimated
   - 하부 짙은 화강석, 상층 회색 석재와 후면 미장, 옥상 설비 위치 # estimated
+  - 후면 방화문 2개와 계단실 안전창 3개, 0.38 × 0.32 m 주방 배기 덕트
+  - 옥상 계단실 2.8 × 3.1 × 1.65 m, FRP 물탱크 1.2 × 1.0 × 1.10 m, 자체 2패널 안테나 1기
+  - 파라펫은 13.64 m, 안테나 상단 14.96 m
+  - 우측 0.48 m 폭 입간판은 MAIN 선택형, SAEYEOUL04_MENU=0으로 제외
 photo_mismatch_notes:
   - 가상 업종과 자체 심볼로 조합한 유형 설계. 공개 모드에서는 층별 간판의 배치만 참고했다.
   - 로드뷰의 큰 통창과 전면 시트지는 소형 후퇴 창과 개구부 밖 불투명 띠로 해석했다.

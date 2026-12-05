@@ -3,7 +3,7 @@ lot: {width: 2, depth: 2} # estimated
 dimensions:
   width_m: 13.64 # estimated; 벽선
   depth_m: 11.65 # estimated; 본체 벽선 깊이
-  height_m: 10.0 # estimated
+  height_m: 10.48 # estimated; 파라펫 10.00 m, 옥상 계단실 최상단 10.48 m
 floors: 3
 style: korean_neighborhood_tile_corridor_shop
 zone: Commercial
@@ -24,5 +24,6 @@ estimated:
   - 2×2 레벨 1 저밀도 상업 Growable 설정 후보 # estimated
 photo_mismatch_notes:
   - 2층 연속 샷시는 불투명 하부 띠와 분절된 후퇴 창틀 및 내부 방범살로 구현했다.
-  - 오른쪽 점포는 줄무늬 셔터 옵션 대신 불투명 하부 녹색 시트지 사양을 채택했다.
+  - 기본형 오른쪽 점포는 불투명 하부 시트지. 선택형 SAEYEOUL03_SHUTTER=1은 점포 문을 유지하고 쇼윈도 두 장을 상호 표기가 있는 롤 셔터로 교체한다.
+  - 좌후방 1.35 m 공용계단 코어에 후면 방화문과 채광창 두 장, 옥상에 낮은 점검문과 계단실을 배치했다.
   - 가상 상호 3종과 각 점포의 심볼은 자체 도안이다.
