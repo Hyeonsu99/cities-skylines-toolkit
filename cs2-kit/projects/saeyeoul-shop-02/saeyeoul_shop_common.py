@@ -1,68 +1,109 @@
 """새여울 생활상가의 재질, 점포 조립 및 내보내기."""
+from hashlib import sha256
 from pathlib import Path
 import sys
+from tempfile import NamedTemporaryFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "korean-neighborhood-shop"))
-from shop_core import DC, K, KX, F_HEAD, F_GOTH, F_HDRM, F_NUM, _dim, prism_x, sign_board
+from shop_core import DC, K, KX, F_HEAD, F_GOTH, F_HDRM, _dim, prism_x, sign_board
 
 
-def _graphics(signs):
-    """2048 아틀라스 안의 1024 칸에 독립 간판 이미지를 배치한다."""
-    slots = {}
-    y = [8, 8]
-    for name, (aspect, *_design) in signs.items():
-        column = min(range(2), key=y.__getitem__)
-        w = min(496, round(410 * aspect))
+def _draw_graphics(signs):
+    """가로판은 최대 752px를 확보하고 세로판과 16px 이상 띄운다."""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+
+    slots, masks = {}, {}
+    sheet = Image.new("RGB", (1024, 1024), (76, 75, 71))
+    next_y = [16, 16]
+    for name, (aspect, bg, fg, accent, title, sub, icon, face) in signs.items():
+        vertical = aspect < 1
+        col = int(vertical)
+        w = min(116, round(275 * aspect)) if vertical else min(752, round(200 * aspect))
         h = round(w / aspect)
-        slots[name] = 8 + 512 * column, y[column], w, h
-        y[column] += h + 16
-    assert max(y) <= 1024
+        x, y = (16, 800)[col], next_y[col]
+        slots[name] = x, y, w, h
+        next_y[col] += h + 16
+        assert next_y[col] <= 1024, name
+
+        im = Image.new("RGB", (2 * w, 2 * h), bg)
+        title_mask = Image.new("L", im.size)
+        draw = ImageDraw.Draw(im)
+        W, H = im.size
+
+        def line(string, cx, top, size, width, font, *, headline=False):
+            ft = ImageFont.truetype(font, max(8, round(size)))
+            if ft.getlength(string) > width:
+                ft = ImageFont.truetype(font, max(8, int(size * width / ft.getlength(string))))
+            left, baseline, right, _ = ft.getbbox(string)
+            pos = (round(cx - (left + right) / 2), round(top - baseline))
+            draw.text(pos, string, fill=fg, font=ft)
+            if headline:
+                ImageDraw.Draw(title_mask).text(pos, string, fill=255, font=ft)
+
+        if vertical:
+            draw.rectangle((W * .13, H * .065, W * .87, H * .105), fill=accent)
+            step = H * .73 / len(title)
+            for i, char in enumerate(title):
+                size = min(W * .69, step * .79)
+                line(char, W / 2, H * .16 + i * step, size, W * .78, face)
+            draw.rectangle((W * .32, H * .91, W * .68, H * .938), fill=accent)
+        else:
+            draw.rectangle((W * .024, H * .86, W * .976, H * .91), fill=accent)
+            left = W * .045
+            if icon:
+                side = H * .60
+                draw.rounded_rectangle((left, H * .12, left + side, H * .72),
+                                       radius=round(side * .11), fill=accent)
+                for stroke in icon:
+                    pts = [(left + u * side, H * .12 + v * side) for u, v in stroke]
+                    draw.line(pts, fill=bg, width=max(2, round(side * .07)), joint="curve")
+                left += side + H * .20
+            available = W * .955 - left
+            cx = left + available / 2
+            line(title, cx, H * (.13 if sub else .23), H * .53, available, face, headline=True)
+            if sub:
+                line(sub, cx, H * .64, H * .20, available, F_GOTH)
+        if name in {"boxing", "food", "hair", "realty"}:
+            # The print stays sharp at full resolution. Only the extrusion uses a coarser silhouette.
+            low_h = 68
+            mask = title_mask.resize((round(low_h * aspect), low_h), Image.Resampling.BOX)
+            masks[name] = np.asarray(mask) >= 128
+            assert masks[name].any(), name
+        sheet.paste(im.resize((w, h), Image.Resampling.LANCZOS), (x, y))
+    return slots, masks, np.asarray(sheet)
+
+
+def _graphics(signs, cache):
+    import numpy as np
+
+    # The kit builds with system Python first. Bundled Blender may lack Pillow.
+    key = sha256(Path(__file__).read_bytes() + repr(signs).encode()).hexdigest()
+    try:
+        slots, masks, rgb = _draw_graphics(signs)
+    except ImportError:
+        with np.load(cache) as saved:
+            if saved["key"].item() != key:
+                raise RuntimeError("Run the kit OBJ pass to regenerate sign graphics.")
+            slots = dict(zip(signs, saved["slots"].tolist()))
+            masks = {name: saved["mask_" + name] for name in signs if "mask_" + name in saved}
+            rgb = saved["rgb"]
+    else:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(dir=cache.parent, suffix=".npz", delete=False) as tmp:
+            np.savez(tmp, key=key, slots=list(slots.values()), rgb=rgb,
+                     **{"mask_" + name: mask for name, mask in masks.items()})
+        Path(tmp.name).replace(cache)
 
     def painter(ctx):
-        import numpy as np
-        from PIL import Image, ImageDraw, ImageFont
+        ctx.rgb[...] = rgb
 
-        sheet = Image.new("RGB", (1024, 1024), (76, 75, 71))
-        for name, (_aspect, bg, fg, title, sub, mark, face) in signs.items():
-            x, y0, w, h = slots[name]
-            im = Image.new("RGB", (w + 8, h + 8), bg)
-            draw = ImageDraw.Draw(im)
-            if name == "boxing_wrap":
-                draw.polygon([(0, h * .59), (w * .38, h * .73), (w * .24, h + 8), (0, h + 8)],
-                             fill=(151, 56, 45))
-                draw.polygon([(w * .79, 0), (w + 8, 0), (w + 8, h * .42)], fill=(149, 56, 45))
-            draw.rectangle((6, 6, w + 1, h + 1), outline=tuple((a * 4 + b) // 5 for a, b in zip(bg, fg)))
-
-            def line(string, cx, cy, size, width, font):
-                ft = ImageFont.truetype(font, max(8, int(size)))
-                if ft.getlength(string) > width:
-                    ft = ImageFont.truetype(font, max(8, int(size * width / ft.getlength(string))))
-                draw.text((cx, cy), string, fill=fg, font=ft, anchor="mm")
-
-            if h > w:
-                for i, char in enumerate(title):
-                    line(char, w / 2 + 4, (i + 0.5) * h / len(title) + 4,
-                         min(w * .70, h / len(title) * .77), w * .80, face)
-            else:
-                start = 12 + (h * .74 if mark else 0)
-                if mark:
-                    cx, cy, r = start / 2, h / 2 + 4, min(h * .235, start * .34)
-                    draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=fg, width=max(1, int(r / 9)))
-                    line(mark, cx, cy, r * 1.05, r * 1.45, F_NUM if mark.isascii() else F_GOTH)
-                width = w - start - 11
-                cx = start + width / 2 + 4
-                line(title, cx, h * (.38 if sub else .49) + 4, h * .47, width, face)
-                if sub:
-                    line(sub, cx, h * .77 + 4, h * .20, width, F_HDRM)
-            sheet.paste(im, (x - 4, y0 - 4))
-        ctx.rgb[...] = np.asarray(sheet.resize((ctx.w, ctx.h), Image.Resampling.LANCZOS))
-
-    return slots, painter
+    return slots, masks, painter
 
 
-def atlas(seed, tile_color, signs):
+def atlas(seed, tile_color, signs, cache):
     a = K.Atlas(size=2048, pad=16)
-    slots, paint = _graphics(signs)
+    slots, masks, paint = _graphics(signs, cache)
     a.add("sign_print", px=1024, gloss=.24, emissive=None, painter=paint)
 
     def ceramic(ctx):
@@ -92,14 +133,72 @@ def atlas(seed, tile_color, signs):
         "spandrel": (103, 111, 109), "lamp": (212, 209, 196),
     }.items():
         a.add(name, color=color, px=64, gloss=.24, emissive=None, painter=DC._solid(1.8, .19, .30, seed))
-    return a, slots
+    for name in masks:
+        a.add("letter_" + name, color=signs[name][2], px=32, gloss=.27, emissive=None)
+    return a, (slots, masks)
 
 
-def board(mb, slots, name, x0, x1, z0, z1, *, wall=0., offset=.012, depth=.075):
+def _runs(values):
+    import numpy as np
+
+    changes = np.flatnonzero(np.diff(values, prepend=False, append=False))
+    return zip(changes[::2], changes[1::2])
+
+
+def _channels(mb, mask, region, x0, x1, z0, z1, panel, projection):
+    """Extrude only the title pixels, keeping side faces on silhouette edges."""
+    import numpy as np
+
+    h, w = mask.shape
+    xs, zs = np.linspace(x0, x1, w + 1), np.linspace(z1, z0, h + 1)
+    tip = panel - projection
+    active = {}
+    for row in range(h + 1):
+        spans = set(_runs(mask[row])) if row < h else set()
+        for i, j in sorted(active.keys() - spans):
+            mb.rect(K.face_pts("y", tip, -1, xs[i], xs[j], zs[row], zs[active.pop((i, j))]), region)
+        for span in sorted(spans - active.keys()):
+            active[span] = row
+
+    def edge(a, b):
+        mb.rect([(a[0], panel, a[1]), (b[0], panel, b[1]),
+                 (b[0], tip, b[1]), (a[0], tip, a[1])], "sign_frame")
+
+    for row, changes in enumerate(np.diff(mask.astype("int8"), axis=0, prepend=0, append=0)):
+        for direction in (1, -1):
+            for i, j in _runs(changes == direction):
+                a, b = (j, i) if direction == 1 else (i, j)
+                edge((xs[a], zs[row]), (xs[b], zs[row]))
+    for col, changes in enumerate(np.diff(mask.astype("int8"), axis=1, prepend=0, append=0).T):
+        for direction in (1, -1):
+            for i, j in _runs(changes == direction):
+                a, b = (i, j) if direction == 1 else (j, i)
+                edge((xs[col], zs[a]), (xs[col], zs[b]))
+
+
+def board(mb, graphics, name, x0, x1, z0, z1, *, wall=0., offset=.012, depth=.075,
+          stage=2, edge=0., blade=False):
+    slots, masks = graphics
     x, y, w, h = slots[name]
     uv = KX.uv_cell(mb.atlas, "sign_print", x / 1024, 1 - (y + h) / 1024,
                     (x + w) / 1024, 1 - y / 1024)
     sign_board(mb, "y", wall, -1, x0, x1, z0, z1, depth, uv, region="sign_print", o0=offset)
+    if stage == 2:
+        return
+    front_o = offset + depth
+    if edge:
+        for lo, hi in ((z0, z0 + edge), (z1 - edge, z1)):
+            K.axbox(mb, "y", wall, -1, x0, x1, front_o, front_o + .018, lo, hi,
+                    "sign_frame", skip=("back",))
+        for lo, hi in ((x0, x0 + edge), (x1 - edge, x1)):
+            K.axbox(mb, "y", wall, -1, lo, hi, front_o, front_o + .018,
+                    z0 + edge, z1 - edge, "sign_frame", skip=("back", "top", "bottom"))
+    if stage == 0 and blade:
+        for x, side in ((x0, -1), (x1, 1)):
+            mb.quad(K.face_pts("x", x + side * .002, side, wall - front_o + .012,
+                               wall - offset - .012, z0 + .028, z1 - .028), uv, "sign_print")
+    if stage == 0 and name in masks:
+        _channels(mb, masks[name], "letter_" + name, x0, x1, z0, z1, wall - front_o, .039)
 
 
 def window(x, width, z0, z1, floor, kind="window", panes=1):
@@ -165,10 +264,12 @@ def awning(mb, lo, hi, projection, z, region, stage):
 
 
 def export(name, build, tile_color, signs):
-    a, slots = atlas(int(name[-2:]), tile_color, signs)
-    main, wins = build(a, slots, 0)
-    lod1, _ = build(a, slots, 1)
-    lod2, _ = build(a, slots, 2)
+    out = Path(K.out_dir_from_argv("output"))
+    cache = out.parent / "work" / f"{name}_sign_graphics.npz"
+    a, graphics = atlas(int(name[-2:]), tile_color, signs, cache)
+    main, wins = build(a, graphics, 0)
+    lod1, _ = build(a, graphics, 1)
+    lod2, _ = build(a, graphics, 2)
     assert lod2.tri_count + 2 * len(wins.items) <= 500
     K.export_asset(name, 1, dict(main=main, lod1=lod1, lod2=lod2, windows=wins), a,
-                   K.out_dir_from_argv("output"), lod2_tex=512, lot=(2, 2), front_yard=2.0)
+                   str(out), lod2_tex=512, lot=(2, 2), front_yard=2.0)
