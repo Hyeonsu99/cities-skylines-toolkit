@@ -8,7 +8,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "korean-neighborhoo
 from shop_core import DC, K, KX, F_HEAD, F_GOTH, F_HDRM, _dim, prism_x, sign_board
 
 
-def _draw_graphics(signs):
+DEFAULT_CHANNELS = ("boxing", "food", "hair", "realty")
+
+
+def _draw_graphics(signs, channel_names):
     """가로판은 최대 752px를 확보하고 세로판과 16px 이상 띄운다."""
     import numpy as np
     from PIL import Image, ImageDraw, ImageFont
@@ -64,7 +67,7 @@ def _draw_graphics(signs):
             line(title, cx, H * (.13 if sub else .23), H * .53, available, face, headline=True)
             if sub:
                 line(sub, cx, H * .64, H * .20, available, F_GOTH)
-        if name in {"boxing", "food", "hair", "realty"}:
+        if name in channel_names:
             # The print stays sharp at full resolution. Only the extrusion uses a coarser silhouette.
             low_h = 68
             mask = title_mask.resize((round(low_h * aspect), low_h), Image.Resampling.BOX)
@@ -74,13 +77,13 @@ def _draw_graphics(signs):
     return slots, masks, np.asarray(sheet)
 
 
-def _graphics(signs, cache):
+def _graphics(signs, cache, channel_names):
     import numpy as np
 
     # The kit builds with system Python first. Bundled Blender may lack Pillow.
-    key = sha256(Path(__file__).read_bytes() + repr(signs).encode()).hexdigest()
+    key = sha256(Path(__file__).read_bytes() + repr((signs, channel_names)).encode()).hexdigest()
     try:
-        slots, masks, rgb = _draw_graphics(signs)
+        slots, masks, rgb = _draw_graphics(signs, channel_names)
     except ImportError:
         with np.load(cache) as saved:
             if saved["key"].item() != key:
@@ -101,9 +104,10 @@ def _graphics(signs, cache):
     return slots, masks, painter
 
 
-def atlas(seed, tile_color, signs, cache):
+def atlas(seed, tile_color, signs, cache, *, channel_names=DEFAULT_CHANNELS,
+          window_emissive=(255, 226, 184)):
     a = K.Atlas(size=2048, pad=16)
-    slots, masks, paint = _graphics(signs, cache)
+    slots, masks, paint = _graphics(signs, cache, channel_names)
     a.add("sign_print", px=1024, gloss=.24, emissive=None, painter=paint)
 
     def ceramic(ctx):
@@ -120,7 +124,7 @@ def atlas(seed, tile_color, signs, cache):
           painter=DC._make_concrete_plinth_painter(seed))
     a.add("roof_deck", color=(105, 122, 111), px=192, tile=(2.4, 2.4), gloss=.18,
           painter=DC._make_terrace_floor_painter(seed))
-    a.add("window", color=(68, 85, 94), px=256, gloss=.68, emissive=(255, 226, 184),
+    a.add("window", color=(68, 85, 94), px=256, gloss=.68, emissive=window_emissive,
           painter=_dim(DC._make_window_painter(seed), .45))
     a.add("louver", color=(151, 154, 151), px=96, painter=DC._make_louver_painter(seed))
     a.add("meter", color=(160, 154, 131), px=96, painter=DC._make_meter_painter(seed))

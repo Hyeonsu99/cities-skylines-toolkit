@@ -1,0 +1,29 @@
+name: SaeyeoulShop04
+lot: {width: 3, depth: 2} # estimated
+dimensions:
+  width_m: 18.4 # estimated
+  depth_m: 12.1 # estimated
+  height_m: 13.64 # estimated
+floors: 4
+style: korean_neighborhood_corner_dining_pc_shop
+zone: Commercial
+signature: false
+single_address_copy: false
+evidence:
+  sources: ../../../reports/saeyeoul_streetview_improvement_plan.md
+  roadmap: ../../../docs/asset_roadmap.md
+  paradox_mod: https://mods.paradoxplaza.com/mods/165574/Windows
+  roadview_date: '2026-10-06'
+  independently_viewed: [shop03_dongro23_okpc_E, shop04_daecheongro_S]
+  observations:
+    - '신탄진동로23번길: 코너를 감싸는 1층 간판과 이어지는 보도 턱, 주방 환풍기 열·실외기.'
+    - '대청로: 4층 석재 상가, 업종별 상이한 가로판·시트지와 보행자용 돌출판.'
+    - '165574 공식 공개 카탈로그 설명 및 이미지 2장: 층별 간판 띠와 코너 양면 배치. 세로판 간격은 로드맵의 162912 관찰도 참고.'
+estimated:
+  - 3×2 레벨 1 저밀도 상업 Growable 후보 # estimated
+  - 1층 3.60 m, 2~4층 각 3.10 m, 정면 공용계단과 코너 양면 식당 출입 # estimated
+  - 하부 짙은 화강석, 상층 회색 석재와 후면 미장, 옥상 설비 위치 # estimated
+photo_mismatch_notes:
+  - 가상 업종과 자체 심볼로 조합한 유형 설계. 공개 모드에서는 층별 간판의 배치만 참고했다.
+  - 로드뷰의 큰 통창과 전면 시트지는 소형 후퇴 창과 개구부 밖 불투명 띠로 해석했다.
+  - 간판·투광기 및 창을 포함한 Emissive RGB는 0으로 내보낸다.
