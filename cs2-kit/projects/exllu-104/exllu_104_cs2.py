@@ -41,7 +41,7 @@ def zf(f):
 
 
 X = W / 2                                     # 14.85 m
-LEDGE_P, LEDGE_T = 0.09, 0.12                 # refined per-floor horizontal ledge projection / thickness
+LEDGE_P, LEDGE_T = 0.43, 0.22                 # refined per-floor horizontal ledge projection / thickness
 SILL, HEAD = 0.82, 2.62                       # window sill and head heights (1.80 m glazing, photo 155809)
 
 
@@ -444,13 +444,13 @@ def _num_segs(cx, cy, gw, gh, text):
 def paint_ent_lintel(ctx, w_m=5.85, h_m=0.84):
     granite(ctx, 5, 1, 0.14, 2.8, 0.10)
     px, py = ctx.u * w_m, ctx.v * h_m
-    segs = _exllu_segs(w_m * 0.50, h_m * 0.25, 0.18, 0.27)
+    segs = _exllu_segs(w_m * 0.50, h_m * 0.25, 0.21, 0.25)
     d = _sdf_segs(px, py, segs)
     ds = _sdf_segs(px - 0.015, py + 0.015, segs)
-    shad = np.clip(1.0 - (ds - 0.025) / 0.014, 0.0, 1.0)
-    fg = np.clip(1.0 - (d - 0.025) / 0.012, 0.0, 1.0)
+    shad = np.clip(1.0 - (ds - 0.017) / 0.014, 0.0, 1.0)
+    fg = np.clip(1.0 - (d - 0.017) / 0.012, 0.0, 1.0)
     ctx.rgb[...] = ctx.rgb * (1.0 - 0.40 * shad[..., None])
-    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([58, 52, 46], np.float32) * fg[..., None]
+    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([131, 85, 68], np.float32) * fg[..., None]
     ctx.height += fg * 1.6
     ctx.gloss[...] = np.where(fg > 0.3, 0.58, ctx.gloss)
 
@@ -461,10 +461,10 @@ def paint_pier_num(ctx, w_m=1.40, h_m=1.10):
     segs = _num_segs(w_m * 0.50, h_m * 0.30, 0.25, 0.42, DONG)
     d = _sdf_segs(px, py, segs)
     ds = _sdf_segs(px - 0.022, py + 0.022, segs)
-    shad = np.clip(1.0 - (ds - 0.036) / 0.018, 0.0, 1.0)
-    fg = np.clip(1.0 - (d - 0.036) / 0.014, 0.0, 1.0)
+    shad = np.clip(1.0 - (ds - 0.025) / 0.018, 0.0, 1.0)
+    fg = np.clip(1.0 - (d - 0.025) / 0.014, 0.0, 1.0)
     ctx.rgb[...] = ctx.rgb * (1.0 - 0.52 * shad[..., None])
-    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([218, 180, 74], np.float32) * fg[..., None]
+    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([187, 148, 91], np.float32) * fg[..., None]
     ctx.height += fg * 2.4
     ctx.gloss[...] = np.where(fg > 0.3, 0.88, ctx.gloss)
 
@@ -525,12 +525,14 @@ for name, color, metal, gloss, px in (
         ("frame", (218, 222, 225), 0.3, 0.5, 64),
         ("louver", (217, 218, 216), 0.2, 0.4, 64),
         ("roof", (120, 122, 122), 0.0, 0.3, 64),
-        ("pier_pink", (179, 149, 146), 0.0, 0.34, 128),
+        ("pier_pink", (186, 145, 135), 0.0, 0.34, 128),
         ("pier_course", (185, 159, 154), 0.0, 0.32, 256),
-        ("pier_num", (179, 149, 146), 0.0, 0.34, 512),
+        ("pier_num", (186, 145, 135), 0.0, 0.34, 512),
         ("canopy", (160, 163, 162), 0.2, 0.45, 128),
         ("grey_stone", (168, 168, 164), 0.0, 0.3, 128),
         ("clerestory", (44, 58, 66), 0.5, 0.9, 128),
+        ("entry_glass", (38, 43, 49), 0.25, 0.86, 64),
+        ("crown_glass", (74, 127, 141), 0.42, 0.84, 64),
         ("vestibule", (46, 62, 66), 0.3, 0.9, 1024),
         ("rev_glass", (38, 66, 72), 0.45, 0.9, 128),
         ("stainless", (198, 202, 205), 0.76, 0.72, 128),
@@ -615,7 +617,12 @@ def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jam
     simple = 5 <= floor < NF - 2
     window_frame(mb, axis, c, s, a0, a1, z0, z1, jambs, simple=simple)
     zt = z0 + 0.44 * (z1 - z0)
-    if not simple:
+    if simple:
+        for u in mull:
+            a = a0 + (a1 - a0) * u
+            K.paint(mb, axis, c, s, a - 0.031, a + 0.031, z0, z1, "frame", layer=5)
+        K.paint(mb, axis, c, s, a0, a1, zt - 0.028, zt + 0.028, "frame", layer=6)
+    else:
         for u in mull:
             a = a0 + (a1 - a0) * u
             sash_bar(mb, axis, c, s, a - 0.03, a + 0.03, z0, z1, vertical=True)
@@ -664,8 +671,8 @@ RW_B, RD_B = 2.20, 2.30                       # rear central slot half width / d
 # Continuous CCW perimeter segments; front/side/rear walls carry explicit window/louver specs.
 WIN_QUADS = {
     ("front_l_outer",): ((-X + 1.05, -X + 3.45, PAIR_LN), (-X + 3.85, -X + NX - 0.30, HALF)),
-    ("front_l_wing",): ((-XW + 1.65, -RW - 1.10, QUAD),),
-    ("front_r_wing",): ((RW + 1.10, XW - 1.65, QUAD),),
+    ("front_l_wing",): ((-XW + 1.23, -RW - 1.53, QUAD),),
+    ("front_r_wing",): ((RW + 1.53, XW - 1.23, QUAD),),
     ("front_r_outer",): ((XW + 0.30, XW + 1.50, HALF), (XW + 1.90, X - 1.05, PAIR_RN)),
     ("front_recess",): ((-RW + 0.40, RW - 0.40, TRIPLE),),
     ("rear_l_wing",): ((-8.90, -3.50, QUAD),),
@@ -855,9 +862,11 @@ def ledges(mb, stage):
         _emit_1f_belt(GH - 0.30, GH - 0.26, 0.07)
         _emit_ring(zf(PALE_F) - 0.20, zf(PALE_F) - 0.16, 0.06, lambda e: "stone_trim", emit_top=False)
         _emit_ring(H - 0.30, H - 0.26, 0.08, lambda e: "stone_trim", emit_top=False)
+    if stage < 2:
         for f in range(PALE_F + 1, NF):
             z = zf(f)
-            _emit_ring(z - LEDGE_T, z, LEDGE_P, lambda e: e["tone"])
+            for lo, hi in ((-X - 0.18, -XW), (XW, X + 0.18)):
+                K.axbox(mb, "y", OUTER_Y0, -1, lo, hi, 0, LEDGE_P, z - LEDGE_T, z, "pale")
 
 
 def facade_floor(mb, stage, f, skip=None):
@@ -1177,9 +1186,9 @@ def roof(mb, stage):
 # ENTRANCE PORCH & 1F PODIUM COLONNADE
 # ==============================================================================
 EY = -4.05
-EZ0, EZB, EZC, EZT = 3.78, 4.62, 5.33, 5.78
-PORTICO_X0, PORTICO_X1 = -X + NX - 2.0, -RW - 0.2  # wide dark left pier (-11.50..-9.50), pink pier (-3.65..-1.70)
-LP = 2.0
+EZ0, EZB, EZC, EZT = 3.78, 4.62, 5.33, 5.64
+PORTICO_X0, PORTICO_X1 = -XW - 1.03, -RW - 0.2
+LP = 1.03
 PIER_X0 = PORTICO_X1 - 1.95
 ST_N, ST_R, ST_T = 7, 0.15, 0.36
 
@@ -1326,12 +1335,12 @@ def entrance(mb, stage):
            dict(bottom="soffit", left="stone_trim", default="travertine"), skip=("front", "back", "top"))
 
     # Center portico canopy beam: lower travertine EXLLU TOWER lintel (EZ0..EZB) + upper clerestory band (EZB..EZC)
-    y_beam = EY + 0.35
+    y_beam = EY + 1.02
     mb.box(PORTICO_X0 + LP, PIER_X0, y_beam, 0.0, EZ0, EZB,
            dict(bottom="soffit", default="travertine"), skip=("back", "top", "left", "right", "front"))
     mb.quad(K.face_pts("y", y_beam, -1, PORTICO_X0 + LP, PIER_X0, EZ0, EZB), A.uv_full("ent_lintel"), "ent_lintel")
     mb.box(PORTICO_X0 + LP, PIER_X0, y_beam, 0.0, EZB, EZC,
-           dict(front="travertine", default="travertine"), skip=("back", "top", "left", "right", "bottom"))
+           dict(front="entry_glass", default="travertine"), skip=("back", "top", "left", "right", "bottom"))
     mb.box(PIER_X0, PORTICO_X1, EY + 1.90, 0.0, EZ0, EZC,
            dict(front="travertine", right="travertine", bottom="soffit", default="travertine"),
            skip=("back", "top", "left"))
@@ -1354,7 +1363,7 @@ def entrance(mb, stage):
         mb.box(PIER_X0 + 0.63, PIER_X0 + 0.77, EY - 0.22, EY - 0.15, 3.60, 3.74,
                dict(bottom="ent_light", default="stone"), skip=("back",))
     mb.box(px_mid, PORTICO_X1 + 0.05, EY - 0.15, EY + 1.65, 0.16, EZC,
-           dict(front="pier_course", right="pier_pink", default="pier_pink"),
+           "pier_pink",
            skip=("bottom", "top", "back", "left"))
     mb.box(PIER_X0, PORTICO_X1 + 0.05, EY + 1.65, EY + 1.90, 0.16, EZC,
            dict(right="stone_trim", default="pier_pink"), skip=("bottom", "top", "front"))
@@ -1382,17 +1391,20 @@ def entrance(mb, stage):
 
     # Recessed front & right upper clerestory band (EZB..EZC above travertine EXLLU TOWER lintel, photo 155809)
     z_mid = (EZB + EZC) * 0.5
-    for axis, c, s, a0, a1 in (("y", y_beam, -1, PORTICO_X0 + LP, PIER_X0),
-                               ("x", PORTICO_X1, 1, EY + 1.90, 0.0)):
+    # Recessed two-row transom with narrow sidelights.
+    left = PORTICO_X0 + LP
+    for z in (EZB + 0.025, z_mid, EZC - 0.025):
+        mb.box(left, PIER_X0, y_beam - 0.07, y_beam, z - 0.025, z + 0.025, "frame", skip=("back",))
+    for u in (0.065, 0.2825, 0.5, 0.7175, 0.935):
+        x = left + (PIER_X0 - left) * u
+        for low, high in ((EZB + 0.05, z_mid - 0.025), (z_mid + 0.025, EZC - 0.05)):
+            mb.box(x - 0.025, x + 0.025, y_beam - 0.07, y_beam, low, high, "frame", skip=("top", "bottom", "back"))
+    for axis, c, s, a0, a1 in (("x", PORTICO_X1, 1, EY + 1.90, 0.0),):
         K.paint(mb, axis, c, s, a0, a0 + 0.15, EZB + 0.06, EZC - 0.06, "travertine", layer=2)
         K.paint(mb, axis, c, s, a1 - 0.15, a1, EZB + 0.06, EZC - 0.06, "travertine", layer=2)
         K.paint(mb, axis, c, s, a0 + 0.15, a1 - 0.15, EZB + 0.06, EZC - 0.06, "clerestory", layer=2)
         for zb0, zb1 in ((EZB, EZB + 0.06), (z_mid - 0.025, z_mid + 0.025), (EZC - 0.06, EZC)):
             K.paint(mb, axis, c, s, a0, a1, zb0, zb1, "frame", layer=3)
-        if axis == "y":
-            for u in (0.25, 0.50, 0.75):
-                mx = a0 + (a1 - a0) * u
-                K.paint(mb, axis, c, s, mx - 0.03, mx + 0.03, EZB + 0.06, EZC - 0.06, "frame", layer=4)
 
     yl = EY + ST_N * ST_T
     zl = ST_N * ST_R
@@ -1455,14 +1467,9 @@ def entrance(mb, stage):
         mb.box(PIER_X0 - 0.06, PIER_X0, -2.90, -2.72, 2.35, 2.75,
                dict(left="ent_light", default="stone_trim"), skip=("right",))
         # P1 entrance/podium reinvestment: pier capitals, portico ceiling coffer beams, plaque trim, bollards & directory sign
-        # Pier capitals & base plinth bevels
-        mb.box(PORTICO_X0 - 0.11, PORTICO_X0 + LP + 0.06, EY - 0.11, EY + 1.21, EZC - 0.24, EZC, "stone_trim", skip=("top",))
-        mb.box(PIER_X0 - 0.06, PORTICO_X1 + 0.11, EY - 0.21, EY + 1.96, EZC - 0.22, EZC, "stone_trim", skip=("top",))
-        # Stainless trim frame around gold DONG numeral plaque on pink pier
-        mb.box(PIER_X0 + 0.10, px_mid - 0.10, EY - 0.18, EY - 0.15, 2.48, 2.52, "stainless", skip=("back",))
-        mb.box(PIER_X0 + 0.10, px_mid - 0.10, EY - 0.18, EY - 0.15, 3.48, 3.52, "stainless", skip=("back",))
-        mb.box(PIER_X0 + 0.10, PIER_X0 + 0.14, EY - 0.18, EY - 0.15, 2.52, 3.48, "stainless", skip=("back",))
-        mb.box(px_mid - 0.14, px_mid - 0.10, EY - 0.18, EY - 0.15, 2.52, 3.48, "stainless", skip=("back",))
+        # Recessed cap seam above the full-height rose pier.
+        mb.box(PORTICO_X0 - 0.19, PORTICO_X1 + 0.17, EY - 0.26, EY - 0.22,
+               EZT - 0.07, EZT - 0.035, "stone", skip=("back",))
         # Portico soffit coffer beams, perimeter fascia molding & downlights
         mb.box(PORTICO_X0 + LP + 0.02, PIER_X0 - 0.02, y_beam, y_beam + 0.16, EZ0 - 0.08, EZ0, "stone_trim", skip=("top", "front"))
         mb.box(PORTICO_X0 + LP + 0.02, PIER_X0 - 0.02, -0.44, -0.28, EZ0 - 0.08, EZ0, "stone_trim", skip=("top",))

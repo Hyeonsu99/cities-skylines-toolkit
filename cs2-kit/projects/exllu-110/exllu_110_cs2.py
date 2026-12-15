@@ -38,9 +38,9 @@ PALE_F = 7                                      # dark granite podium floors 0..
 # width X in [-13.70, +13.60] = 27.30 m, depth Y in [0.00, 23.80] = 23.80 m.
 SE_X, SE_XOUT, SE_Y0, SE_Y1 = -12.00, -13.70, 3.55, 20.05
 NW_X, NW_NIN, NW_Y0, NW_Y1 = 13.60, 12.05, 8.85, 13.55
-FS_X0, FS_X1, FS_D = -2.50, 0.40, 1.15          # front (NE) vertical slot (2.90 x 1.15 m)
+FS_X0, FS_X1, FS_D = -2.50, 0.40, 1.65          # front (NE) vertical slot (2.90 x 1.65 m)
 BS_X0, BS_X1, BS_D = -2.65, 0.15, 1.10          # back (SW) vertical slot (2.80 x 1.10 m)
-PIL_D = 1.90                                    # left-wing ground pilotis inset depth (user-03)
+PIL_D = 2.60                                    # left-wing ground pilotis inset depth (user-03)
 LEDGE_P, LEDGE_T = 0.55, 0.28                   # per-floor ledge projection / thickness
 SILL, HEAD = 0.75, 2.45                         # window sill / head above floor
 
@@ -392,10 +392,10 @@ def paint_pier_num(ctx, w_m=1.40, h_m=1.10, bg="pink"):
     segs = _num_segs(w_m * 0.50, h_m * 0.30, 0.25, 0.42, DONG)
     d = _sdf_segs(px, py, segs)
     ds = _sdf_segs(px - 0.022, py + 0.022, segs)
-    shad = np.clip(1.0 - (ds - 0.036) / 0.018, 0.0, 1.0)
-    fg = np.clip(1.0 - (d - 0.036) / 0.014, 0.0, 1.0)
+    shad = np.clip(1.0 - (ds - 0.026) / 0.018, 0.0, 1.0)
+    fg = np.clip(1.0 - (d - 0.026) / 0.014, 0.0, 1.0)
     ctx.rgb[...] = ctx.rgb * (1.0 - 0.52 * shad[..., None])
-    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([218, 180, 74], np.float32) * fg[..., None]
+    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([195, 157, 92], np.float32) * fg[..., None]
     ctx.height += fg * 2.4
     ctx.gloss[...] = np.where(fg > 0.3, 0.88, ctx.gloss)
 
@@ -415,7 +415,7 @@ def paint_core_glow(ctx):
 TEX = {  # tile = one 2.4 m x one storey, so joints line up with floors
     "foliage": dict(tile=(1.2, 1.2), px=64, painter=foliage_tex),
     "stone": dict(tile=(2.4, FH), px=1024, painter=lambda c: granite(c, 2, 4, 0.25, 6.5, 0.12)),
-    "stone_trim": dict(px=64, painter=gloss_jitter(0.05, 8, 51)),
+    "stone_trim": dict(tile=(3.8, 3.8), px=256, painter=gloss_jitter(0.05, 8, 51)),
     "pale": dict(tile=(2.4, FH), px=1024, painter=lambda c: granite(c, 2, 3, 0.08, 2.2)),
     "grey_stone": dict(tile=(2.4, FH), px=1024, painter=lambda c: granite(c, 2, 4, 0.15, 3.8)),
     "window": dict(px=2048, painter=window_glass, emissive=(255, 205, 150)),
@@ -439,7 +439,7 @@ TEX = {  # tile = one 2.4 m x one storey, so joints line up with floors
     "heli_green": dict(px=64, painter=gloss_jitter(0.05, 8, 62)),
     "heli_white": dict(px=64, painter=gloss_jitter(0.05, 8, 63)),
     "glass": dict(px=64, painter=gloss_jitter(0.05, 8, 64)),
-    "pale_trim": dict(px=64, painter=gloss_jitter(0.05, 8, 65)),
+    "pale_trim": dict(tile=(3.8, 3.8), px=256, painter=gloss_jitter(0.05, 8, 65)),
     "grey_trim": dict(px=64, painter=gloss_jitter(0.05, 8, 66)),
     "soil": dict(px=64, painter=gloss_jitter(0.05, 8, 55)),
     "clerestory": dict(tile=(0.85, 0.64), px=128, painter=clerestory, emissive=(255, 232, 196)),
@@ -476,9 +476,9 @@ for name, color, metal, gloss, px in (
         ("deck", (156, 158, 156), 0.0, 0.3, 64),
         ("heli_green", (74, 142, 104), 0.0, 0.25, 64),
         ("heli_white", (215, 217, 211), 0.0, 0.25, 64),
-        ("pier_pink", (176, 150, 148), 0.0, 0.34, 128),
+        ("pier_pink", (185, 159, 151), 0.0, 0.34, 128),
         ("pier_course", (183, 160, 157), 0.0, 0.32, 256),
-        ("pier_num", (176, 150, 148), 0.0, 0.34, 512),
+        ("pier_num", (185, 159, 151), 0.0, 0.34, 512),
         ("pier_side_num", (101, 101, 111), 0.0, 0.36, 256),
         ("ent_lintel", (208, 201, 193), 0.0, 0.28, 512),
         ("canopy", (166, 168, 166), 0.2, 0.45, 128),
@@ -566,7 +566,7 @@ def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jam
     for u in mull:
         a = a0 + (a1 - a0) * u
         sash_bar(mb, axis, c, s, a - 0.03, a + 0.03, z0, z1, vertical=True)
-    zt = z0 + 0.55 * (z1 - z0)
+    zt = z0 + 0.44 * (z1 - z0)
     sash_bar(mb, axis, c, s, a0, a1, zt, zt + 0.05, vertical=False)
 
 
@@ -577,7 +577,7 @@ def louver(mb, stage, axis, c, s, a0, a1, z0, z1):
 
 WIDE = (0.1, 0.4, 0.46, 0.54, 0.6, 0.9)   # two sash units (narrow + wide each), paired mullion at joint
 PAIR = (0.18, 0.46, 0.54, 0.82)          # shorter windows: narrow, wide | wide, narrow
-BAYW = 0.35                              # right-wing bay window projection
+BAYW = 0.47                              # right-wing bay window projection
 TZ = 1.05                                # raised terrace / lobby floor level = porch landing (7 x 0.15 m)
 CW = 0.15                                # corner window stops this far from the wall corner; post fills gap
 
@@ -629,8 +629,8 @@ def floor_facade(mb, stage, f):
                skip=("back",))
     window(mb, stage, "y", 0.0 if f == REF_F else -BAYW, -1, 1.15, 2.25, z0, z1, f, u); u += 1
     # Front slot cheeks & twin back windows
-    window(mb, stage, "x", FS_X0, 1, 0.22, 0.94, z0, z1, f, u); u += 1
-    window(mb, stage, "x", FS_X1, -1, 0.22, 0.94, z0, z1, f, u); u += 1
+    window(mb, stage, "x", FS_X0, 1, 0.32, 1.33, z0, z1, f, u); u += 1
+    window(mb, stage, "x", FS_X1, -1, 0.32, 1.33, z0, z1, f, u); u += 1
     window(mb, stage, "y", FS_D, -1, -2.05, -1.25, z0, z1, f, u); u += 1
     window(mb, stage, "y", FS_D, -1, -0.85, -0.05, z0, z1, f, u); u += 1
     # SE (-X) facade: recessed outer corners + projecting center (top 4 floors center owned by se_curtain)
@@ -670,8 +670,10 @@ def ground_floor(mb, stage):
 
 def ledges(mb, z, p, t, f):
     """Per-floor ledges wrapping the 20-vertex OSM footprint with zero corner overlaps."""
-    podium = f < PALE_F or f == NF
+    podium = f < PALE_F or f in (REF_F, NF)
     fm = "stone_trim" if f < PALE_F else "pale_trim"
+    if f == REF_F:
+        fm = "pale"
     # Front (NE) wings: full height on all 50 floors (sv-front / user-10)
     mb.box(SE_X - p, FS_X0, -p, 0.0, z, z + t, fm, skip=("back",))
     if podium:
@@ -985,7 +987,7 @@ def entrance(mb, stage):
     right-portal granite planter with shrubs, 5-bar guardrails, protruding revolving door & sidelight vestibule."""
     ZS = EZT - 0.2                                    # underside of the roof slab
     yl, zl = EY + ST_N * ST_T, ST_N * ST_R
-    y_beam = EY + 0.35
+    y_beam = EY + 0.84
     if stage == 2:
         mb.box(5.30, 6.50, EY - 0.10, EY + 1.15, 0, ZS, "stone_trim", skip=("bottom", "top"))
         mb.box(5.40, 13.45, EY, 0.0, EZ0, ZS,
@@ -1007,7 +1009,7 @@ def entrance(mb, stage):
     mb.box(5.40, 6.50, EY + 1.15, 0.0, EZ0, ZS,
            dict(left="pale", bottom="soffit", default="pale"), skip=("back", "top", "front", "right"))
 
-    # Center recessed beam (0.35 m behind proud dark hood & piers) + carved EXLLU TOWER lintel + right extension
+    # Center recessed beam (0.84 m behind proud dark hood & piers) + carved EXLLU TOWER lintel + right extension
     mb.box(6.50, 11.60, y_beam, 0.0, EZ0, EZB,
            dict(bottom="soffit", default="pale"), skip=("back", "top", "left", "right", "front"))
     mb.quad(K.face_pts("y", y_beam, -1, 6.50, 11.60, EZ0, EZB), A.uv_full("ent_lintel"), "ent_lintel")
@@ -1053,11 +1055,17 @@ def entrance(mb, stage):
     for axis, c, s, a0, a1, n_bays in (("y", y_beam, -1, 6.50, 11.60, 4),
                                        ("x", 13.45, 1, EY + 1.80, 0.0, 3),
                                        ("x", 5.40, -1, EY + 1.15, 0.0, 3)):
+        if axis == "y":
+            # Recessed two-row glazing with raised aluminium profiles.
+            for j in range(n_bays + 1):
+                x = a0 + 0.15 + (a1 - a0 - 0.30) * j / n_bays
+                K.axbox(mb, axis, c, s, x-0.028, x+0.028, 0, 0.085, EZB+0.06, EZC-0.06, "frame")
+            K.axbox(mb, axis, c, s, a0, a1, 0, 0.095, z_mid-0.025, z_mid+0.025, "frame")
         K.paint(mb, axis, c, s, a0, a1, EZC, ZS, "stone", layer=2)
         K.paint(mb, axis, c, s, a0, a0 + 0.14, EZB + 0.06, EZC - 0.06, "stone", layer=2)
         K.paint(mb, axis, c, s, a1 - 0.14, a1, EZB + 0.06, EZC - 0.06, "stone", layer=2)
         K.paint(mb, axis, c, s, a0 + 0.14, a1 - 0.14, EZB + 0.06, EZC - 0.06, "clerestory", layer=2)
-        for k in range(1, n_bays):
+        for k in range(1, n_bays if axis == "x" else 1):
             am = (a0 + 0.14) + ((a1 - 0.14) - (a0 + 0.14)) * k / n_bays
             K.paint(mb, axis, c, s, am - 0.028, am + 0.028, EZB + 0.06, EZC - 0.06, "frame", layer=3)
         for zb0, zb1 in ((EZB, EZB + 0.06), (z_mid - 0.025, z_mid + 0.025), (EZC - 0.06, EZC)):
@@ -1197,7 +1205,7 @@ def entrance_extras(mb):
     # Foreground granite planter & evergreens beside plaza ramp entry moved to work/subobjects.json
 
 
-# Closed 20-vertex CCW polygon at ground level (left pilotis wing steps back to Y=PIL_D=1.90)
+# Closed 20-vertex CCW polygon at ground level (left pilotis wing steps back to Y=PIL_D=2.60)
 GROUND_OUTLINE = [
     (SE_X, PIL_D), (FS_X0, PIL_D), (FS_X0, FS_D), (FS_X1, FS_D), (FS_X1, 0.00),
 ] + OUTLINE[5:]
@@ -1291,6 +1299,9 @@ def build(stage):
     if stage < 2:
         mb.box(SE_X, SE_X + 1.20, 0.0, 1.20, 0, GH, "stone_trim", skip=("top", "bottom"))
         mb.box(-6.15, -5.45, 0.15, 0.85, 0, GH, "grey_stone", skip=("top", "bottom"))
+        # Dark reveals separating the central spine from the projecting bays.
+        for x in (FS_X0 - 0.25, FS_X1 + 0.03):
+            K.axbox(mb, "y", 0, -1, x, x+0.22, 0, 0.14, zf(2)+0.55, H-0.05, "stone_trim")
     # Disjoint roof deck at z = H
     for x0, x1, y0, y1 in ROOF_RECTS:
         mb.rect([(x0, y0, H), (x1, y0, H), (x1, y1, H), (x0, y1, H)], "roof")

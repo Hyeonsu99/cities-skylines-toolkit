@@ -3,7 +3,7 @@ lot:
   width: 5
   depth: 6
 dimensions:
-  width_m: 38.4   # OSM way 934368148 (C outline shared by 105-108, 1148 m2; mesh bounds 39.04 x 45.77 m)
+  width_m: 38.4   # OSM way 934368148 (C outline shared by 105-108, 1148 m2; mesh bounds 39.04 x 45.90 m)
   depth_m: 44.6   # OSM way 934368148
   height_m: 159.38 # roof slab 149.3 + glass crown apex 158.7 (+ ridge cap / obst light)
 floors: 50
@@ -26,3 +26,4 @@ estimated:
   - multi-tone zoning: stepped granite podium (4F standard wings, 5F projecting entrance arm WALLS 5..8), 5-9F cool_pale, 10-13F & 36-39F mid_grey belts, Wall 14 tripartite facade
   - helipad deck radius 7.6 m centred on the north wing, deck top +6.0 m
   - portico x 10.6..19.2 on the west-arm north wall (y 14.4), EZT 5.98 m, travertine EXLLU TOWER lintel, 105 numerals on front pink pier & +X dark pier, 3D stainless revolving door, ㄷ자 barrier-free ramp
+  - southwest ledges 0.68 m, claret return extent, entrance lintel setback 0.78 m  # estimated

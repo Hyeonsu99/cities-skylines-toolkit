@@ -44,7 +44,7 @@ def zf(f):
 
 
 X = W / 2                                     # 19.2 m
-LEDGE_P, LEDGE_T = 0.55, 0.28                 # per-floor balcony ledge projection / thickness
+LEDGE_P, LEDGE_T = 0.68, 0.29                 # per-floor balcony ledge projection / thickness
 SILL, HEAD = 0.75, 2.45                       # standard window sill and head heights
 
 
@@ -430,10 +430,10 @@ def paint_pier_num(ctx, w_m=1.40, h_m=1.10, bg="pink"):
     segs = _num_segs(w_m * 0.50, h_m * 0.32, 0.25, 0.40, DONG)
     d = _sdf_segs(px, py, segs)
     ds = _sdf_segs(px - 0.022, py + 0.022, segs)
-    shad = np.clip(1.0 - (ds - 0.036) / 0.018, 0.0, 1.0)
-    fg = np.clip(1.0 - (d - 0.036) / 0.014, 0.0, 1.0)
+    shad = np.clip(1.0 - (ds - 0.026) / 0.018, 0.0, 1.0)
+    fg = np.clip(1.0 - (d - 0.026) / 0.014, 0.0, 1.0)
     ctx.rgb[...] = ctx.rgb * (1.0 - 0.52 * shad[..., None])
-    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([218, 180, 74], np.float32) * fg[..., None]
+    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([195, 157, 92], np.float32) * fg[..., None]
     ctx.height += fg * 2.4
     ctx.gloss[...] = np.where(fg > 0.3, 0.88, ctx.gloss)
 
@@ -490,7 +490,7 @@ def paint_wayfind_sign(ctx, w_m=0.92, h_m=1.45):
     segs = _num_segs(w_m * 0.50, h_m * 0.36, 0.16, 0.28, DONG)
     d = _sdf_segs(px, py, segs)
     fg = np.clip(1.0 - (d - 0.022) / 0.010, 0.0, 1.0)
-    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([218, 180, 74], np.float32) * fg[..., None]
+    ctx.rgb[...] = ctx.rgb * (1.0 - fg[..., None]) + np.array([195, 157, 92], np.float32) * fg[..., None]
     ctx.height += fg * 1.4
     # Subtle horizontal directory rule lines below numeral
     rules = ((py > h_m * 0.16) & (py < h_m * 0.18) | (py > h_m * 0.24) & (py < h_m * 0.26)) & (px > 0.14) & (px < w_m - 0.14)
@@ -503,6 +503,7 @@ TEX = {
     "stone_trim": dict(px=128, painter=stone_trim_painter),
     "pale": dict(tile=(2.4, FH), px=1024, painter=lambda c: granite(c, 2, 3, 0.12, 2.5)),
     "cool_pale": dict(tile=(2.4, FH), px=256, painter=lambda c: granite(c, 2, 3, 0.14, 2.8)),
+    "claret": dict(tile=(2.4, FH), px=256, painter=lambda c: granite(c, 2, 3, 0.16, 3.0)),
     "mid_grey": dict(tile=(2.4, FH), px=256, painter=lambda c: granite(c, 2, 3, 0.18, 3.6)),
     "dark_paint": dict(tile=(2.4, FH), px=256, painter=lambda c: granite(c, 2, 3, 0.24, 5.0)),
     "grey_stone": dict(tile=(2.4, FH), px=512, painter=lambda c: granite(c, 2, 4, 0.18, 4.0)),
@@ -553,6 +554,7 @@ for name, color, metal, gloss, px in (
         ("deck_under", (62, 66, 70), 0.2, 0.35, 64),
         ("pale", (218, 218, 213), 0.0, 0.27, 128),
         ("cool_pale", (207, 211, 215), 0.0, 0.27, 256),
+        ("claret", (109, 61, 71), 0.0, 0.32, 256),
         ("mid_grey", (174, 177, 178), 0.0, 0.26, 256),
         ("dark_paint", (88, 90, 96), 0.0, 0.26, 256),
         ("stain_stone", (99, 102, 111), 0.0, 0.29, 256),
@@ -568,9 +570,9 @@ for name, color, metal, gloss, px in (
         ("roof", (120, 122, 122), 0.0, 0.3, 64),
         ("heli_green", (74, 140, 104), 0.0, 0.25, 64),
         ("heli_white", (215, 217, 211), 0.0, 0.25, 64),
-        ("pier_pink", (190, 170, 160), 0.0, 0.34, 512),
+        ("pier_pink", (204, 190, 174), 0.0, 0.34, 512),
         ("pier_course", (195, 177, 168), 0.0, 0.32, 256),
-        ("pier_num", (190, 170, 160), 0.0, 0.34, 512),
+        ("pier_num", (204, 190, 174), 0.0, 0.34, 512),
         ("pier_side_num", (99, 102, 111), 0.0, 0.36, 256),
         ("ent_lintel", (200, 193, 179), 0.0, 0.28, 512),
         ("wayfind_sign", (54, 58, 64), 0.15, 0.35, 256),
@@ -652,7 +654,7 @@ def _lite_mull(mull):
     if n >= 4:
         return (0.33, 0.67)
     if n >= 2:
-        return (0.38,) if mull != HALF else ()
+        return (0.38,) if mull != HALF else HALF
     return mull
 
 
@@ -674,7 +676,7 @@ def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jam
     for u in active_mull:
         a = a0 + (a1 - a0) * u
         sash_bar(mb, axis, c, s, a - 0.03, a + 0.03, z0, z1, vertical=True)
-    zt = z0 + 0.55 * (z1 - z0)
+    zt = z0 + 0.45 * (z1 - z0)
     sash_bar(mb, axis, c, s, a0, a1, zt, zt + 0.05, vertical=False)
 
 
@@ -694,7 +696,6 @@ PALE_F = 4                                    # standard wings switch from dark 
 PORTICO_PALE_F = 5                            # projecting entrance block (WALLS 5..8) keeps granite through 5F
 CROWN_F0 = 46                                 # top 4 residential floors (46..49) in South center merge into glass crown
 CELL = 5.2                                    # window bay pitch (large units; keeps main < 95k tris)
-LEDGE_P, LEDGE_T = 0.55, 0.28                 # per-floor balcony ledge on the south / west faces (view_w_full.png)
 
 # ------------------------------------------------------------------------------
 # PLAN: OSM way 934368148 in (u = west, v = south) metres, orthogonalised to +-0.3 m.  x = u - 19.2, y = v.
@@ -829,8 +830,10 @@ def ledges(mb):
         spans = ((a0 + 0.1, CROWN_X0 - 0.1), (CROWN_X1 + 0.1, a1 - 0.1)) if (axis == "y" and c == 44.6) else ((a0 + 0.1, a1 - 0.1),)
         for f in range(1, NF):
             z = zf(f)
-            mat = _zone_mat(f)
+            mat = "claret" if axis == "x" and c == 10.6 and f >= PALE_F else _zone_mat(f)
             for s0, s1 in spans:
+                if axis == "y" and s0 > 0 and f >= PALE_F:
+                    mat = "claret"
                 K.axbox(mb, axis, c, s, s0, s1, 0, LEDGE_P, z, z + LEDGE_T, mat,
                         skip=("front",) if axis == "y" else ("left",))   # world face names: drop only the wall side
 
@@ -1248,37 +1251,38 @@ def entrance(stage):
            dict(left="pale", right="pale", bottom="soffit", default="pale"), skip=("back", "top", "front"))
     mb.box(PIER_X0, PORTICO_X1, EY + 1.8, 0.0, EZ0, EZC,
            dict(right="pale", left="pale", bottom="soffit", default="pale"), skip=("back", "top", "front"))
+    beam = EY + 0.78
     # Travertine EXLLU TOWER lintel (3.70..4.72) + recessed transom clerestory (4.72..5.48) + continuous top coping (5.48..5.98)
-    mb.box(x_l, PIER_X0, EY + 0.02, 0.0, EZ0, EZB,
+    mb.box(x_l, PIER_X0, beam, 0.0, EZ0, EZB,
            dict(bottom="soffit", top="stone_trim", default="pale"),
            skip=("back", "left", "right", "front"))
     if stage == 0:
         # Portico ceiling coffer beams + 6 recessed downlight trims under EZ0 (3.70)
         for bx0, bx1 in ((x_l + 0.02, x_l + 0.16), (PIER_X0 - 0.16, PIER_X0 - 0.02)):
-            mb.box(bx0, bx1, EY + 0.08, -0.04, EZ0 - 0.10, EZ0, "stone_trim", skip=("top",))
-        for by0, by1 in ((EY + 0.30, EY + 0.46), (-2.12, -1.96), (-0.66, -0.50)):
+            mb.box(bx0, bx1, beam + 0.08, -0.04, EZ0 - 0.10, EZ0, "stone_trim", skip=("top",))
+        for by0, by1 in ((beam + 0.18, beam + 0.34), (-2.12, -1.96), (-0.66, -0.50)):
             mb.box(x_l + 0.17, PIER_X0 - 0.17, by0, by1, EZ0 - 0.12, EZ0, "stone_trim", skip=("top",))
         for dx in (12.95, 14.42, 15.90):
             for dy in (-2.82, -1.32):
                 mb.box(dx - 0.13, dx + 0.13, dy - 0.13, dy + 0.13, EZ0 - 0.05, EZ0, "dark_paint", skip=("top",))
                 mb.box(dx - 0.08, dx + 0.08, dy - 0.08, dy + 0.08, EZ0 - 0.07, EZ0 - 0.05, "ent_light", skip=("top",))
-    mb.box(x_l, PIER_X0, EY + 0.12, 0.0, EZB, EZC,
+    mb.box(x_l, PIER_X0, beam + 0.10, 0.0, EZB, EZC,
            dict(bottom="soffit", default="stone_trim"), skip=("back", "top", "left", "right"))
     mb.box(PORTICO_X0 - 0.15, PORTICO_X1 + 0.25, EY - 0.20, 0.0, EZC, EZT,
            dict(top="roof", default="stone"), skip=("back",))
     if stage == 2:
-        mb.rect(K.face_pts("y", EY + 0.02, -1, x_l, PIER_X0, EZ0, EZB), "pale")
+        mb.rect(K.face_pts("y", beam, -1, x_l, PIER_X0, EZ0, EZB), "pale")
         mb.box(PIER_X0, PORTICO_X1 + 0.2, EY - 0.15, EY + 0.65, 0, EZC, "pier_pink", skip=("bottom", "top", "back"))
         mb.box(PIER_X0, PORTICO_X1 + 0.2, EY + 0.65, EY + 1.8, 0, EZC, "stone", skip=("bottom", "top", "front"))
     if stage < 2:
         # Carved travertine lintel front face (11.80..17.05 x 3.70..4.72 = 5.25 x 1.02 m)
-        mb.quad(K.face_pts("y", EY + 0.02, -1, x_l, PIER_X0, EZ0, EZB), A.uv_full("ent_lintel"), "ent_lintel")
+        mb.quad(K.face_pts("y", beam, -1, x_l, PIER_X0, EZ0, EZB), A.uv_full("ent_lintel"), "ent_lintel")
         # Front transom clerestory + 4 vertical + 1 horizontal center mullion bars
-        K.paint(mb, "y", EY + 0.12, -1, x_l + 0.15, PIER_X0 - 0.15, EZB + 0.07, EZC - 0.07, "clerestory", layer=2)
+        K.paint(mb, "y", beam + 0.10, -1, x_l + 0.15, PIER_X0 - 0.15, EZB + 0.07, EZC - 0.07, "clerestory", layer=2)
         for mx in (x_l + 1.05, x_l + 2.10, x_l + 3.15, x_l + 4.20):
-            K.paint(mb, "y", EY + 0.12, -1, mx - 0.025, mx + 0.025, EZB + 0.04, EZC - 0.04, "frame", layer=3)
+            K.axbox(mb, "y", beam + 0.10, -1, mx - 0.025, mx + 0.025, 0, 0.08, EZB + 0.04, EZC - 0.04, "frame")
         zm = (EZB + EZC) / 2
-        K.paint(mb, "y", EY + 0.12, -1, x_l, PIER_X0, zm - 0.025, zm + 0.025, "frame", layer=4)
+        K.axbox(mb, "y", beam + 0.10, -1, x_l, PIER_X0, 0, 0.095, zm - 0.025, zm + 0.025, "frame")
         # Side portal clerestories
         for c, s, a0, a1 in ((PORTICO_X0, -1, EY + 1.1, 0.0), (PORTICO_X1, 1, EY + 1.8, 0.0)):
             K.paint(mb, "x", c, s, a0, a1, EZ0, EZB, "stone", layer=2)
@@ -1436,6 +1440,11 @@ def _wall_span(mb, x0, y0, x1, y1, z0, z1, mat):
 
 
 def _zoned_wall(mb, idx, ax, ay, bx, by, zp, stage):
+    # The west-facing edge wraps onto the projecting south corner.
+    if idx == 13:
+        _wall_span(mb, ax, ay, bx, by, 0.0, zp, "stone")
+        _wall_span(mb, ax, ay, bx, by, zp, H, "claret")
+        return
     if stage == 2:
         _wall_span(mb, ax, ay, bx, by, 0.0, zp, "stone")
         _wall_span(mb, ax, ay, bx, by, zp, H, "pale")
@@ -1453,7 +1462,7 @@ def _zoned_wall(mb, idx, ax, ay, bx, by, zp, stage):
     # Wall 14 (south main facade, ax=10.6 -> bx=-19.2 at y=44.6): tripartite wings + flush central crown shaft
     for x0, x1 in ((ax, CROWN_X1), (CROWN_X0, bx)):
         for z0, z1, mat in belts:
-            _wall_span(mb, x0, ay, x1, by, z0, z1, mat)
+            _wall_span(mb, x0, ay, x1, by, z0, z1, "claret" if x0 == ax and z0 >= zp else mat)
     ew = 0.50
     _wall_span(mb, CROWN_X1, ay, CROWN_X0, by, 0.0, zp, "stone")
     zc0 = zf(CROWN_F0)

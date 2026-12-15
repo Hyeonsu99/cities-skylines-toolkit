@@ -3,9 +3,9 @@ lot:
   width: 5
   depth: 4
 dimensions:
-  width_m: 32.0
-  depth_m: 21.0
-  height_m: 160.0
+  width_m: 27.3
+  depth_m: 23.8
+  height_m: 161.82
 floors: 50
 style: modern
 zone: ResidentialHigh
@@ -13,4 +13,8 @@ subservice: ResidentialHigh
 signature: true
 evidence:
   photos:
-    - photos/view_ref.png
+    - photos/user-03-entrance.png
+    - photos/user-11-front.png
+    - photos/user-07-side.png
+estimated:
+  - pilotis depth 2.60 m, slot 1.65 m, bay projection 0.47 m, entrance setback 0.84 m  # estimated
