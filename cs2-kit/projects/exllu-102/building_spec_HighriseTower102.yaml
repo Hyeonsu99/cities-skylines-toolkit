@@ -16,3 +16,4 @@ evidence:
     - photos/reference_102_entrance_screenshot.png
 estimated:
   - pilotis depth 2.60 m, slot 1.65 m, bay projection 0.47 m, entrance setback 0.84 m  # estimated
+  - 103 paired front sashes, lower divider at 29% from outside, sill projection 0.16 m, transom fraction 0.37, LOD1 simplified bars  # estimated

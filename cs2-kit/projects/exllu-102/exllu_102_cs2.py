@@ -517,7 +517,7 @@ def window_frame(mb, axis, c, s, a0, a1, z0, z1, jambs):
 
     def front(loop):
         # One plane even on the jambs: the sill projects farther than the head.
-        return [tuple(v + s * (0.25 - 0.06 * (p[2] - z0) / (z1 - z0)) if k == depth_axis else v
+        return [tuple(v + s * (0.16 - 0.04 * (p[2] - z0) / (z1 - z0)) if k == depth_axis else v
                       for k, v in enumerate(p)) for p in loop]
 
     inner, outer = front(base), front(wall)
@@ -555,6 +555,17 @@ def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jam
     if floor == REF_F:
         louver(mb, stage, axis, c, s, a0, a1, z0 - 0.35, z1)
         return
+    # Mirrored sash pairs flanking the recess in 103 user-03-entrance.
+    front_pair = axis == "y" and c == 0.0 and s < 0 and mull == WIDE
+    if front_pair:
+        mull = (0.12, 0.46, 0.60, 0.64, 0.77) if a0 < 0 else (0.23, 0.36, 0.40, 0.54, 0.88)
+    zt = z0 + 0.37 * (z1 - z0)
+    if stage == 1 and a1 - a0 >= 1.4:
+        # Keep the main divisions at middle distance without modelling the bevels.
+        K.paint(mb, axis, c, s, a0, a1, zt - 0.035, zt + 0.035, "frame", layer=6)
+        for u in (mull if len(mull) <= 2 else (mull[0], mull[-1])):
+            a = a0 + (a1 - a0) * u
+            K.paint(mb, axis, c, s, a - 0.035, a + 0.035, z0, z1, "frame", layer=5)
     if stage != 0:
         return
     # Keep the chosen texture block stable per opening, with a different pattern on each tower.
@@ -566,8 +577,10 @@ def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jam
     for u in mull:
         a = a0 + (a1 - a0) * u
         sash_bar(mb, axis, c, s, a - 0.03, a + 0.03, z0, z1, vertical=True)
-    zt = z0 + 0.44 * (z1 - z0)
-    sash_bar(mb, axis, c, s, a0, a1, zt, zt + 0.05, vertical=False)
+    sash_bar(mb, axis, c, s, a0, a1, zt - 0.03, zt + 0.03, vertical=False)
+    if front_pair:
+        a = a0 + (a1 - a0) * (0.29 if a0 < 0 else 0.71)
+        sash_bar(mb, axis, c, s, a - 0.03, a + 0.03, z0, zt - 0.03, vertical=True)
 
 
 def louver(mb, stage, axis, c, s, a0, a1, z0, z1):

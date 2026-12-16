@@ -550,7 +550,7 @@ WS = K.WindowSet()
 LIT_CELLS = 7
 
 
-LOD1_VENTS = K.MeshBuilder(A)
+LOD1_GRID = K.MeshBuilder(A)
 
 
 def window_frame(mb, axis, c, s, a0, a1, z0, z1, jambs, simple=False):
@@ -563,9 +563,9 @@ def window_frame(mb, axis, c, s, a0, a1, z0, z1, jambs, simple=False):
 
     def front(loop):
         if simple:
-            return [tuple(v + s * 0.13 if k == depth_axis else v for k, v in enumerate(p)) for p in loop]
+            return [tuple(v + s * 0.11 if k == depth_axis else v for k, v in enumerate(p)) for p in loop]
         # One plane even on the jambs: the sill projects farther than the head.
-        return [tuple(v + s * (0.25 - 0.06 * (p[2] - z0) / (z1 - z0)) if k == depth_axis else v
+        return [tuple(v + s * (0.16 - 0.04 * (p[2] - z0) / (z1 - z0)) if k == depth_axis else v
                       for k, v in enumerate(p)) for p in loop]
 
     inner, outer = front(base), front(wall)
@@ -607,6 +607,13 @@ def sash_bar(mb, axis, c, s, a0, a1, z0, z1, *, vertical):
 
 
 def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jambs=(True, True)):
+    zt = z0 + 0.40 * (z1 - z0)
+    if stage == 0 and a1 - a0 >= 1.4:
+        # Keep the main divisions at middle distance without modelling the bevels.
+        K.paint(LOD1_GRID, axis, c, s, a0, a1, zt - 0.035, zt + 0.035, "frame", layer=6)
+        for u in (mull if len(mull) <= 2 else (mull[0], mull[-1])):
+            a = a0 + (a1 - a0) * u
+            K.paint(LOD1_GRID, axis, c, s, a - 0.035, a + 0.035, z0, z1, "frame", layer=5)
     if stage != 0:
         return
     # Keep the chosen texture block stable per opening, with a different pattern on each tower.
@@ -616,7 +623,6 @@ def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jam
     WS.add_face(axis, c, s, a0, a1, z0, z1, floor=floor, unit=cell * 18 % 25)
     simple = 5 <= floor < NF - 2
     window_frame(mb, axis, c, s, a0, a1, z0, z1, jambs, simple=simple)
-    zt = z0 + 0.44 * (z1 - z0)
     if simple:
         for u in mull:
             a = a0 + (a1 - a0) * u
@@ -630,14 +636,14 @@ def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jam
     if mull == QUAD:
         # The upper centre hopper sashes sit just ahead of the room glass and behind the bars.
         inset = 0.03 / (a1 - a0)
-        vents = ((0.36 + inset, 0.47 - inset), (0.53 + inset, 0.64 - inset))
+        vents = ((QUAD[0] + inset, QUAD[1] - inset), (QUAD[2] + inset, QUAD[3] - inset))
         WS.items[-1]["vents"] = ((zt + 0.025 - z0) / (z1 - z0), vents)
         for u0, u1 in vents:
             xa0 = a0 + (a1 - a0) * u0
             xa1 = a0 + (a1 - a0) * u1
             pts = K.face_pts(axis, c + s * (K.WIN_OFF + 0.008), s, xa0, xa1, zt + 0.025, z1)
             mb.rect(pts, "vent_glass")
-            LOD1_VENTS.rect(pts, "vent_glass")
+            LOD1_GRID.rect(pts, "vent_glass")
 
 
 def louver(mb, stage, axis, c, s, a0, a1, z0, z1):
@@ -646,7 +652,7 @@ def louver(mb, stage, axis, c, s, a0, a1, z0, z1):
 
 
 TRIPLE = (0.33, 0.67)
-QUAD = (0.36, 0.47, 0.53, 0.64)            # asymmetric 4-pane wing window (photo 155809); centre pair clears ray-check
+QUAD = (0.34, 0.47, 0.53, 0.66)            # asymmetric 4-pane wing window (photo 155809); centre pair clears ray-check
 PAIR_LN = (0.62,)
 PAIR_RN = (0.38,)
 HALF = (0.42, 0.58)                           # twin-pane leaving centre u=0.50 clear for ray-check
@@ -1529,7 +1535,7 @@ def build(stage):
 
 main = build(0)
 lod1 = build(1)
-lod1.merge(LOD1_VENTS)
+lod1.merge(LOD1_GRID)
 lod2 = build(2)
 
 K.export_asset(ASSET, 1, dict(main=main, lod1=lod1, lod2=lod2, windows=WS),

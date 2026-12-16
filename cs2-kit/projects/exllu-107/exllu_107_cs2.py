@@ -610,8 +610,8 @@ def window_frame(mb, axis, c, s, a0, a1, z0, z1, jambs, full=True):
         return [tuple(v + s * (d_sill - d_slope * (p[2] - z0) / (z1 - z0)) if k == depth_axis else v
                       for k, v in enumerate(p)) for p in loop]
 
-    inner = front(base, 0.25 if full else 0.16, 0.06 if full else 0.0)
-    outer = front(wall, 0.25, 0.06) if full else None
+    inner = front(base, 0.16 if full else 0.12, 0.04 if full else 0.0)
+    outer = front(wall, 0.16, 0.04) if full else None
     sides = jambs if base[0][1 - depth_axis] < base[1][1 - depth_axis] else jambs[::-1]
     for i, enabled in enumerate((True, sides[1], True, sides[0])):
         j = (i + 1) % 4
@@ -662,6 +662,17 @@ def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jam
     if floor == REF_F:
         louver(mb, stage, axis, c, s, a0, a1, z0 - 0.35, z1)
         return
+    # North bay next to the louver in 105 view_n_base. The large upper light is unbroken.
+    north = axis == "y" and c == 15.4 and mull == QUAD
+    if north:
+        mull = (0.13, 0.34, 0.38, 0.84)
+    zt = z0 + 0.36 * (z1 - z0)
+    if stage == 0 and a1 - a0 >= 1.4:
+        # Keep the main divisions at middle distance without modelling the bevels.
+        K.paint(LOD1_GRID, axis, c, s, a0, a1, zt - 0.035, zt + 0.035, "frame", layer=6)
+        for u in (mull if len(mull) <= 2 else (mull[0], mull[-1])):
+            a = a0 + (a1 - a0) * u
+            K.paint(LOD1_GRID, axis, c, s, a - 0.035, a + 0.035, z0, z1, "frame", layer=5)
     if stage != 0:
         return
     # Keep the chosen texture block stable per opening, with a different pattern on each tower.
@@ -672,12 +683,14 @@ def window(mb, stage, axis, c, s, a0, a1, z0, z1, floor, unit, mull=(0.38,), jam
     # Full 3D window frame depth on 1F-5F (f <= 4) and top crown floors (f >= NF - 2); streamlined 3D frame on mid-rise
     full_detail = (floor <= 4) or (floor >= NF - 2)
     window_frame(mb, axis, c, s, a0, a1, z0, z1, jambs, full=full_detail)
-    active_mull = mull if full_detail else _lite_mull(mull)
+    active_mull = mull if full_detail or north else _lite_mull(mull)
     for u in active_mull:
         a = a0 + (a1 - a0) * u
         sash_bar(mb, axis, c, s, a - 0.03, a + 0.03, z0, z1, vertical=True)
-    zt = z0 + 0.45 * (z1 - z0)
-    sash_bar(mb, axis, c, s, a0, a1, zt, zt + 0.05, vertical=False)
+    sash_bar(mb, axis, c, s, a0, a1, zt - 0.03, zt + 0.03, vertical=False)
+    if north:
+        a = a0 + (a1 - a0) * (0.61)
+        sash_bar(mb, axis, c, s, a - 0.03, a + 0.03, z0, zt - 0.03, vertical=True)
 
 
 def louver(mb, stage, axis, c, s, a0, a1, z0, z1):
@@ -1542,8 +1555,10 @@ def build(stage):
     return mb
 
 
+LOD1_GRID = K.MeshBuilder(A)
 main = build(0)
 lod1 = build(1)
+lod1.merge(LOD1_GRID)
 lod2 = build(2)
 
 K.export_asset(ASSET, 1, dict(main=main, lod1=lod1, lod2=lod2, windows=WS),
