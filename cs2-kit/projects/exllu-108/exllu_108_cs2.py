@@ -547,8 +547,8 @@ TEX = {
 
 A = K.Atlas(size=4096, pad=16)
 for name, color, metal, gloss, px in (
-        ("stone", (99, 102, 111), 0.0, 0.29, 128),        # 105 entrance: blue-grey granite podium
-        ("stone_trim", (81, 85, 94), 0.0, 0.31, 128),
+        ("stone", (112, 121, 144), 0.0, 0.29, 128),        # 105 entrance: blue-grey granite podium
+        ("stone_trim", (92, 101, 122), 0.0, 0.31, 128),
         ("crown_glass", (96, 139, 130), 0.30, 0.85, 128),
         ("crown_sign", (96, 139, 130), 0.30, 0.85, 512),
         ("deck_under", (62, 66, 70), 0.2, 0.35, 64),
@@ -557,7 +557,7 @@ for name, color, metal, gloss, px in (
         ("claret", (109, 61, 71), 0.0, 0.32, 256),
         ("mid_grey", (174, 177, 178), 0.0, 0.26, 256),
         ("dark_paint", (88, 90, 96), 0.0, 0.26, 256),
-        ("stain_stone", (99, 102, 111), 0.0, 0.29, 256),
+        ("stain_stone", (112, 121, 144), 0.0, 0.29, 256),
         ("stain_pale", (218, 218, 213), 0.0, 0.27, 256),
         ("stain_cool", (207, 211, 215), 0.0, 0.27, 256),
         ("stain_mid", (174, 177, 178), 0.0, 0.26, 256),
@@ -567,13 +567,13 @@ for name, color, metal, gloss, px in (
         ("rev_glass", (38, 58, 62), 0.15, 0.92, 128),
         ("frame", (216, 218, 216), 0.3, 0.5, 64),
         ("louver", (217, 218, 216), 0.2, 0.4, 64),
-        ("roof", (120, 122, 122), 0.0, 0.3, 64),
-        ("heli_green", (74, 140, 104), 0.0, 0.25, 64),
-        ("heli_white", (215, 217, 211), 0.0, 0.25, 64),
+        ("roof", (153, 158, 152), 0.0, 0.3, 64),
+        ("heli_green", (94, 159, 118), 0.0, 0.25, 64),
+        ("heli_white", (241, 242, 232), 0.0, 0.25, 64),
         ("pier_pink", (207, 172, 161), 0.0, 0.34, 512),
         ("pier_course", (195, 177, 168), 0.0, 0.32, 256),
         ("pier_num", (207, 172, 161), 0.0, 0.34, 512),
-        ("pier_side_num", (99, 102, 111), 0.0, 0.36, 256),
+        ("pier_side_num", (112, 121, 144), 0.0, 0.36, 256),
         ("ent_lintel", (200, 193, 179), 0.0, 0.28, 512),
         ("wayfind_sign", (54, 58, 64), 0.15, 0.35, 256),
         ("canopy", (160, 163, 162), 0.2, 0.45, 128),
@@ -989,6 +989,12 @@ def crown(mb, stage):
     mb.quad(K.face_pts("y", CY1, 1, CX0 + ew, CX1 - ew, H, CZE - 0.22), A.uv_full("crown_sign"), "crown_sign")
     mb.box(CX0 + ew, CX1 - ew, ym - 0.2, ym + 0.2, CZA - 0.12, CZA + 0.18, "crown_white")
     if stage == 0:
+        # Raised glazing bars running from each eave to the ridge.
+        for x in np.linspace(CX0 + ew, CX1 - ew, 9)[1:-1]:
+            for edge in (CY0 - 0.1, CY1 + 0.1):
+                end_y = ym + 0.025 * (edge - ym)
+                end_z = CZA + 0.025 * (CZE - CZA)
+                prism(mb, (x, edge, CZE + 0.035), (x, end_y, end_z + 0.035), 0.085, "stainless")
         for x in (CX0 + ew / 2, CX1 - ew / 2):
             mb.box(x - 0.12, x + 0.12, ym - 0.12, ym + 0.12, CZA + 0.35, CZA + 0.68, "obst_light", skip=("bottom",))
 
@@ -1014,11 +1020,13 @@ def helipad(mb, stage):
     ring(mb, HX, HY, HCORE + 0.16, zc1, HCORE, zc1, "crown_white", n)
     ring(mb, HX, HY, HCORE + 0.16, zc0, HCORE, zc0, "crown_white", n, flip=True)
     zt = HZT + 0.03
-    for x0, x1, y0, y1 in ((-4.3, -4.15, -4.3, 4.3), (4.15, 4.3, -4.3, 4.3), (-4.15, 4.15, -4.3, -4.15),
-                           (-4.15, 4.15, 4.15, 4.3), (-1.2, -0.95, -1.6, 1.6), (0.95, 1.2, -1.6, 1.6),
-                           (-0.95, 0.95, -0.12, 0.12)):
+    # The circle is inside the square on the aerial, with the H turned across the long wing.
+    for x0, x1, y0, y1 in ((-4.55, -4.20, -4.55, 4.55), (4.20, 4.55, -4.55, 4.55),
+                           (-4.20, 4.20, -4.55, -4.20), (-4.20, 4.20, 4.20, 4.55),
+                           (-2.12, 2.12, -1.60, -1.20), (-2.12, 2.12, 1.20, 1.60),
+                           (-0.20, 0.20, -1.20, 1.20)):
         mb.box(HX + x0, HX + x1, HY + y0, HY + y1, zt - 0.02, zt, "heli_white", skip=("bottom",))
-    ring(mb, HX, HY, RG - 0.2, zt, RG - 0.45, zt, "heli_white", n)        # touchdown circle
+    ring(mb, HX, HY, 3.65, zt, 3.29, zt, "heli_white", n)        # touchdown circle
     # Safety net: fixed winding (r0 > r1 faces +Z up, r0 < r1 faces -Z down -> zero back-face holes)
     ring(mb, HX, HY, RDK + HNET, HZT - 0.12, RDK, HZT - 0.12, "heli_net", n)              # net top (+Z)
     ring(mb, HX, HY, RDK, HZT - 0.18, RDK + HNET, HZT - 0.18, "heli_net", n)              # net bottom (-Z)

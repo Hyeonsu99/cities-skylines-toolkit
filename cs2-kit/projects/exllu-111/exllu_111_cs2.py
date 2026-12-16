@@ -459,8 +459,8 @@ TEX = {  # tile = one 2.4 m x one storey, so joints line up with floors
 
 A = K.Atlas(size=4096, pad=16)
 for name, color, metal, gloss, px in (
-        ("stone", (101, 101, 111), 0.0, 0.29, 128),     # cool charcoal granite (user-02/03)
-        ("stone_trim", (91, 92, 101), 0.0, 0.31, 64),     # granite trim / podium ledges
+        ("stone", (113, 111, 127), 0.0, 0.29, 128),     # cool charcoal granite (user-02/03)
+        ("stone_trim", (100, 99, 114), 0.0, 0.31, 64),     # granite trim / podium ledges
         ("pale", (233, 232, 226), 0.0, 0.28, 128),       # sunlit warm cream limestone (fixes gate COLOR_OFF)
         ("crown_white", (216, 217, 214), 0.15, 0.42, 64), # helipad rim / core / bridge frame
         ("core_glow", (216, 213, 206), 0.1, 0.4, 32),    # illuminated helipad central core
@@ -472,21 +472,21 @@ for name, color, metal, gloss, px in (
         ("frame", (216, 218, 216), 0.3, 0.5, 64),        # white window frames
         ("louver", (217, 218, 216), 0.2, 0.4, 64),       # AC louver panels
         ("louver_back", (68, 70, 74), 0.0, 0.3, 64),
-        ("roof", (132, 134, 134), 0.0, 0.3, 64),
-        ("deck", (156, 158, 156), 0.0, 0.3, 64),
-        ("heli_green", (74, 142, 104), 0.0, 0.25, 64),
-        ("heli_white", (215, 217, 211), 0.0, 0.25, 64),
+        ("roof", (172, 176, 170), 0.0, 0.3, 64),
+        ("deck", (203, 209, 202), 0.0, 0.3, 64),
+        ("heli_green", (93, 164, 121), 0.0, 0.25, 64),
+        ("heli_white", (241, 242, 232), 0.0, 0.25, 64),
         ("pier_pink", (197, 163, 149), 0.0, 0.34, 128),
         ("pier_course", (183, 160, 157), 0.0, 0.32, 256),
         ("pier_num", (197, 163, 149), 0.0, 0.34, 512),
-        ("pier_side_num", (101, 101, 111), 0.0, 0.36, 256),
+        ("pier_side_num", (113, 111, 127), 0.0, 0.36, 256),
         ("ent_lintel", (208, 201, 193), 0.0, 0.28, 512),
         ("canopy", (166, 168, 166), 0.2, 0.45, 128),
         ("glass", (150, 185, 180), 0.0, 0.35, 64),
         ("grey_stone", (158, 156, 152), 0.0, 0.3, 128),
         ("pale_trim", (222, 222, 218), 0.0, 0.28, 64),
         ("grey_trim", (156, 154, 148), 0.0, 0.3, 64),
-        ("heli_net", (156, 160, 164), 0.6, 0.45, 64),    # open alpha-cut perimeter mesh
+        ("heli_net", (79, 100, 115), 0.6, 0.45, 64),    # open alpha-cut perimeter mesh
         ("grating", (142, 146, 148), 0.6, 0.35, 64),     # access platform / stair treads
         ("heli_light", (90, 230, 120), 0.0, 0.6, 32),
         ("clerestory", (44, 58, 66), 0.5, 0.9, 128),
@@ -781,14 +781,16 @@ def crown(mb, stage):
         heli_underside(mb, stage)
         zt = HZT + 0.03
         s = pad_s / 6.6
-        for x0, x1, y0, y1 in ((-6.1, -5.95, -6.1, 6.1), (5.95, 6.1, -6.1, 6.1), (-5.95, 5.95, -6.1, -5.95),
-                               (-5.95, 5.95, 5.95, 6.1), (-1.7, -1.4, -2.3, 2.3), (1.4, 1.7, -2.3, 2.3),
-                               (-1.4, 1.4, -0.15, 0.15)):
+        # Square white border and central H from the 103 overhead view.
+        for x0, x1, y0, y1 in ((-6.42, -6.04, -6.42, 6.42), (6.04, 6.42, -6.42, 6.42),
+                               (-6.04, 6.04, -6.42, -6.04), (-6.04, 6.04, 6.04, 6.42),
+                               (-1.68, -1.26, -2.28, 2.28), (1.26, 1.68, -2.28, 2.28),
+                               (-1.26, 1.26, -0.21, 0.21)):
             mb.box(HX + x0 * s, HX + x1 * s, HY + y0 * s, HY + y1 * s, zt, zt + 0.03, "heli_white", skip=("bottom",))
         for i in range(32):
             a, b = 2 * math.pi * i / 32, 2 * math.pi * (i + 1) / 32
             mb.quad([(HX + r * math.cos(t), HY + r * math.sin(t), zt + 0.04)
-                     for r, t in ((3.9, a), (3.9, b), (3.76, b), (3.76, a))], A.uv("heli_white"), "heli_white")
+                     for r, t in ((3.78, a), (3.78, b), (3.43, b), (3.43, a))], A.uv("heli_white"), "heli_white")
         heli_net(mb, stage)
         heli_lights(mb, stage)
         heli_access(mb, stage)
@@ -897,6 +899,14 @@ def heli_net(mb, stage):
                 px, py = ax + (bx - ax) * t, ay + (by - ay) * t
                 mb.box(px - 0.025, px + 0.025, py - 0.025, py + 0.025, z0, HZT + 0.74, "railing", skip=("bottom",))
     if stage == 0:
+        # The perimeter mesh is split into narrow framed panels.
+        for x in np.linspace(xw0, xw1, 9)[1:-1]:
+            for ya, yb in ((ny0, yw0), (yw1, ny1)):
+                prism(mb, (x, ya, z0 + 0.04), (x, yb, z0 + 0.04), 0.07, "crown_white")
+        for y in np.linspace(yw0, yw1, 9):
+            prism(mb, (xw1, y, z0 + 0.04), (nx1, y, z0 + 0.04), 0.07, "crown_white")
+            if y < BR_Y0 or y > BR_Y1:
+                prism(mb, (PX0, y, z0 + 0.04), (xw0, y, z0 + 0.04), 0.07, "crown_white")
         for y in np.linspace(yw0 + 0.6, yw1 - 0.6, 6):
             prism(mb, (xw1, y, HZU), (nx1, y, z0), 0.055, "crown_white")
             if y < BR_Y0 or y > BR_Y1:

@@ -487,6 +487,7 @@ TEX = {
     "stone_trim": dict(px=64, painter=lambda c: trim_stone(c, seed=51)),
     "maroon": dict(tile=(2.4, FH), px=512, painter=lambda c: granite(c, 2, 3, 0.18, 3.0, drip_top=0.11, splash_bot=0.05)),
     "pale": dict(tile=(2.4, FH), px=1024, painter=lambda c: granite(c, 2, 3, 0.12, 2.5, drip_top=0.09, splash_bot=0.04)),
+    "entry_granite": dict(tile=(2.4, FH), px=512, painter=lambda c: granite(c, 2, 3, 0.18, 4.0, drip_top=0.11, splash_bot=0.05)),
     "grey_stone": dict(tile=(2.4, FH), px=1024, painter=lambda c: granite(c, 2, 3, 0.18, 4.0, drip_top=0.11, splash_bot=0.05)),
     "travertine": dict(tile=(5.85, 1.55), px=512, painter=lambda c: granite(c, 3, 1, 0.12, 2.5, 0.10)),
     "ent_lintel": dict(tile=(5.85, 0.84), px=512, painter=paint_ent_lintel),
@@ -525,11 +526,12 @@ for name, color, metal, gloss, px in (
         ("railing", (200, 203, 205), 0.6, 0.5, 64),
         ("frame", (218, 222, 225), 0.3, 0.5, 64),
         ("louver", (217, 218, 216), 0.2, 0.4, 64),
-        ("roof", (120, 122, 122), 0.0, 0.3, 64),
+        ("roof", (163, 166, 159), 0.0, 0.3, 64),
         ("pier_pink", (205, 172, 159), 0.0, 0.34, 128),
         ("pier_course", (185, 159, 154), 0.0, 0.32, 256),
         ("pier_num", (205, 172, 159), 0.0, 0.34, 512),
         ("canopy", (160, 163, 162), 0.2, 0.45, 128),
+        ("entry_granite", (211, 212, 212), 0.0, 0.3, 512),
         ("grey_stone", (168, 168, 164), 0.0, 0.3, 128),
         ("clerestory", (44, 58, 66), 0.5, 0.9, 128),
         ("entry_glass", (38, 43, 49), 0.25, 0.86, 64),
@@ -1093,6 +1095,11 @@ def roof(mb, stage):
     for y0, y1 in ((8.8, 13.9), (15.3, 19.0)):
         mb.box(-0.55, 0.55, y0, y1, H, H + 3.5, dict(top="roof", default="grey_stone"),
                skip=("bottom", "front", "back"))
+        # Offset raised cover on the eastern half of the long rooftop core.
+        mb.box(0.62, 2.67, y0 + 0.05, y1 - 0.05, H, H + 3.76,
+               dict(top="grey_stone", default="pale"), skip=("bottom",))
+        mb.box(-2.65, -0.62, y0 + 0.05, y1 - 0.05, H, H + 3.22,
+               dict(top="stone_trim", default="grey_stone"), skip=("bottom",))
     # Front wing stairwell overruns
     for x0, x1 in ((-12.6, -8.4), (8.4, 12.6)):
         if stage == 1:
@@ -1168,26 +1175,8 @@ def roof(mb, stage):
         for xc in (-3.6, 3.6):
             mb.box(xc - 0.06, xc + 0.06, 21.82, 22.12, H + 4.54, H + 4.82, "stainless", skip=("bottom",))
             mb.box(xc - 0.14, xc + 0.14, 21.76, 22.18, H + 4.82, H + 5.10, "obst_light")
-        # P1 roof MEP reinvestment: wing chiller/cooling tower skids, insulated pipe racks, inspection ladders & guardrails
+        # The aerial shows open front wings and a darker service strip along the core.
         for sign_x in (-1, 1):
-            cx0, cx1 = (6.4, 10.4) if sign_x > 0 else (-10.4, -6.4)
-            cy0, cy1 = 7.9, 10.3
-            mb.box(cx0, cx1, cy0, cy1, H, H + 0.16, "grey_stone", skip=("bottom",))
-            mb.box(cx0 + 0.10, cx1 - 0.10, cy0 + 0.10, cy1 - 0.10, H + 0.16, H + 1.46,
-                   dict(top="stainless", default="louver"), skip=("bottom",))
-            for px in (cx0 + 0.16, cx1 - 0.16):
-                for py in (cy0 + 0.16, cy1 - 0.16):
-                    mb.box(px - 0.09, px + 0.09, py - 0.09, py + 0.09, H + 0.16, H + 1.46, "crown_white", skip=("bottom", "top"))
-            mb.box(cx0 - 0.04, cx1 + 0.04, cy0 - 0.04, cy1 + 0.04, H + 1.46, H + 1.58, "crown_white")
-            for fx in ((cx0 + cx1) * 0.5 - 0.85, (cx0 + cx1) * 0.5 + 0.85):
-                _cyl_z(mb, fx, (cy0 + cy1) * 0.5, 0.45, H + 1.58, H + 1.92, 8, "stainless", cap_top=False)
-                _cyl_z(mb, fx, (cy0 + cy1) * 0.5, 0.45, H + 1.92, H + 1.95, 8, "fan_grille", cap_top=True)
-            # Overhead stainless pipe rack from chiller skid to central penthouse spine
-            px_in, px_out = (4.5, 6.4) if sign_x > 0 else (-6.4, -4.5)
-            xm = (px_in + px_out) * 0.5
-            mb.box(xm - 0.14, xm + 0.14, 8.75, 9.45, H, H + 0.72, "grey_stone", skip=("bottom",))
-            for py, pz in ((8.92, H + 0.80), (9.28, H + 0.80), (9.10, H + 1.08)):
-                prism(mb, (px_in, py, pz), (px_out, py, pz), 0.13, "stainless")
             # Inspection ladders onto front stair overrun & penthouse spine
             lx = sign_x * 10.5
             for rx in (lx - 0.22, lx + 0.22):
@@ -1523,7 +1512,7 @@ def build(stage):
     z_split = zf(PALE_F)
     for e in EDGES:
         (x0, y0), (x1, y1), tone = e["p0"], e["p1"], e["tone"]
-        base = "grey_stone" if e["axis"] == "y" and y0 <= OUTER_Y0 and e["s"] == -1 else "stone"
+        base = "entry_granite" if e["axis"] == "y" and y0 <= OUTER_Y0 and e["s"] == -1 else "stone"
         # North-east passage through the entire projecting bay.
         left, right, clear = -14.14, -11.86, 3.30
         if e["tag"] == "front_l_outer" or (e["tag"] == "louver_step" and y0 == 7 and x0 < 0):
