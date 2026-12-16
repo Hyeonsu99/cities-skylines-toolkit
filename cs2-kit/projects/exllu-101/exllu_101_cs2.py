@@ -1073,7 +1073,7 @@ def roof(mb, stage):
         # Simplified single-block penthouse silhouette for LOD2 (keeps <= 500 tris)
         mb.box(-4.5, 4.5, 7.2, 20.4, H, H + 4.3, dict(top="roof", default="pale"), skip=("bottom",))
         return
-    # Twin spine & double-court central penthouse matching aerial roof photos
+    # Twin side spines with continuous central roof
     if stage == 1:
         mb.box(-4.5, -2.7, 7.2, 22.3, H, H + 4.3, dict(top="roof", default="pale"), skip=("bottom",))
         mb.box(2.7, 4.5, 7.2, 22.3, H, H + 4.3, dict(top="roof", default="pale"), skip=("bottom",))
@@ -1081,25 +1081,13 @@ def roof(mb, stage):
         for sx0, sx1 in ((-4.5, -2.7), (2.7, 4.5)):
             mb.box(sx0, sx1, 7.2, 22.3, H, H + 4.10, "pale", skip=("bottom", "top"))
             _parapet_curb(mb, sx0, sx1, 7.2, 22.3, H + 4.10, 0.36, t=0.22, wall_mat="pale")
-    for y0, y1, h_top, mat in ((7.2, 8.8, 3.9, "crown_white"),
-                               (13.9, 15.3, 3.9, "crown_white"),
-                               (19.0, 20.4, 4.1, "pale")):
-        if stage == 1:
-            mb.box(-2.7, 2.7, y0, y1, H, H + h_top, dict(top="roof", default=mat), skip=("bottom", "left", "right"))
-        else:
-            mb.box(-2.7, 2.7, y0, y1, H, H + h_top - 0.24, mat, skip=("bottom", "top", "left", "right"))
-            K.floor_quad(mb, -2.7, 2.7, y0 + 0.22, y1 - 0.22, H + h_top - 0.24, "roof")
-            for cy0, cy1 in ((y0, y0 + 0.22), (y1 - 0.22, y1)):
-                mb.box(-2.7, 2.7, cy0, cy1, H + h_top - 0.24, H + h_top + 0.06, "crown_white",
-                       skip=("bottom", "left", "right"))
-    for y0, y1 in ((8.8, 13.9), (15.3, 19.0)):
-        mb.box(-0.55, 0.55, y0, y1, H, H + 3.5, dict(top="roof", default="grey_stone"),
-               skip=("bottom", "front", "back"))
-        # Offset raised cover on the eastern half of the long rooftop core.
-        mb.box(0.62, 2.67, y0 + 0.05, y1 - 0.05, H, H + 3.76,
-               dict(top="grey_stone", default="pale"), skip=("bottom",))
-        mb.box(-2.65, -0.62, y0 + 0.05, y1 - 0.05, H, H + 3.22,
-               dict(top="stone_trim", default="grey_stone"), skip=("bottom",))
+    # Continuous central roof between the existing side upstands.
+    rear = 22.3 if DONG == "101" else 20.4
+    mb.box(-2.7, 2.7, 7.2, rear, H, H + 4.08, "pale", skip=("bottom", "top", "left", "right"))
+    K.floor_quad(mb, -2.7, 2.7, 7.2, rear, H + 4.08, "roof")
+    if stage == 0:
+        for y in (7.2, rear - 0.19):
+            mb.box(-2.7, 2.7, y, y + 0.19, H + 4.08, H + 4.43, "crown_white", skip=("bottom", "left", "right"))
     # Front wing stairwell overruns
     for x0, x1 in ((-12.6, -8.4), (8.4, 12.6)):
         if stage == 1:
@@ -1152,7 +1140,7 @@ def roof(mb, stage):
             hy = 4.55 if hx < 0 else 3.15
             mb.box(hx - 0.55, hx + 0.55, hy - 0.45, hy + 0.45, H + 2.05, H + 2.26, "grey_stone", skip=("bottom",))
             mb.box(hx - 0.48, hx + 0.48, hy - 0.38, hy + 0.38, H + 2.26, H + 2.34, "clerestory", skip=("bottom",))
-        # Twin penthouse spine ventilators, HVAC condensers & court guardrails
+        # Twin penthouse spine ventilators, HVAC condensers
         for sx in (-3.6, 3.6):
             for vy in (9.6, 17.8):
                 _roof_vent(mb, sx, vy, H + 4.10)
@@ -1162,12 +1150,6 @@ def roof(mb, stage):
             # Slim lightning / telecom masts at front of penthouse spines (top ~113.4 m)
             _cyl_z(mb, sx, 7.65, 0.055, H + 4.54, H + 5.40, 8, "stainless", cap_top=True)
             mb.box(sx - 0.22, sx + 0.22, 7.62, 7.68, H + 5.18, H + 5.23, "stainless")
-        for y0, y1 in ((8.85, 13.85), (15.35, 18.95)):
-            for gx in (-0.49, 0.49):
-                for py in (y0 + 0.15, (y0 + y1) / 2, y1 - 0.15):
-                    prism(mb, (gx, py, H + 3.50), (gx, py, H + 4.42), 0.045, "stainless")
-                for dz in (0.45, 0.88):
-                    prism(mb, (gx, y0 + 0.15, H + 3.50 + dz), (gx, y1 - 0.15, H + 3.50 + dz), 0.032, "stainless")
         # Pedestal-mounted corner & penthouse aviation obstruction lights
         for xc, yc in ((-X + 0.22, OUTER_Y0 + 0.22), (X - 0.22, OUTER_Y0 + 0.22), (-10.0, D - 0.22), (10.0, D - 0.22)):
             mb.box(xc - 0.05, xc + 0.05, yc - 0.05, yc + 0.05, PHC, PHC + 0.24, "stainless", skip=("bottom",))
@@ -1190,7 +1172,7 @@ def roof(mb, stage):
                 prism(mb, (sx_lad, 13.58, float(rz)), (sx_lad, 14.02, float(rz)), 0.025, "stainless")
             # Twin penthouse spine rooftop safety guardrails
             z_sp = H + 4.54
-            for gx in (sign_x * 2.86, sign_x * 4.34):
+            for gx in (sign_x * 4.34,):
                 for py in (7.45, 11.1, 14.75, 18.4, 22.05):
                     prism(mb, (gx, py, z_sp), (gx, py, z_sp + 0.92), 0.04, "stainless")
                 for dz in (0.45, 0.88):
