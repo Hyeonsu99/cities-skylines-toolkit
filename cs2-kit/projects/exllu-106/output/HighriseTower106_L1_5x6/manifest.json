@@ -1,0 +1,719 @@
+{
+ "asset": "HighriseTower106_L1_5x6",
+ "lot": [
+  5,
+  6
+ ],
+ "size": [
+  39.04,
+  45.9,
+  159.38
+ ],
+ "pivot_shift": [
+  -0.0,
+  -22.330000000000002
+ ],
+ "tris": {
+  "main": 72522,
+  "win": 2908,
+  "gls": 0,
+  "lod1": 17880,
+  "lod1_win": 2908,
+  "lod1_gls": 0,
+  "lod2": 392,
+  "lod2_win": 2908
+ },
+ "windows": 1454,
+ "tex": 4096,
+ "lod1_tex": 4096,
+ "lod2_tex": 1024,
+ "warnings": [],
+ "notes": {},
+ "dropped_windows": 0,
+ "atlas": {
+  "size": 4096,
+  "pad": 16,
+  "cells": {
+   "stone": {
+    "rect": [
+     2096,
+     16,
+     1024,
+     1024
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 1024
+   },
+   "stone_trim": {
+    "rect": [
+     2320,
+     3696,
+     128,
+     128
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 128
+   },
+   "crown_glass": {
+    "rect": [
+     2128,
+     2096,
+     512,
+     512
+    ],
+    "tile": [
+     3.0,
+     4.0
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "crown_sign": {
+    "rect": [
+     2672,
+     2096,
+     512,
+     512
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 512
+   },
+   "deck_under": {
+    "rect": [
+     3120,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "pale": {
+    "rect": [
+     16,
+     2096,
+     1024,
+     1024
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 1024
+   },
+   "cool_pale": {
+    "rect": [
+     2192,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "claret": {
+    "rect": [
+     2480,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "mid_grey": {
+    "rect": [
+     2768,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "dark_paint": {
+    "rect": [
+     3056,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "stain_stone": {
+    "rect": [
+     3344,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     4.8,
+     0.26
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "stain_pale": {
+    "rect": [
+     3632,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     4.8,
+     0.26
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "stain_cool": {
+    "rect": [
+     16,
+     3696,
+     256,
+     256
+    ],
+    "tile": [
+     4.8,
+     0.26
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "stain_mid": {
+    "rect": [
+     304,
+     3696,
+     256,
+     256
+    ],
+    "tile": [
+     4.8,
+     0.26
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "crown_white": {
+    "rect": [
+     2480,
+     3696,
+     128,
+     128
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 128
+   },
+   "railing": {
+    "rect": [
+     3216,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "stainless": {
+    "rect": [
+     2640,
+     3696,
+     128,
+     128
+    ],
+    "tile": [
+     1.0,
+     1.0
+    ],
+    "variants": 1,
+    "px": 128
+   },
+   "rev_glass": {
+    "rect": [
+     2800,
+     3696,
+     128,
+     128
+    ],
+    "tile": [
+     1.0,
+     1.0
+    ],
+    "variants": 1,
+    "px": 128
+   },
+   "frame": {
+    "rect": [
+     3312,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "louver": {
+    "rect": [
+     592,
+     3696,
+     256,
+     256
+    ],
+    "tile": [
+     0.6,
+     2.05
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "roof": {
+    "rect": [
+     3216,
+     2096,
+     512,
+     512
+    ],
+    "tile": [
+     4.0,
+     4.0
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "heli_green": {
+    "rect": [
+     3408,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "heli_white": {
+    "rect": [
+     3504,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "pier_pink": {
+    "rect": [
+     16,
+     3152,
+     512,
+     512
+    ],
+    "tile": [
+     1.4,
+     1.2
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "pier_course": {
+    "rect": [
+     880,
+     3696,
+     256,
+     256
+    ],
+    "tile": [
+     0.65,
+     1.2
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "pier_num": {
+    "rect": [
+     560,
+     3152,
+     512,
+     512
+    ],
+    "tile": [
+     1.4,
+     1.1
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "pier_side_num": {
+    "rect": [
+     1168,
+     3696,
+     256,
+     256
+    ],
+    "tile": [
+     1.15,
+     1.1
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "ent_lintel": {
+    "rect": [
+     1104,
+     3152,
+     512,
+     512
+    ],
+    "tile": [
+     5.25,
+     1.02
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "wayfind_sign": {
+    "rect": [
+     1456,
+     3696,
+     256,
+     256
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 256
+   },
+   "canopy": {
+    "rect": [
+     1744,
+     3696,
+     256,
+     256
+    ],
+    "tile": [
+     1.2,
+     1.2
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "grey_stone": {
+    "rect": [
+     1648,
+     3152,
+     512,
+     512
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "heli_net": {
+    "rect": [
+     3600,
+     3696,
+     64,
+     64
+    ],
+    "tile": [
+     0.6,
+     0.6
+    ],
+    "variants": 1,
+    "px": 64
+   },
+   "grating": {
+    "rect": [
+     3696,
+     3696,
+     64,
+     64
+    ],
+    "tile": [
+     0.6,
+     0.6
+    ],
+    "variants": 1,
+    "px": 64
+   },
+   "heli_light": {
+    "rect": [
+     3984,
+     3696,
+     32,
+     32
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 32
+   },
+   "clerestory": {
+    "rect": [
+     2960,
+     3696,
+     128,
+     128
+    ],
+    "tile": [
+     0.85,
+     0.64
+    ],
+    "variants": 1,
+    "px": 128
+   },
+   "vestibule": {
+    "rect": [
+     1072,
+     2096,
+     1024,
+     1024
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 1024
+   },
+   "soffit": {
+    "rect": [
+     2032,
+     3696,
+     256,
+     256
+    ],
+    "tile": [
+     1.2,
+     1.2
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "ent_light": {
+    "rect": [
+     4048,
+     3696,
+     32,
+     32
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 32
+   },
+   "under_light": {
+    "rect": [
+     16,
+     3984,
+     32,
+     32
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 32
+   },
+   "heli_light_y": {
+    "rect": [
+     80,
+     3984,
+     32,
+     32
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 32
+   },
+   "obst_light": {
+    "rect": [
+     144,
+     3984,
+     32,
+     32
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 32
+   },
+   "windsock": {
+    "rect": [
+     208,
+     3984,
+     32,
+     32
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 32
+   },
+   "soil": {
+    "rect": [
+     3792,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "foliage": {
+    "rect": [
+     3888,
+     3696,
+     64,
+     64
+    ],
+    "tile": [
+     1.2,
+     1.2
+    ],
+    "variants": 1,
+    "px": 64
+   },
+   "window": {
+    "rect": [
+     16,
+     16,
+     2048,
+     2048
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 2048
+   }
+  }
+ },
+ "tags": {
+  "main": [
+   "canopy",
+   "claret",
+   "clerestory",
+   "cool_pale",
+   "crown_glass",
+   "crown_sign",
+   "crown_white",
+   "dark_paint",
+   "deck_under",
+   "ent_light",
+   "ent_lintel",
+   "frame",
+   "grating",
+   "grey_stone",
+   "heli_green",
+   "heli_light",
+   "heli_light_y",
+   "heli_net",
+   "heli_white",
+   "louver",
+   "mid_grey",
+   "obst_light",
+   "pale",
+   "pier_course",
+   "pier_num",
+   "pier_pink",
+   "pier_side_num",
+   "railing",
+   "rev_glass",
+   "roof",
+   "soffit",
+   "stain_cool",
+   "stain_mid",
+   "stain_pale",
+   "stain_stone",
+   "stainless",
+   "stone",
+   "stone_trim",
+   "under_light",
+   "vestibule",
+   "wayfind_sign",
+   "windsock"
+  ],
+  "win": [
+   "window"
+  ],
+  "gls": [],
+  "lod1": [
+   "canopy",
+   "claret",
+   "clerestory",
+   "cool_pale",
+   "crown_glass",
+   "crown_sign",
+   "crown_white",
+   "dark_paint",
+   "deck_under",
+   "ent_light",
+   "ent_lintel",
+   "frame",
+   "grating",
+   "grey_stone",
+   "heli_green",
+   "heli_net",
+   "heli_white",
+   "mid_grey",
+   "pale",
+   "pier_course",
+   "pier_num",
+   "pier_pink",
+   "pier_side_num",
+   "railing",
+   "rev_glass",
+   "roof",
+   "soffit",
+   "stainless",
+   "stone",
+   "stone_trim",
+   "vestibule"
+  ],
+  "lod1_win": [
+   "window"
+  ],
+  "lod1_gls": [],
+  "lod2": [
+   "claret",
+   "crown_glass",
+   "crown_white",
+   "deck_under",
+   "heli_green",
+   "pale",
+   "pier_pink",
+   "roof",
+   "soffit",
+   "stone",
+   "stone_trim"
+  ],
+  "lod2_win": [
+   "window"
+  ]
+ },
+ "metadata": {}
+}

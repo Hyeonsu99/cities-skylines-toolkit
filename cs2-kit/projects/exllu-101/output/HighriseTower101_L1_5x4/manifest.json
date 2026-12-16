@@ -1,0 +1,505 @@
+{
+ "asset": "HighriseTower101_L1_5x4",
+ "lot": [
+  5,
+  4
+ ],
+ "size": [
+  30.22,
+  28.109,
+  113.46
+ ],
+ "pivot_shift": [
+  -0.0,
+  -9.259500000000003
+ ],
+ "tris": {
+  "main": 55716,
+  "win": 1860,
+  "gls": 0,
+  "lod1": 12776,
+  "lod1_win": 1860,
+  "lod1_gls": 0,
+  "lod2": 494,
+  "lod2_win": 1860
+ },
+ "windows": 930,
+ "tex": 4096,
+ "lod1_tex": 4096,
+ "lod2_tex": 1024,
+ "warnings": [],
+ "notes": {},
+ "dropped_windows": 0,
+ "atlas": {
+  "size": 4096,
+  "pad": 16,
+  "cells": {
+   "stone": {
+    "rect": [
+     2096,
+     16,
+     1024,
+     1024
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 1024
+   },
+   "stone_trim": {
+    "rect": [
+     1552,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "pale": {
+    "rect": [
+     16,
+     2096,
+     1024,
+     1024
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 1024
+   },
+   "maroon": {
+    "rect": [
+     3184,
+     2096,
+     512,
+     512
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "travertine": {
+    "rect": [
+     16,
+     3152,
+     512,
+     512
+    ],
+    "tile": [
+     5.85,
+     1.55
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "ent_lintel": {
+    "rect": [
+     560,
+     3152,
+     512,
+     512
+    ],
+    "tile": [
+     5.85,
+     0.84
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "crown_white": {
+    "rect": [
+     592,
+     3696,
+     128,
+     128
+    ],
+    "tile": [
+     0.6,
+     0.6
+    ],
+    "variants": 1,
+    "px": 128
+   },
+   "railing": {
+    "rect": [
+     1648,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "frame": {
+    "rect": [
+     1744,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "louver": {
+    "rect": [
+     2736,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     0.6,
+     2.05
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "roof": {
+    "rect": [
+     1104,
+     3152,
+     512,
+     512
+    ],
+    "tile": [
+     4.0,
+     4.0
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "pier_pink": {
+    "rect": [
+     1648,
+     3152,
+     512,
+     512
+    ],
+    "tile": [
+     1.4,
+     1.1
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "pier_course": {
+    "rect": [
+     3024,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     0.6,
+     1.2
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "pier_num": {
+    "rect": [
+     2192,
+     3152,
+     512,
+     512
+    ],
+    "tile": [
+     1.4,
+     1.1
+    ],
+    "variants": 1,
+    "px": 512
+   },
+   "canopy": {
+    "rect": [
+     3312,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     1.2,
+     1.2
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "grey_stone": {
+    "rect": [
+     1072,
+     2096,
+     1024,
+     1024
+    ],
+    "tile": [
+     2.4,
+     2.94
+    ],
+    "variants": 1,
+    "px": 1024
+   },
+   "clerestory": {
+    "rect": [
+     752,
+     3696,
+     128,
+     128
+    ],
+    "tile": [
+     0.85,
+     0.64
+    ],
+    "variants": 1,
+    "px": 128
+   },
+   "entry_glass": {
+    "rect": [
+     1840,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "crown_glass": {
+    "rect": [
+     1936,
+     3696,
+     64,
+     64
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 64
+   },
+   "vestibule": {
+    "rect": [
+     2128,
+     2096,
+     1024,
+     1024
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 1024
+   },
+   "rev_glass": {
+    "rect": [
+     912,
+     3696,
+     128,
+     128
+    ],
+    "tile": [
+     0.45,
+     0.45
+    ],
+    "variants": 1,
+    "px": 128
+   },
+   "stainless": {
+    "rect": [
+     1072,
+     3696,
+     128,
+     128
+    ],
+    "tile": [
+     0.45,
+     0.45
+    ],
+    "variants": 1,
+    "px": 128
+   },
+   "fan_grille": {
+    "rect": [
+     1232,
+     3696,
+     128,
+     128
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 128
+   },
+   "soffit": {
+    "rect": [
+     3600,
+     3152,
+     256,
+     256
+    ],
+    "tile": [
+     1.2,
+     1.2
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "soil": {
+    "rect": [
+     1392,
+     3696,
+     128,
+     128
+    ],
+    "tile": [
+     1.2,
+     1.2
+    ],
+    "variants": 1,
+    "px": 128
+   },
+   "foliage": {
+    "rect": [
+     16,
+     3696,
+     256,
+     256
+    ],
+    "tile": [
+     1.2,
+     1.2
+    ],
+    "variants": 1,
+    "px": 256
+   },
+   "ent_light": {
+    "rect": [
+     2032,
+     3696,
+     32,
+     32
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 32
+   },
+   "obst_light": {
+    "rect": [
+     2096,
+     3696,
+     32,
+     32
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 32
+   },
+   "vent_glass": {
+    "rect": [
+     304,
+     3696,
+     256,
+     256
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 256
+   },
+   "window": {
+    "rect": [
+     16,
+     16,
+     2048,
+     2048
+    ],
+    "tile": null,
+    "variants": 1,
+    "px": 2048
+   }
+  }
+ },
+ "tags": {
+  "main": [
+   "canopy",
+   "clerestory",
+   "crown_glass",
+   "crown_white",
+   "ent_light",
+   "ent_lintel",
+   "entry_glass",
+   "fan_grille",
+   "frame",
+   "grey_stone",
+   "louver",
+   "maroon",
+   "obst_light",
+   "pale",
+   "pier_num",
+   "pier_pink",
+   "railing",
+   "rev_glass",
+   "roof",
+   "soffit",
+   "stainless",
+   "stone",
+   "stone_trim",
+   "travertine",
+   "vent_glass",
+   "vestibule"
+  ],
+  "win": [
+   "window"
+  ],
+  "gls": [],
+  "lod1": [
+   "canopy",
+   "clerestory",
+   "crown_glass",
+   "crown_white",
+   "ent_lintel",
+   "entry_glass",
+   "frame",
+   "grey_stone",
+   "louver",
+   "maroon",
+   "pale",
+   "pier_num",
+   "pier_pink",
+   "railing",
+   "roof",
+   "soffit",
+   "stainless",
+   "stone",
+   "stone_trim",
+   "travertine",
+   "vent_glass",
+   "vestibule"
+  ],
+  "lod1_win": [
+   "window"
+  ],
+  "lod1_gls": [],
+  "lod2": [
+   "crown_glass",
+   "crown_white",
+   "grey_stone",
+   "maroon",
+   "pale",
+   "pier_pink",
+   "roof",
+   "soffit",
+   "stone",
+   "stone_trim",
+   "travertine"
+  ],
+  "lod2_win": [
+   "window"
+  ]
+ },
+ "metadata": {}
+}
